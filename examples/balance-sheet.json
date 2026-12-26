@@ -1,0 +1,16 @@
+{
+  "purr": {
+    "status": "ok",
+    "accession": "0001193125-26-450174",
+    "periods": ["2026-06-30", "2026-09-30"],
+    "inputs": {
+      "prior_numerator": 29275085,
+      "prior_shares": 200550458,
+      "current_numerator": 38523858,
+      "current_shares": 272478097
+    },
+    "unit": "pct",
+    "value": -3.14,
+    "basis": "common_outstanding"
+  }
+}

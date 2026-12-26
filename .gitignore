@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+predictions*.json
+.env
+*.egg-info/
+.ruff_cache/
+build/
+dist/
+result*.json
+questions*.json
+answers*.json
+*.whl

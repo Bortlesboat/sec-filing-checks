@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEC filing checks · Per-share calculations</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#1d2e3c);font:14px/1.4 var(--font-sans,"Segoe UI",sans-serif);font-variant-numeric:tabular-nums}
+main{max-width:780px;margin:0 auto}
+nav{display:flex;gap:clamp(9px,3.5vw,24px);align-items:center;border-bottom:1px solid var(--border,#cccac3)}
+button{cursor:pointer;border:0;border-bottom:2px solid transparent;background:transparent;padding:10px 0 8px;font:inherit;font-weight:600;color:inherit;opacity:.68;min-height:44px}
+button[aria-pressed=true],button:hover{opacity:1;border-color:currentColor}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ring,#367f84);outline-offset:2px}
+h2{font:500 clamp(21px,4vw,29px)/1.17 Georgia,serif;letter-spacing:-.02em;margin:16px 0 6px}
+.meta,footer{display:flex;align-items:baseline;gap:5px 12px;flex-wrap:wrap;justify-content:space-between;font-size:13px}
+.meta{margin-bottom:13px}
+a{color:inherit;text-underline-offset:3px}
+.row{display:grid;grid-template-columns:minmax(172px,1.03fr) minmax(70px,1fr) 75px;align-items:center;column-gap:10px;min-height:57px;border-top:1px solid var(--border,#d4d4d4);padding:7px 0}
+.label{font-weight:600}
+.values{font-size:12px;opacity:.83;margin-top:2px}
+.plot{position:relative;height:35px}
+.plot::after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid currentColor;opacity:.52}
+.bar{height:12px;position:absolute;top:11px;background:currentColor;opacity:.54}
+.rate{font-size:16px;text-align:right;white-space:nowrap}
+.last .rate,.last .label{font-weight:700;color:color-mix(in srgb,var(--result) 63%,currentColor)}
+.last .bar{background:var(--result);opacity:1}
+footer{padding:10px 0 4px;border-top:1px solid var(--border,#cccac3)}
+@media(max-width:485px){
+nav{justify-content:space-between;gap:5px;font-size:12px}
+.row{grid-template-columns:minmax(0,1fr) 66px;column-gap:6px;padding:8px 0}
+.plot{grid-column:1/-1;grid-row:2;height:16px;margin-top:4px}
+.bar{top:4px;height:8px}
+.rate{font-size:15px}
+.values{font-size:12px}
+.meta,footer{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Filing and share basis">
+<button type="button" data-case="purr" aria-pressed="true">PURR</button>
+<button type="button" data-case="mstr" aria-pressed="false">MSTR diluted</button>
+<button type="button" data-case="mstr_basic" aria-pressed="false">MSTR basic</button>
+<button type="button" data-case="aapl" aria-pressed="false">AAPL</button>
+</nav>
+<section aria-live="polite" aria-atomic="true">
+<h2 id="title"></h2>
+<div class="meta"><span id="dates"></span><a id="source" target="_blank" rel="noopener noreferrer"></a></div>
+<div id="chart"></div>
+<footer><span id="basis"></span><span id="scale"></span></footer>
+</section>
+</main>
+<script id="cases" type="application/json">[{"id":"purr","ticker":"PURR","company":"Hyperliquid Strategies","form":"10-Q","accession":"0001193125-26-450174","url":"https://www.sec.gov/Archives/edgar/data/2078856/000119312526450174/purr-20260930.htm","accepted_et":"2026-11-05 17:17:13","section":"Note 3, HYPE token balances and balance sheets, common stock","question":"From June 30 to September 30, 2026, how did HYPE tokens per outstanding common share change? Use the counts on each balance sheet date.","periods":["2026-06-30","2026-09-30"],"unit":"HYPE","basis":"common_outstanding","numerators":[29275085,38523858],"shares":[200550458,272478097],"as_of":"2026-11-06","explanation":"The balance sheet excludes treasury shares. The EPS denominator averages shares across the quarter. The cover page uses a later date."},{"id":"mstr","ticker":"MSTR","company":"Strategy","form":"8-K","accession":"0001193125-25-023183","url":"https://www.sec.gov/Archives/edgar/data/1050446/000119312525023183/d914889d8k.htm","accepted_et":"2025-02-10 07:46:40","section":"Item 7.01, BTC Yield table and footnotes 1 and 3","question":"Recalculate Strategy’s BTC Yield through February 9, 2025 from the December 31, 2024 baseline. Use the company’s share basis and the underlying table.","periods":["2024-12-31","2025-02-09"],"unit":"BTC","basis":"assumed_diluted","numerators":[447470,478740],"shares":[281735000,289439000],"as_of":"2025-02-11","explanation":"Strategy includes assumed conversions in its BTC Yield denominator. The table lists shares in thousands. The issuer reports BTC Yield to one decimal place."},{"id":"aapl","ticker":"AAPL","company":"Apple","form":"10-K","accession":"0000320193-23-000106","url":"https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm","accepted_et":"2023-11-02 18:08:27","section":"Note 3, earnings per share","question":"How did diluted EPS change from fiscal 2022 to fiscal 2023? Calculate from net income and the corresponding share counts, before rounding EPS to cents.","periods":["2022-09-24","2023-09-30"],"unit":"USD","basis":"weighted_average_diluted","numerators":[99803000000,96995000000],"shares":[16325819000,15812547000],"as_of":"2023-11-06","explanation":"Net income is in millions of dollars and diluted weighted-average shares are in thousands. Use both full inputs before rounding the change."},{"id":"mstr_basic","ticker":"MSTR","company":"Strategy","form":"8-K","accession":"0001193125-25-023183","url":"https://www.sec.gov/Archives/edgar/data/1050446/000119312525023183/d914889d8k.htm","accepted_et":"2025-02-10 07:46:40","section":"Item 7.01, BTC Yield table and footnotes 1 and 3","question":"How did BTC per basic share change from December 31, 2024 to February 9, 2025? Use Strategy’s reported basic share counts in the same KPI table.","periods":["2024-12-31","2025-02-09"],"unit":"BTC","basis":"issuer_basic","numerators":[447470,478740],"shares":[245778000,258180000],"as_of":"2025-02-11","explanation":"The basic share count includes both common classes. This calculation answers a different question from Strategy’s BTC Yield."}]</script>
+<script>
+const cases=JSON.parse(document.getElementById('cases').textContent);
+const el=id=>document.getElementById(id);
+const names={purr:['HYPE held','Common shares','HYPE per share','HYPE per common share'],mstr:['Bitcoin held','Assumed diluted shares','BTC per share','BTC per assumed diluted share'],mstr_basic:['Bitcoin held','Basic shares','BTC per share','BTC per basic share'],aapl:['Net income','Diluted shares¹','Diluted EPS','Diluted earnings per share']};
+const notes={purr:'Period-end shares exclude treasury stock.',mstr:'Strategy uses assumed diluted shares for BTC Yield.',mstr_basic:'Basic shares include Class A and Class B.',aapl:'¹ Weighted average. EPS change uses unrounded inputs.'};
+function show(id){
+ const c=cases.find(x=>x.id===id),labels=names[id];
+ const ratios=c.numerators.map((n,i)=>n/c.shares[i]);
+ const rows=[c.numerators,c.shares,ratios];
+ const deltas=rows.map(([a,b])=>100*(b/a-1));
+ const limit=[1,2,4,8,10,20,40,80,100].find(x=>x>=Math.max(...deltas.map(Math.abs)));
+ const date=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+ const format=(v,i)=>{
+   if(id==='aapl'&&i===0)return '$'+(v/1e6).toLocaleString('en-US')+'m';
+   if(i<2)return v.toLocaleString('en-US');
+   if(id==='aapl')return '$'+v.toFixed(4);
+   return v.toFixed(id==='purr'?6:8);
+ };
+ const verb=deltas[2]<0?' fell ':deltas[2]>0?' rose ':' was unchanged at ';
+ el('title').textContent=labels[3]+verb+Math.abs(deltas[2]).toFixed(2)+'%';
+ el('dates').textContent=c.periods.map(date).join(' – ');
+ el('source').textContent=c.company+' '+c.form+' ↗';
+ el('source').href=c.url;
+ el('basis').textContent=notes[id];
+ el('scale').textContent='Bar scale  −'+limit+'%  /  0  /  +'+limit+'%';
+ const chart=el('chart');
+ chart.style.setProperty('--result',deltas[2]<0?'var(--destructive, #a34024)':'var(--success, #126852)');
+ chart.replaceChildren();
+ rows.forEach((pair,i)=>{
+  const row=document.createElement('div'),pct=deltas[i],width=50*Math.abs(pct)/limit;
+  row.className=i===2?'row last':'row';
+  row.innerHTML='<div><div class="label"></div><div class="values"></div></div><div class="plot" aria-hidden="true"><div class="bar"></div></div><div class="rate"></div>';
+  row.querySelector('.label').textContent=labels[i];
+  row.querySelector('.values').textContent=pair.map(v=>format(v,i)).join(' → ');
+  const bar=row.querySelector('.bar');
+  bar.style.width=width+'%';
+  bar.style.left=(pct<0?50-width:50)+'%';
+  row.querySelector('.rate').textContent=(pct<0?'−':'+')+Math.abs(pct).toFixed(2)+'%';
+  chart.append(row);
+ });
+ document.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.case===id)));
+}
+document.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>show(button.dataset.case)));
+show('purr');
+</script>
+</body>
+</html>

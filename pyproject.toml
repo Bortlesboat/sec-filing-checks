@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec-filing-checks"
+version = "0.1.0"
+description = "Offline regression tests for financial AI agents using real SEC filings"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["sec", "edgar", "evaluation", "financial-data", "agents"]
+
+[project.urls]
+Repository = "https://github.com/Bortlesboat/sec-filing-checks"
+Issues = "https://github.com/Bortlesboat/sec-filing-checks/issues"
+
+[project.scripts]
+sec-filing-checks = "sec_filing_checks.__main__:main"
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.26,<2"]
+
+[tool.setuptools.packages.find]
+include = ["sec_filing_checks*"]
+
+[tool.setuptools.package-data]
+sec_filing_checks = ["data/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

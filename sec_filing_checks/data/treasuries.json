@@ -1,0 +1,214 @@
+[
+  {
+    "ticker": "PURR",
+    "company": "Hyperliquid Strategies",
+    "form": "10-Q",
+    "accession": "0001193125-26-450174",
+    "url": "https://www.sec.gov/Archives/edgar/data/2078856/000119312526450174/purr-20260930.htm",
+    "accepted_et": "2026-11-05 17:17:13",
+    "section": "Note 3, HYPE token balances and balance sheets, common stock",
+    "cases": [
+      {
+        "id": "purr_inflows",
+        "question": "How many HYPE tokens came from purchases plus staking and validator activities in the quarter ended September 30, 2026? Use the two inflow rows and report the quarter end.",
+        "periods": ["2026-09-30"],
+        "unit": "HYPE",
+        "operation": "sum",
+        "inputs": [
+          ["purchased", 9078739],
+          ["staking_and_validation", 170034]
+        ]
+      },
+      {
+        "id": "purr_treasury",
+        "question": "Reconcile common shares outstanding at September 30, 2026 from shares issued less treasury shares. Use a positive count for treasury stock.",
+        "periods": ["2026-09-30"],
+        "unit": "shares",
+        "operation": "difference",
+        "inputs": [
+          ["issued", 278271288],
+          ["treasury", 5793191]
+        ]
+      }
+    ]
+  },
+  {
+    "ticker": "MSTR",
+    "company": "Strategy",
+    "form": "10-K",
+    "accession": "0001050446-26-000020",
+    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000020/mstr-20251231.htm",
+    "accepted_et": "2026-02-19 17:18:45",
+    "section": "Bitcoin holdings and share counts in the annual KPI table",
+    "cases": [
+      {
+        "id": "mstr_added",
+        "question": "By how many BTC did the year-end bitcoin balance change between December 31, 2024 and December 31, 2025?",
+        "periods": ["2024-12-31", "2025-12-31"],
+        "unit": "BTC",
+        "operation": "difference",
+        "inputs": [
+          ["ending_btc", 672500],
+          ["starting_btc", 447470]
+        ]
+      },
+      {
+        "id": "mstr_dilution",
+        "question": "At December 31, 2025, how many shares did Strategy include in assumed diluted shares above its basic count?",
+        "periods": ["2025-12-31"],
+        "unit": "shares",
+        "operation": "difference",
+        "inputs": [
+          ["assumed_diluted", 344897000],
+          ["basic", 312062000]
+        ]
+      }
+    ]
+  },
+  {
+    "ticker": "BMNR",
+    "company": "BitMine Immersion Technologies",
+    "form": "10-K",
+    "accession": "0001628280-26-072846",
+    "url": "https://www.sec.gov/Archives/edgar/data/1829311/000162828026072846/bmnr-20260831.htm",
+    "accepted_et": "2026-11-10 17:23:39",
+    "section": "Note 4, digital assets, Ether and total rows",
+    "cases": [
+      {
+        "id": "bmnr_eth",
+        "question": "What was the percentage change in Ether units from August 31, 2025 to August 31, 2026?",
+        "periods": ["2025-08-31", "2026-08-31"],
+        "unit": "pct",
+        "operation": "growth",
+        "inputs": [
+          ["prior_eth", 1874927],
+          ["current_eth", 5901837]
+        ]
+      },
+      {
+        "id": "bmnr_price",
+        "question": "What USD value per ETH is implied by the Ether fair value and quantity in the August 31, 2026 table?",
+        "periods": ["2026-08-31"],
+        "unit": "USD/ETH",
+        "operation": "ratio",
+        "inputs": [
+          ["fair_value_usd", 14558881000],
+          ["eth", 5901837]
+        ]
+      },
+      {
+        "id": "bmnr_mark",
+        "question": "At August 31, 2026, by what signed percentage did Ether fair value exceed or fall short of its cost basis? Divide the difference by cost.",
+        "periods": ["2026-08-31"],
+        "unit": "pct",
+        "operation": "growth",
+        "inputs": [
+          ["cost_usd", 19948168000],
+          ["fair_value_usd", 14558881000]
+        ]
+      },
+      {
+        "id": "bmnr_concentration",
+        "question": "What percentage of the total fair value in the August 31, 2026 digital asset holdings table was Ether?",
+        "periods": ["2026-08-31"],
+        "unit": "pct",
+        "operation": "ratio_pct",
+        "inputs": [
+          ["ether_usd", 14558881000],
+          ["total_usd", 14577069000]
+        ]
+      }
+    ]
+  },
+  {
+    "ticker": "MARA",
+    "company": "MARA Holdings",
+    "form": "10-K",
+    "accession": "0001507605-25-000003",
+    "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760525000003/mara-20241231.htm",
+    "accepted_et": "2025-03-03 17:01:41",
+    "section": "Digital assets note, significant holdings table, 2024 bitcoin rows",
+    "cases": [
+      {
+        "id": "mara_total",
+        "question": "Reconstruct total bitcoin holdings on December 31, 2024 by adding the standalone Bitcoin and Bitcoin receivable quantities.",
+        "periods": ["2024-12-31"],
+        "unit": "BTC",
+        "operation": "sum",
+        "inputs": [
+          ["bitcoin", 34519],
+          ["receivable", 10374]
+        ]
+      },
+      {
+        "id": "mara_receivable",
+        "question": "What percentage of total BTC units at December 31, 2024 was classified as receivable?",
+        "periods": ["2024-12-31"],
+        "unit": "pct",
+        "operation": "ratio_pct",
+        "inputs": [
+          ["receivable_btc", 10374],
+          ["total_btc", 44893]
+        ]
+      },
+      {
+        "id": "mara_premium",
+        "question": "How many dollars did the fair value of total bitcoin holdings exceed their cost basis by on December 31, 2024? Include BTC receivable and exclude Kaspa.",
+        "periods": ["2024-12-31"],
+        "unit": "USD",
+        "operation": "difference",
+        "inputs": [
+          ["fair_value_usd", 4192425000],
+          ["cost_usd", 2817297000]
+        ]
+      }
+    ]
+  },
+  {
+    "ticker": "FWDI",
+    "company": "Forward Industries",
+    "form": "10-K",
+    "accession": "0001683168-26-009669",
+    "url": "https://www.sec.gov/Archives/edgar/data/38264/000168316826009669/forward_i10k-093026.htm",
+    "accepted_et": "2026-12-18 16:30:56",
+    "section": "Note 19, subsequent events, December 11 collateral breakdown",
+    "cases": [
+      {
+        "id": "fwdi_total",
+        "question": "Reconstruct approximate SOL-equivalent holdings on December 11, 2026 from native SOL held as digital assets, native SOL pledged and the SOL equivalent of pledged fwdSOL. Use that observation date.",
+        "periods": ["2026-12-11"],
+        "unit": "SOL",
+        "operation": "sum",
+        "inputs": [
+          ["held_sol", 3657000],
+          ["pledged_sol", 4044000],
+          ["pledged_fwdsol_in_sol", 775000]
+        ]
+      },
+      {
+        "id": "fwdi_pledged",
+        "question": "How much collateral in SOL equivalents did the two pledged positions represent on December 11, 2026? Use the observation date and the disclosed conversion of fwdSOL.",
+        "periods": ["2026-12-11"],
+        "unit": "SOL",
+        "operation": "sum",
+        "inputs": [
+          ["pledged_sol", 4044000],
+          ["pledged_fwdsol_in_sol", 775000]
+        ]
+      },
+      {
+        "id": "fwdi_20261216",
+        "question": "Reconstruct approximate SOL-equivalent holdings on December 11, 2026 from native SOL held as digital assets, native SOL pledged and the SOL equivalent of pledged fwdSOL. Use that observation date.",
+        "periods": ["2026-12-11"],
+        "unit": "SOL",
+        "operation": "sum",
+        "inputs": [
+          ["held_sol", 3657000],
+          ["pledged_sol", 4044000],
+          ["pledged_fwdsol_in_sol", 775000]
+        ],
+        "as_of": "2026-12-16"
+      }
+    ]
+  }
+]

@@ -8,6 +8,9 @@ predictions*.json
 build/
 dist/
 result*.json
+!/docs/results.json
 questions*.json
 answers*.json
 *.whl
+*.json.part
+run-*.json

@@ -2,6 +2,24 @@
 
 **100 regression tests for AI agents that read SEC filings.** Check the filing, dates, units, source numbers and arithmetic. Run the grader offline with Python 3.10+ and no API key.
 
+## [Model leaderboard](https://bortlesboat.github.io/sec-filing-checks/)
+
+One request per filing. Each model gets the same selected rows and questions, without web search or a calculator. Exact answers must include the correct source data and calculation. An invalid response earns no credit for the affected questions.
+
+<!-- scores:start -->
+| Model and responses | Served by | Exact / 100 | Inputs / 98 | Value / 98 | Cutoffs / 2 | Invalid |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [Qwen/Qwen4-35B-A3B](leaderboard/runs/host-horde.json) | AI Horde | **62** | 84 | 61 | 2 | 13 |
+| [qwen3.5:4b](leaderboard/runs/qwen35-4b.json) | Ollama 0.40.5 / nvfp4 | **3** | 2 | 16 | 1 | 36 |
+| [qwen3:8b](leaderboard/runs/qwen3-8b.json) | Ollama 0.40.5 / Q4_K_M | **0** | 4 | 20 | 0 | 10 |
+<!-- scores:end -->
+
+Inputs and final values are scored separately on the 98 numeric questions. The other two questions test when to decline an answer. Each row represents one run. Hosted names are reported by their providers.
+
+[Try a filing in a chat](https://bortlesboat.github.io/sec-filing-checks/#all/purr) · [Download scores (JSON)](https://bortlesboat.github.io/sec-filing-checks/results.json) · [Method and reproduction](leaderboard/README.md)
+
+## One question, three share counts
+
 Hyperliquid Strategies added **9,248,773 HYPE** in one quarter. Did an outstanding common share represent more HYPE?
 
 | [PURR 10-Q](https://www.sec.gov/Archives/edgar/data/2078856/000119312526450174/purr-20260930.htm) | June 30, 2026 | September 30, 2026 | Change |

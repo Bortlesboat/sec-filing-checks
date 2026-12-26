@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Compare models on 100 questions from 23 SEC filings. Inspect every prediction and its source.">
+<title>Model leaderboard · SEC Filing Checks</title>
+<style>
+:root{
+  --ink:var(--foreground,#192b33);--rule:var(--border,#d2d9d7);--dim:var(--muted-foreground,#54666f);
+  --green:#087454;--soft:#e1f2eb;--amber:#cb8628;--blue:#869eae;--empty:#e2e7eb;--miss:#9f3e23;
+  --serif:Georgia,"Iowan Old Style",serif;
+}
+@media(prefers-color-scheme:dark){
+  :root{--ink:var(--foreground,#e9eeee);--rule:var(--border,#394644);--dim:var(--muted-foreground,#afbfbe);
+    --green:#68d1ad;--soft:#1f3b35;--amber:#e1ac53;--blue:#718a9b;--empty:#3a454b;--miss:#ffb293}
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.48 var(--font-sans,"Segoe UI",sans-serif);font-variant-numeric:tabular-nums}
+main{width:min(1040px,94%);margin:0 auto;padding:26px 0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--green)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{padding:0;border:0;background:none}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ring,var(--green));outline-offset:3px}
+header,.heading,.nav,.controls,footer,.links,.legend,.byline,.picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+header,.heading,.controls,footer,.picker{justify-content:space-between}
+header{padding:0 0 18px;border-bottom:1px solid var(--rule);font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:-.02em;font-size:17px}
+.logo{width:22px;height:22px;color:var(--green)}
+.links{font-size:13px}
+.heading{align-items:baseline;margin:25px 0 6px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.13;letter-spacing:-.035em}
+h1{font-size:clamp(34px,5.5vw,54px)}
+h2{font-size:clamp(23px,3.3vw,30px)}
+h3{font-size:clamp(19px,2.7vw,24px);line-height:1.29;max-width:820px;letter-spacing:-.016em;margin:11px 0 18px}
+.byline,.date,footer,small,.muted,.legend,.reference{font-size:13px;color:var(--dim)}
+.byline{gap:6px 12px}
+.byline span+span::before{content:"/";margin-right:12px;color:var(--blue)}
+.nav{gap:clamp(12px,3vw,26px);border-bottom:1px solid var(--rule);margin-top:19px}
+.nav button{font-size:14px;line-height:1.2;padding:10px 0 12px;white-space:nowrap;border-bottom:2px solid transparent}
+.nav button[aria-pressed=true]{color:var(--green);font-weight:650;border-color:currentColor}
+.nav button:hover{border-color:var(--rule)}
+.nav button span{font-size:11px;margin-left:6px;opacity:.82}
+.row{display:grid;grid-template-columns: minmax(165px,1fr) minmax(110px,1.35fr) 65px 60px 60px 55px;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.head{font-size:12px;color:var(--dim);padding:12px 0 8px}
+.model a{display:block;font-weight:650;overflow-wrap:anywhere;text-decoration:none}
+.model a:hover{text-decoration:underline}
+.model small{display:block;margin-top:2px;font-size:12px}
+.num{text-align:right}
+.score{font:normal 27px/1 var(--serif);letter-spacing:-.05em;color:var(--green);font-variant-numeric:lining-nums tabular-nums}
+.track{height:16px;display:flex;overflow:hidden;border-radius:3px}
+.track span{display:block}
+.exact{background:var(--green)}
+.value{background:var(--amber)}
+.evidence{background:var(--blue)}
+.invalid{background:repeating-linear-gradient(125deg,var(--rule) 0 1px,var(--empty) 1px 4px)}
+.legend{gap:6px 15px;padding:13px 0 0;font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;display:inline-block;border-radius:2px}
+.summary{font-size:13px;line-height:1.5;color:var(--dim);max-width:88ch;padding:12px 0 0}
+.controls{margin:30px 0 12px;border-top:1px solid var(--ink);padding-top:21px;gap:12px}
+.picker{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;max-width:100%;min-width:0}
+select,.picker button{height:35px;border-radius:5px;border:1px solid var(--rule);background:transparent;font-size:14px}
+select{padding:0 10px;max-width:275px;width:100%;min-width:0}
+option{color:CanvasText;background:Canvas}
+.picker button{font-size:19px}
+.picker button:hover{background:var(--soft)}
+.reference{margin:4px 0}
+.reference a{font-weight:600;color:var(--green)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.3}
+th,td{padding:9px 0 9px 14px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{padding-left:0;text-align:left;position:sticky;left:0;background:Canvas}
+td:first-child,thead th{font-size:12px;color:var(--dim);font-weight:500}
+td:first-child{width:21%}
+td:nth-child(2){font-weight:600}
+td.miss{color:var(--miss)}
+td.pass{color:var(--green)}
+td.blank{color:var(--dim)}
+td strong{font-weight:600}
+.sub{font-size:12px;line-height:1.5;color:var(--dim);margin-top:10px}
+details{font-size:14px;margin-top:22px}
+summary{font-weight:600;cursor:pointer}
+details p{max-width:84ch;color:var(--dim);margin:9px 0}
+#try{padding:12px 0;border-block:1px solid var(--rule);margin:18px 0}
+#try summary{color:var(--green)}
+#try textarea{background:transparent;color:inherit;display:block;width:100%;border:1px solid var(--rule);border-radius:5px;padding:9px;margin:8px 0;resize:vertical;font:13px/1.45 var(--font-mono,monospace)}
+#try label{display:block;margin-top:12px;font-weight:600}
+.actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+.actions button{border:1px solid var(--rule);border-radius:5px;padding:6px 10px;font-size:13px}
+.actions button:first-child{color:var(--green);background:var(--soft);font-weight:650}
+.actions button:disabled{opacity:.45;cursor:default}
+.actions button:enabled:hover{border-color:var(--green)}
+#trial{font-weight:600;color:var(--ink)}
+button.link{font-size:13px;text-decoration:underline;text-underline-offset:3px;color:var(--green)}
+[hidden]{display:none!important}
+footer{margin-top:23px;padding-top:14px;border-top:1px solid var(--rule)}
+@media(max-width:765px){
+  .row{grid-template-columns:minmax(144px,1.25fr) minmax(80px,1fr) 46px 47px 47px 44px;gap:10px}
+  .head{font-size:11px}
+  main{padding:15px 0}
+  .score{font-size:24px}
+}
+@media(max-width:580px){
+  .heading{margin-top:20px}
+  main{width:92%}
+  .brand{font-size:15px}
+  .brand .logo{width:18px}
+  header{padding-bottom:12px}
+  .links{gap:10px;font-size:12px}
+  .nav{justify-content:space-between;gap:6px;margin-top:12px}
+  .nav button{font-size:13px}
+  .nav button span{display:none}
+  .row{grid-template-columns:1fr 1fr 1fr 1fr;gap:8px 10px;padding:13px 0}
+  .head{display:none}
+  .model{grid-area:1/1/2/4}
+  .num.score{grid-area:1/4/2/5;align-self:center;font-size:26px}
+  .score::after{content:attr(data-denom);font:13px var(--font-sans,sans-serif);letter-spacing:0;color:var(--dim);margin-left:3px}
+  .track{grid-area:2/1/3/5;height:12px}
+  .num.metric{grid-row:3;grid-column:span 1;text-align:left;font-size:13px}
+  .num.metric::before{display:block;content:attr(data-label);font-size:11px;color:var(--dim)}
+  .picker{width:100%}select{max-width:none}
+  .legend{font-size:11px;gap:6px 10px}
+  .byline{font-size:12px;gap:4px 7px}
+  .byline span+span::before{margin-right:7px}
+  .reference,.summary{font-size:12px}
+  .date{font-size:12px}
+  th,td{font-size:13px}
+  .scroll{scrollbar-width:thin}
+  .controls{margin-top:22px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <strong class="brand"><svg class="logo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 2h12l4 4v16H4zM8 7h6M8 11h6m-6 5 3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>SEC Filing Checks</strong>
+  <div class="links"><a href="https://github.com/Bortlesboat/sec-filing-checks/tree/main/leaderboard">Method</a><a href="https://github.com/Bortlesboat/sec-filing-checks">GitHub ↗</a></div>
+</header>
+<div class="heading"><h1>Model leaderboard</h1><span class="date" id="date"></span></div>
+<div class="byline" id="summary"></div>
+<nav class="nav" aria-label="Question category" id="categories"></nav>
+<div id="scores" aria-live="polite"></div>
+<div class="legend">
+  <span><i class="exact"></i>Exact</span><span><i class="value"></i>Only value missed</span>
+  <span><i class="evidence"></i>Other error</span><span><i class="invalid"></i>Invalid or missing</span>
+</div>
+<p class="summary" id="note"></p>
+<section aria-labelledby="inspect">
+  <div class="controls">
+    <h2 id="inspect">Check the evidence</h2>
+    <div class="picker">
+      <button type="button" id="prev" aria-label="Previous question">‹</button>
+      <select id="question" aria-label="Choose a question"></select>
+      <button type="button" id="next" aria-label="Next question">›</button>
+    </div>
+  </div>
+  <div id="comparison" aria-live="polite"></div>
+  <details id="try">
+    <summary>Try this filing in a chat</summary>
+    <p>Copy the filing prompt into a fresh chat with tools off. Paste only the JSON reply below. Your replies stay in this tab until you reload or close it.</p>
+    <div class="actions">
+      <button type="button" id="copy">Copy prompt</button>
+      <button type="button" id="show" aria-expanded="false" aria-controls="prompt">Show prompt</button>
+      <span class="muted" id="batch"></span>
+    </div>
+    <textarea id="prompt" aria-label="Filing prompt" readonly hidden rows="8"></textarea>
+    <label for="reply">Model reply</label>
+    <textarea rows="4" id="reply" autocomplete="off" spellcheck="false" maxlength="50000"></textarea>
+    <div class="actions">
+      <button type="button" id="check">Check reply</button>
+      <button type="button" id="remaining">Next filing</button>
+      <button type="button" id="download" disabled>Export run</button>
+    </div>
+    <p id="trial" role="status"></p>
+    <p class="sub">Private preview. Export all 23 replies for exact decimal grading with the Python CLI. Chat scores stay separate from the public ranking.</p>
+  </details>
+</section>
+<details>
+  <summary>How scoring works</summary>
+  <p>Each run gets the same selected rows and question text in 23 requests, one per filing. The models have no browser or calculator. This tests answers from supplied data. It cannot measure how well a model finds a filing.</p>
+  <p>Exact requires the correct filing number, period, basis where applicable, normalized inputs, unit and final value. Two questions instead require declining to answer before the filing became available. Invalid or missing answers count as misses.</p>
+  <p>Inputs counts numeric questions where all fields except the final number match. Value counts matches on the number and unit alone. A correct guess can earn Value credit and still fail Exact. Each model has one run. Hosted model identities are reported by the provider.</p>
+</details>
+<footer><span>Filing tables · v1</span><a href="results.json" download>Download scores (JSON)</a><a href="https://github.com/Bortlesboat/sec-filing-checks/blob/main/SOURCES.md">All SEC sources ↗</a></footer>
+<noscript>View the <a href="https://github.com/Bortlesboat/sec-filing-checks">static leaderboard</a> on GitHub.</noscript>
+</main>
+<script id="data" type="application/json">__BENCHMARK__</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const {cases,runs,prompts,protocol} = JSON.parse(el('data').textContent);
+const repo = 'https://github.com/Bortlesboat/sec-filing-checks/blob/main/leaderboard/runs/';
+const groups = {all:'All',per_share:'Per share',treasury:'Treasury',statements:'Statements'};
+const groupCases = key => cases.filter(q => key==='all'||q.category===key);
+const fmt = new Intl.NumberFormat('en-US',{maximumFractionDigits:8});
+const node = (tag,text,cls='') => {
+  const item=document.createElement(tag);
+  if(text!==null)item.textContent=text;
+  if(cls)item.className=cls;
+  return item;
+};
+const anchor = (url,label) => {
+  const link=node('a',label);
+  link.href=url;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  return link;
+};
+function name(run){
+  return run.model.split('/').pop().replace(/:free$/,'').replace(/^qwen3\.5:4b$/i,'Qwen3.5 4B').replace(/^qwen3:8b$/i,'Qwen3 8B')
+    .replace(/^Qwen3\.8-Flash-Next$/i,'Qwen3.8 Flash Next').replace(/^Qwen4-35B-A3B$/,'Qwen4 35B A3B');
+}
+const titles = {revenue:'Revenue growth',margin:'Margin change',shares:'Diluted shares',eps:'Diluted EPS',mix:'Revenue mix',
+  purr:'HYPE per share',purr_20261104:'HYPE at cutoff',mstr:'BTC Yield',mstr_basic:'BTC per basic share',
+  mstr_annual:'Annual BTC Yield',aapl:'EPS from net income',purr_inflows:'HYPE inflows',purr_treasury:'Treasury shares',
+  mstr_added:'BTC added',mstr_dilution:'Dilution',bmnr_eth:'Ether growth',bmnr_price:'USD per ETH',
+  bmnr_mark:'Fair value vs cost',bmnr_concentration:'Ether concentration',mara_total:'Bitcoin units',
+  mara_receivable:'BTC receivable',mara_premium:'Fair value vs cost',fwdi_total:'SOL equivalents',
+  fwdi_pledged:'SOL collateral',fwdi_20261216:'SOL at cutoff'};
+let active=[],ordered=[],category='all';
+const choose=el('question');
+function aggregate(run){
+  const counts={exact:0,value:0,evidence:0,invalid:0,inputs:0,amount:0,cutoff:0};
+  for(const c of active){
+    const issues=run.stats.errors[c.id]||[];
+    const parsed=run.predictions[c.id];
+    const ok=issues.length===0;
+    if(ok)counts.exact++;
+    else if(!parsed)counts.invalid++;
+    else if(issues.length===1&&issues[0]==='value')counts.value++;
+    else counts.evidence++;
+    if(c.reference.status==='unavailable'){
+      if(ok)counts.cutoff++;
+    }else{
+      if(issues.every(k=>k==='value'))counts.inputs++;
+      if(parsed?.status==='ok'&&!issues.some(k=>k==='unit'||k==='value'))counts.amount++;
+    }
+  }
+  return {run,...counts};
+}
+function rank(){
+  const panel=el('scores'),n=active.length;
+  const cutoff=active.filter(q=>q.reference.status==='unavailable').length;
+  const num=n-cutoff;
+  const heading=node('div',null,'row head');
+  for(const [i,label] of ['Model / response log','Outcome by question','Exact','Inputs','Value','Cutoffs'].entries()){
+    heading.append(node('span',label,i>1?'num':''));
+  }
+  panel.replaceChildren(heading);
+  ordered=runs.map(aggregate).sort((a,b)=>b.exact-a.exact||a.run.model.localeCompare(b.run.model));
+  for(const entry of ordered){
+    const {run}=entry, line=node('div',null,'row');
+    const title=node('div',null,'model');
+    title.append(anchor(repo+run.file,name(run)),node('small',run.route));
+    const bar=node('div',null,'track');
+    bar.setAttribute('role','img');
+    const labels=['exact','value','evidence','invalid'];
+    const meanings=['exact','only value missed','other errors','invalid or missing'];
+    const desc=labels.map((k,i)=>entry[k]+' '+meanings[i]).join(', ');
+    bar.setAttribute('aria-label',desc);bar.title=desc;
+    for(const k of labels){
+      const strip=node('span',null,k);
+      strip.style.width=100*entry[k]/n+'%';
+      bar.append(strip);
+    }
+    const score=node('div',entry.exact,'num score');
+    score.dataset.denom='/'+n;
+    score.setAttribute('aria-label',entry.exact+' exact answers out of '+n);
+    line.append(title,bar,score);
+    for(const [label,k,den] of [['Inputs','inputs',num],['Value','amount',num],['Cutoffs','cutoff',cutoff]]){
+      const cell=node('div',den?entry[k]+'/'+den:'—','num metric');
+      cell.dataset.label=label;
+      line.append(cell);
+    }
+    if(matchMedia('(max-width:580px)').matches){
+      const cell=node('div',entry.invalid,'num metric');cell.dataset.label='Invalid';line.append(cell);
+    }
+    panel.append(line);
+  }
+  el('note').textContent='Exact scores are out of '+n+'. Inputs and Value are separate checks on '+num+
+    ' numeric answers. Each run used the same selected filing data, without search or a calculator.';
+}
+function pretty(key,v){
+  if(v===undefined)return '—';
+  if(key!=='accession'&&/^-?\d+(\.\d+)?$/.test(v)&&v.length<16)return fmt.format(Number(v));
+  return v;
+}
+function inspect(updateLink=true){
+  const c=active.find(q=>q.id===choose.value);
+  if(!c)return;
+  const target=el('comparison'), ref=c.reference;
+  const line=node('p',null,'reference');
+  line.append(anchor(c.url,c.ticker+' '+c.form+' ↗'), '   ·   As of '+c.as_of+'   ·   Accepted '+c.accepted_et.slice(0,10));
+  target.replaceChildren(line,node('h3',c.question));
+  const table=node('table'), head=table.createTHead().insertRow(),body=table.createTBody();
+  const cols=ordered.map(o=>o.run);
+  for(const label of ['Field','Reference',...cols.map(name)])head.append(node('th',label));
+  const opinions=cols.map(r=>r.predictions[c.id]);
+  const errors=cols.map(r=>r.stats.errors[c.id]||[]);
+  const keys=['status','value','unit',...Object.keys(ref).filter(k=>k.startsWith('inputs.')),'basis','periods','accession'];
+  for(const k of keys){
+    if(k==='status'&&ref.status==='ok'&&opinions.every(v=>v?.status==='ok'))continue;
+    if((k==='accession'||k==='periods')&&!errors.some(e=>e.includes(k)))continue;
+    if(!(k in ref)&&!opinions.some(v=>v&&k in v))continue;
+    const tr=body.insertRow();
+    let key=k.replace('inputs.','').replaceAll('_',' ').replace(/\b(usd|btc|sol|eth|eps|hype)\b/g,m=>m.toUpperCase());
+    tr.append(node('td',key[0].toUpperCase()+key.slice(1)),node('td',pretty(k,ref[k])));
+    opinions.forEach((r,i)=>{
+      const failed=errors[i].includes(k);
+      let cell=node('td',!r&&k==='status'?'Invalid':pretty(k,r?.[k]),!r?'blank':failed?'miss':'pass');
+      if(failed&&r)cell.append(' ×');
+      tr.append(cell);
+    });
+  }
+  const scroll=node('div',null,'scroll');
+  scroll.tabIndex=0;scroll.setAttribute('aria-label','Reported fields and reference');scroll.append(table);
+  target.append(scroll,node('p',c.section+'  ·  × marks a mismatch.','sub'));
+  if(updateLink){
+    try{history.replaceState(null,'','#'+category+'/'+c.id)}catch{}
+  }
+  loadTrial(c.accession);
+}
+function filter(key,id,updateLink=true){
+  category=key;
+  active=groupCases(key);
+  for(const b of el('categories').children)b.setAttribute('aria-pressed',String(b.dataset.key===key));
+  const options=active.map(c=>{
+    const label=titles[c.id]||titles[c.id.split('_').pop()]||c.id;
+    const opt=node('option',c.ticker+' · '+label);
+    opt.value=c.id;return opt;
+  });
+  choose.replaceChildren(...options);
+  if(active.some(q=>q.id===id))choose.value=id;
+  rank();inspect(updateLink);
+}
+for(const [key,label] of Object.entries(groups)){
+  const btn=node('button',label);
+  btn.dataset.key=key;btn.type='button';
+  btn.append(node('span',groupCases(key).length));
+  btn.onclick=()=>filter(key,choose.value);
+  el('categories').append(btn);
+}
+el('prev').onclick=()=>{choose.selectedIndex=(choose.selectedIndex+active.length-1)%active.length;inspect()};
+el('next').onclick=()=>{choose.selectedIndex=(choose.selectedIndex+1)%active.length;inspect()};
+choose.onchange=()=>inspect();
+matchMedia('(max-width:580px)').addEventListener('change',rank);
+const newest=runs.map(r=>r.date).sort().at(-1);
+el('date').textContent=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(newest));
+const summary=[runs.length+(runs.length===1?' run':' runs'),cases.length+' questions',new Set(cases.map(q=>q.url)).size+' SEC filings'];
+el('summary').append(...summary.map(s=>node('span',s)));
+const trials={}, drafts={}, scores={};
+const filings=Object.keys(prompts);
+let current;
+function trialStatus(){
+  const n=Object.keys(trials).length;
+  el('batch').textContent=n+' / '+filings.length+' filings checked';
+  el('download').disabled=n!==filings.length;
+  el('remaining').disabled=n===filings.length;
+  const sum=Object.values(scores).reduce((a,b)=>a+b,0);
+  const count=Object.keys(trials).reduce((v,k)=>v+prompts[k].ids.length,0);
+  el('trial').textContent=trials[current]?
+    scores[current]+' / '+prompts[current].ids.length+' exact on this filing · '+sum+' / '+count+' overall.':'';
+}
+function loadTrial(acc){
+  if(current===acc)return;
+  if(current)drafts[current]=el('reply').value;
+  current=acc;
+  el('prompt').value=prompts[acc].prompt;
+  el('reply').value=drafts[acc]||'';
+  el('copy').textContent='Copy prompt';
+  trialStatus();
+}
+function showPrompt(visible){
+  el('prompt').hidden=!visible;
+  el('show').textContent=visible?'Hide prompt':'Show prompt';
+  el('show').setAttribute('aria-expanded',String(visible));
+}
+el('show').onclick=()=>showPrompt(el('prompt').hidden);
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(el('prompt').value);el('copy').textContent='Copied'}
+  catch{showPrompt(true);el('prompt').select();el('copy').textContent='Select and copy'}
+};
+function preview(acc,raw){
+  const ids=prompts[acc].ids;
+  let obj;
+  const trimmed=raw.trim(), fence=trimmed.match(/^`{3}(?:json)?\s*([\s\S]*?)\s*`{3}$/i);
+  try{obj=JSON.parse(fence?fence[1]:trimmed)}catch{return 0}
+  if(!obj||typeof obj!=='object'||Array.isArray(obj)||
+    Object.keys(obj).some(k=>k!=='accession'&&!ids.includes(k)))return 0;
+  return ids.filter(id=>{
+    const a=cases.find(q=>q.id===id).expected;
+    if(a.status==='unavailable')return obj[id]===null;
+    const expected=[a.periods,Object.values(a.inputs),a.unit,a.value];
+    if(a.basis)expected.push(a.basis);
+    return obj.accession===acc&&JSON.stringify(obj[id])===JSON.stringify(expected);
+  }).length;
+}
+el('reply').oninput=()=>{
+  delete trials[current];delete scores[current];trialStatus();
+};
+el('check').onclick=()=>{
+  const text=el('reply').value;
+  if(!text.trim()){el('trial').textContent='Paste a model reply first.';return}
+  trials[current]={text,finish:'manual',prompt_sha256:prompts[current].hash,at:new Date().toISOString()};
+  scores[current]=preview(current,text);trialStatus();
+};
+el('remaining').onclick=()=>{
+  const i=filings.indexOf(current);
+  const acc=[...filings.slice(i+1),...filings.slice(0,i+1)].find(k=>!trials[k]);
+  if(acc)filter('all',prompts[acc].ids[0]);
+};
+el('download').onclick=()=>{
+  const log={protocol,provider:'manual',model:'private-chat',responses:trials};
+  const link=node('a',null);
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(log,null,2)],{type:'application/json'}));
+  link.download='run-chat.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+function followLink(){
+  const [key,id]=location.hash.slice(1).split('/');
+  if(Object.hasOwn(groups,key)&&groupCases(key).some(c=>c.id===id))filter(key,id,false);
+  else filter('all','amd_revenue',false);
+}
+window.addEventListener('hashchange',followLink);
+followLink();
+</script>
+</body>
+</html>

@@ -58,6 +58,19 @@ The [Qwen4 response log](runs/host-horde.json) illustrates why the columns diffe
 
 In the [Qwen3.8 Flash Next run](runs/host-flash.json), seven replies hit the output limit without a decodable answer. That accounts for 31 of its 32 invalid answers. The reported score includes all 100 questions. Raising the cap would change the protocol.
 
+### Nemotron on OpenRouter
+
+On December 26, 2026, [Super VL](runs/or-nvidia-nemotron-3-5-super-vl.json) matched 65 of 98 final values and units. On 44 of those 65 answers, at least one supporting field was wrong. For example, it got [NVIDIA's revenue growth](https://bortlesboat.github.io/sec-filing-checks/#all/nvda_revenue) right at 114.20%. It copied 60,922 and 130,497 from a table in millions into fields that asked for whole dollars. The percentage survives that mistake because both numbers have the same scale.
+
+[Lightning](runs/or-nvidia-nemotron-3-5-lightning.json) resumed after seven filings and kept the original replies. Six replies contained invalid JSON, affecting 23 of its 28 invalid answers. Each run has 23 responses from Nvidia. All 46 reported zero cost.
+
+To reproduce these runs with the settings above, choose fresh output paths. If interrupted, repeat the command with `--resume`.
+
+```sh
+python -m leaderboard.run --openrouter nvidia/nemotron-3.5-super-vl:free --out super-vl.json
+python -m leaderboard.run --openrouter nvidia/nemotron-3.5-lightning:free --out lightning.json
+```
+
 ## What the scores mean
 
 | Column | Criterion |

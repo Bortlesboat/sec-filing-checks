@@ -42,6 +42,42 @@
       }
     },
     {
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "provider": "openrouter",
+      "route": "OpenRouter",
+      "date": "2026-12-26",
+      "log": "leaderboard/runs/or-nvidia-nemotron-3-5-super-vl.json",
+      "exact": 21,
+      "inputs": 27,
+      "value": 65,
+      "cutoffs": 0,
+      "invalid": 1,
+      "only_value_missed": 6,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 14,
+        "treasury": 7
+      }
+    },
+    {
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "provider": "openrouter",
+      "route": "OpenRouter",
+      "date": "2026-12-26",
+      "log": "leaderboard/runs/or-nvidia-nemotron-3-5-lightning.json",
+      "exact": 6,
+      "inputs": 8,
+      "value": 25,
+      "cutoffs": 0,
+      "invalid": 28,
+      "only_value_missed": 2,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 4,
+        "treasury": 2
+      }
+    },
+    {
       "model": "qwen3.5:4b",
       "provider": "ollama",
       "route": "Ollama 0.40.5 / nvfp4",

@@ -54,6 +54,10 @@ If a response hits the output limit without a single decodable answer, the runne
 
 The first local runs used Ollama 0.40.5. Each log identifies the local model digest and quantization. For Qwen4 35B A3B, a preliminary request reported an automatic context adjustment. The runner rejected that request before scoring. All ranked volunteer runs use an explicit 16,384-token context and reject context adjustments.
 
+The [Qwen4 response log](runs/host-horde.json) illustrates why the columns differ. On 24 questions every input matched and only the final value was wrong. Its 13 invalid answers all supplied an extra share-basis field on statement EPS questions. The requested format allows that field only on `per_share` questions. The [Qwen3 8B run](runs/qwen3-8b.json) got 20 numbers and units right, but none of those responses also matched every source field.
+
+In the [Qwen3.8 Flash Next run](runs/host-flash.json), seven replies hit the output limit without a decodable answer. That accounts for 31 of its 32 invalid answers. The reported score includes all 100 questions. Raising the cap would change the protocol.
+
 ## What the scores mean
 
 | Column | Criterion |
@@ -81,3 +85,5 @@ Inputs and Value overlap. Adding the columns would double-count correct answers.
 Share the exact command, model version, completion dates, execution settings and any service interruptions. Include a complete, reviewed JSON response file under `leaderboard/runs/`. Never include credentials, machine names, private reasoning, request IDs or account details. Avoid cherry-picking among runs. The table accepts one entry per provider, model and local weight digest.
 
 Run `python -m leaderboard.build` and `python -m unittest -v`. Review the generated [README table](../README.md) and [interactive page](../docs/index.html). Anyone can fabricate a log. Public review and reproducible commands matter even when every file passes validation.
+
+After a change passes CI on `main`, maintainers publish just the contents of `docs/` at the root of the `gh-pages` branch. Check both the page and the JSON download against the reviewed build.

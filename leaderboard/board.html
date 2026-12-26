@@ -77,6 +77,8 @@ th:first-child,td:first-child{padding-left:0;text-align:left;position:sticky;lef
 td:first-child,thead th{font-size:12px;color:var(--dim);font-weight:500}
 td:first-child{width:21%}
 td:nth-child(2){font-weight:600}
+td.basis,thead th{white-space:normal}
+td.basis{max-width:150px}
 td.miss{color:var(--miss)}
 td.pass{color:var(--green)}
 td.blank{color:var(--dim)}
@@ -286,6 +288,7 @@ function rank(){
 }
 function pretty(key,v){
   if(v===undefined)return '—';
+  if(key==='basis')return v.replaceAll('_',' ');
   if(key!=='accession'&&/^-?\d+(\.\d+)?$/.test(v)&&v.length<16)return fmt.format(Number(v));
   return v;
 }
@@ -308,6 +311,7 @@ function inspect(updateLink=true){
     if(!(k in ref)&&!opinions.some(v=>v&&k in v))continue;
     const tr=body.insertRow();
     let key=k.replace('inputs.','').replaceAll('_',' ').replace(/\b(usd|btc|sol|eth|eps|hype)\b/g,m=>m.toUpperCase());
+    if(c.id==='purr')key=key.replace('numerator','HYPE');
     tr.append(node('td',key[0].toUpperCase()+key.slice(1)),node('td',pretty(k,ref[k])));
     opinions.forEach((r,i)=>{
       const failed=errors[i].includes(k);
@@ -315,6 +319,7 @@ function inspect(updateLink=true){
       if(failed&&r)cell.append(' ×');
       tr.append(cell);
     });
+    if(k==='basis')for(const td of [...tr.cells].slice(1))td.classList.add('basis');
   }
   const scroll=node('div',null,'scroll');
   scroll.tabIndex=0;scroll.setAttribute('aria-label','Reported fields and reference');scroll.append(table);
@@ -422,7 +427,7 @@ el('download').onclick=()=>{
 function followLink(){
   const [key,id]=location.hash.slice(1).split('/');
   if(Object.hasOwn(groups,key)&&groupCases(key).some(c=>c.id===id))filter(key,id,false);
-  else filter('all','amd_revenue',false);
+  else filter('all','purr',false);
 }
 window.addEventListener('hashchange',followLink);
 followLink();

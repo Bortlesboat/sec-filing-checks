@@ -10,6 +10,7 @@ One request per filing. Each model gets the same selected rows and questions, wi
 | Model and responses | Served by | Exact / 100 | Inputs / 98 | Value / 98 | Cutoffs / 2 | Invalid |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | [Qwen/Qwen4-35B-A3B](leaderboard/runs/host-horde.json) | AI Horde | **62** | 84 | 61 | 2 | 13 |
+| [Qwen/Qwen3.8-Flash-Next](leaderboard/runs/host-flash.json) | AI Horde | **52** | 66 | 51 | 1 | 32 |
 | [qwen3.5:4b](leaderboard/runs/qwen35-4b.json) | Ollama 0.40.5 / nvfp4 | **3** | 2 | 16 | 1 | 36 |
 | [qwen3:8b](leaderboard/runs/qwen3-8b.json) | Ollama 0.40.5 / Q4_K_M | **0** | 4 | 20 | 0 | 10 |
 <!-- scores:end -->
@@ -27,6 +28,8 @@ Hyperliquid Strategies added **9,248,773 HYPE** in one quarter. Did an outstandi
 | HYPE held | 29,275,085 | 38,523,858 | +31.59% |
 | Common shares outstanding | 200,550,458 | 272,478,097 | +35.87% |
 | **HYPE per share** | **0.145974** | **0.141383** | **−3.14%** |
+
+In the [Qwen4 35B A3B run](https://bortlesboat.github.io/sec-filing-checks/#all/purr), the model copied all four inputs correctly and reported a **43.08% increase**. Shares grew faster than token holdings, so HYPE per share fell.
 
 The cover page gives a real share count, but it's from November 4. Using it for September produces **−4.73%**. The grader identifies the exact field that went wrong.
 

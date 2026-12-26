@@ -24,6 +24,24 @@
       }
     },
     {
+      "model": "Qwen/Qwen3.8-Flash-Next",
+      "provider": "horde",
+      "route": "AI Horde",
+      "date": "2026-12-26",
+      "log": "leaderboard/runs/host-flash.json",
+      "exact": 52,
+      "inputs": 66,
+      "value": 51,
+      "cutoffs": 1,
+      "invalid": 32,
+      "only_value_missed": 15,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 46,
+        "treasury": 6
+      }
+    },
+    {
       "model": "qwen3.5:4b",
       "provider": "ollama",
       "route": "Ollama 0.40.5 / nvfp4",

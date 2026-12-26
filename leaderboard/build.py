@@ -28,10 +28,8 @@ def flatten(obj):
     return out
 
 
-def results():
-    records = []
-    seen = set()
-    for path in sorted((ROOT / "runs").glob("*.json")):
+def reviewed(folder):
+    for path in sorted((ROOT / folder).glob("*.json")):
         if not path.stem.replace("-", "").isalnum():
             raise ValueError(f"Unsafe run name {path.name}")
         run = load_run(path)
@@ -40,28 +38,53 @@ def results():
         stats = score(run)
         model, provider = run["model"], run["provider"]
         identity = (provider, model, run.get("digest"))
-        if identity in seen:
+        completed = max(timestamp(r) for r in run["responses"].values())
+        info = {"date": completed.astimezone(timezone.utc).date().isoformat()}
+        for field in ("contributor", "declared_access", "reasoning_effort"):
+            if field in run:
+                info[field] = run[field]
+        yield path, identity, run, stats, info
+
+
+def results():
+    records = {}
+    receipts = {}
+    for path, identity, run, stats, info in reviewed("runs"):
+        provider, model, _ = identity
+        if identity in records:
             raise ValueError(f"Duplicate run for {identity}")
-        seen.add(identity)
+        receipts[identity] = [run["responses"]]
         if provider == "ollama":
             route = f"Ollama {run['runtime']} / {run['quantization']}"
         else:
             route = PROVIDERS[provider]
         submitted = decode(run)
-        completed = max(timestamp(r) for r in run["responses"].values())
-        records.append(
-            {
-                "model": model,
-                "file": path.name,
-                "route": route,
-                "date": completed.astimezone(timezone.utc).date().isoformat(),
-                "stats": stats,
-                "predictions": {k: flatten(v) for k, v in submitted.items()},
-            }
-        )
+        records[identity] = {
+            "model": model,
+            "file": path.name,
+            "route": route,
+            **info,
+            "stats": stats,
+            "predictions": {k: flatten(v) for k, v in submitted.items()},
+        }
     if not records:
         raise ValueError("No complete runs")
-    return sorted(records, key=lambda r: (-r["stats"]["exact"], r["model"]))
+    # Keep reruns visible without selecting the best score or changing the ranking.
+    for path, identity, run, stats, info in reviewed("replications"):
+        if identity not in records:
+            raise ValueError(f"No matching primary run for {path.name}")
+        if run["responses"] in receipts[identity]:
+            raise ValueError(f"Copied response log in {path.name}")
+        receipts[identity].append(run["responses"])
+        records[identity].setdefault("replications", []).append(
+            {**info, "file": path.name, "exact": stats["exact"]}
+        )
+    return sorted(records.values(), key=lambda r: (-r["stats"]["exact"], r["model"]))
+
+
+def credit(row):
+    handle = row.get("contributor")
+    return f" by [@{handle}](https://github.com/{handle})" if handle else ""
 
 
 def markdown(rows):
@@ -71,7 +94,12 @@ def markdown(rows):
     ]
     for r in rows:
         s = r["stats"]
-        link = f"[{r['model']}](leaderboard/runs/{r['file']})"
+        link = f"[{r['model']}](leaderboard/runs/{r['file']})" + credit(r)
+        for replica in r.get("replications", []):
+            link += (
+                f"<br>[Rerun {replica['exact']}/100](leaderboard/replications/{replica['file']})"
+            )
+            link += credit(replica)
         table.append(
             f"| {link} | {r['route']} | **{s['exact']}** | {s['evidence']} | "
             f"{s['value_matches']} | {s['cutoffs']} | {len(s['unparsed'])} |"
@@ -98,8 +126,17 @@ def summary(rows):
                 "invalid": len(stats["unparsed"]),
                 "only_value_missed": len(stats["value_only_misses"]),
                 "exact_by_category": stats["by_type"],
+                **{
+                    k: row[k]
+                    for k in ("contributor", "declared_access", "reasoning_effort")
+                    if k in row
+                },
             }
         )
+        if row.get("replications"):
+            runs[-1]["replications"] = [
+                {**r, "log": "leaderboard/replications/" + r["file"]} for r in row["replications"]
+            ]
     totals = rows[0]["stats"]
     return {
         "protocol": VERSION,

@@ -49,6 +49,7 @@ h3{font-size:clamp(19px,2.7vw,24px);line-height:1.29;max-width:820px;letter-spac
 .model a{display:block;font-weight:650;overflow-wrap:anywhere;text-decoration:none}
 .model a:hover{text-decoration:underline}
 .model small{display:block;margin-top:2px;font-size:12px}
+.model small a{display:inline;font-weight:inherit;text-decoration:underline}
 .num{text-align:right}
 .score{font:normal 27px/1 var(--serif);letter-spacing:-.05em;color:var(--green);font-variant-numeric:lining-nums tabular-nums}
 .track{height:16px;display:flex;overflow:hidden;border-radius:3px}
@@ -187,7 +188,7 @@ footer{margin-top:23px;padding-top:14px;border-top:1px solid var(--rule)}
   <p>Exact requires the correct filing number, period, basis where applicable, normalized inputs, unit and final value. Two questions instead require declining to answer before the filing became available. Invalid or missing answers count as misses.</p>
   <p>Inputs counts numeric questions where all fields except the final number match. Value counts matches on the number and unit alone. A correct guess can earn Value credit and still fail Exact. Each model has one run. Hosted model identities are reported by the provider.</p>
 </details>
-<footer><span>Filing tables · v1</span><a href="results.json" download>Download scores (JSON)</a><a href="https://github.com/Bortlesboat/sec-filing-checks/blob/main/SOURCES.md">All SEC sources ↗</a></footer>
+<footer><span>Filing tables · v1</span><a href="results.json" download>Download scores (JSON)</a><a href="https://github.com/Bortlesboat/sec-filing-checks/blob/main/SOURCES.md">All SEC sources ↗</a><a href="https://github.com/Bortlesboat/sec-filing-checks/blob/main/CONTRIBUTING.md">Submit a model run ↗</a></footer>
 <noscript>View the <a href="https://github.com/Bortlesboat/sec-filing-checks">static leaderboard</a> on GitHub.</noscript>
 </main>
 <script id="data" type="application/json">__BENCHMARK__</script>
@@ -195,7 +196,7 @@ footer{margin-top:23px;padding-top:14px;border-top:1px solid var(--rule)}
 'use strict';
 const el = id => document.getElementById(id);
 const {cases,runs,prompts,protocol} = JSON.parse(el('data').textContent);
-const repo = 'https://github.com/Bortlesboat/sec-filing-checks/blob/main/leaderboard/runs/';
+const repo = 'https://github.com/Bortlesboat/sec-filing-checks/blob/main/leaderboard/';
 const groups = {all:'All',per_share:'Per share',treasury:'Treasury',statements:'Statements'};
 const groupCases = key => cases.filter(q => key==='all'||q.category===key);
 const fmt = new Intl.NumberFormat('en-US',{maximumFractionDigits:8});
@@ -212,6 +213,9 @@ const anchor = (url,label) => {
   link.rel='noopener noreferrer';
   return link;
 };
+function credit(line,run){
+  if(run.contributor)line.append(' · ',anchor('https://github.com/'+run.contributor,'@'+run.contributor));
+}
 function name(run){
   return run.model.split('/').pop().replace(/:free$/,'').replace(/^qwen3\.5:4b$/i,'Qwen3.5 4B').replace(/^qwen3:8b$/i,'Qwen3 8B')
     .replace(/^Qwen3\.8-Flash-Next$/i,'Qwen3.8 Flash Next').replace(/^Qwen4-35B-A3B$/,'Qwen4 35B A3B')
@@ -258,7 +262,18 @@ function rank(){
   for(const entry of ordered){
     const {run}=entry, line=node('div',null,'row');
     const title=node('div',null,'model');
-    title.append(anchor(repo+run.file,name(run)),node('small',run.route));
+    const details=node('small',run.route);
+    if(run.reasoning_effort && run.reasoning_effort!=='provider-default'){
+      details.append(' · '+(run.reasoning_effort==='none'?'reasoning off':run.reasoning_effort+' reasoning'));
+    }
+    credit(details,run);
+    title.append(anchor(repo+'runs/'+run.file,name(run)),details);
+    if(category==='all')for(const rerun of run.replications||[]){
+      const label=node('small',null);
+      label.append(anchor(repo+'replications/'+rerun.file,'Rerun '+rerun.exact+'/100'));
+      credit(label,rerun);
+      title.append(label);
+    }
     const bar=node('div',null,'track');
     bar.setAttribute('role','img');
     const labels=['exact','value','evidence','invalid'];

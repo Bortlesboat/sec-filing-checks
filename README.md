@@ -21,6 +21,10 @@ Inputs and final values are scored separately on the 98 numeric questions. The o
 
 [Try a filing in a chat](https://bortlesboat.github.io/sec-filing-checks/#all/purr) · [Download scores (JSON)](https://bortlesboat.github.io/sec-filing-checks/results.json) · [Method and reproduction](leaderboard/README.md)
 
+**[Run a model](CONTRIBUTING.md#submit-a-model-run)** · [Pick a first issue](https://github.com/Bortlesboat/sec-filing-checks/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Compare provider options](leaderboard/README.md#account-based-providers)
+
+One submission covers all 100 questions in 23 prompts. Use a volunteer AI Horde worker without an API key, run local Ollama weights, or bring your own eligible provider account. Independent reruns appear alongside the original score.
+
 ## One question, three share counts
 
 Hyperliquid Strategies added **9,248,773 HYPE** in one quarter. Did an outstanding common share represent more HYPE?
@@ -123,6 +127,8 @@ Install the optional server with `python -m pip install ".[mcp]"` from the check
 `list_cases` accepts an optional ticker and category. `get_question` takes a case ID and returns a prompt with source links. Neither tool exposes answers. Grade the output separately.
 
 ## Contribute
+
+Submit a [model run or replication](CONTRIBUTING.md#submit-a-model-run) and a short explanation of one answer. Every score is useful, including a zero.
 
 Bring [one filing that breaks a plausible calculation](CONTRIBUTING.md). Include a source reconciliation and a test that fails for the tempting wrong answer. Run `python -m unittest -v` to check the suite. The MCP test runs when the extra is installed.
 

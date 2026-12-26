@@ -1,4 +1,4 @@
-"""Collect one response per filing from a local model or a named free route."""
+"""Collect one response per filing from a local model or a named hosted route."""
 
 import argparse
 import json
@@ -12,7 +12,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from .protocol import LIMIT, SYSTEM, TEMPERATURE, VERSION, packets
-from .score import public_response
+from .providers import HOSTED, catalog, configure_chat, served_ids
+from .score import check_contributor, load_run, public_response, validate_run
 
 OLLAMA = "http://127.0.0.1:11434/api/"
 OPENROUTER = "https://openrouter.ai/api/v1/"
@@ -127,6 +128,35 @@ def hosted(model, prompt, key):
     }
 
 
+def account_chat(provider, model, prompt, connection):
+    """Send only to the chosen account. Never infer a zero charge from missing usage."""
+    endpoint, key = connection
+    body = configure_chat(provider, chat_request(model, prompt))
+    reply = request(endpoint, body, key)
+    if reply.get("error") or reply.get("model") not in served_ids(provider, model):
+        raise ValueError("Missing completion or unexpected served model")
+    for fields in (reply, reply.get("usage") or {}):
+        for field in ("cost", "cost_usd"):
+            if field in fields and not zero(fields[field]):
+                raise ValueError("Provider reported a charge or an invalid cost. Check billing.")
+    choices = reply.get("choices")
+    if not isinstance(choices, list) or len(choices) != 1:
+        raise ValueError("Expected one completion")
+    choice = choices[0]
+    # Do not copy request IDs, hidden thoughts, signatures or other response fields.
+    text = choice["message"].get("content")
+    if text is None and choice["finish_reason"] in {"length", "content_filter"}:
+        text = ""
+    if not isinstance(text, str) or re.search(r"</?think(?:ing)?>", text, re.IGNORECASE):
+        raise ValueError("Expected final answer text without private reasoning")
+    return {
+        "text": text,
+        "finish": choice["finish_reason"],
+        "served_model": reply["model"],
+        "backend": HOSTED[provider].name,
+    }
+
+
 def installed_model(model):
     if "cloud" in model.lower() or "remote" in model.lower():
         raise ValueError("Only locally installed Ollama weights are supported")
@@ -163,31 +193,61 @@ def local(model, prompt):
     return {"text": reply["response"], "finish": reply["done_reason"]}
 
 
-def collect(provider, model, path, *, plan=False, resume=False, key=None):
+def collect(
+    provider,
+    model,
+    path,
+    *,
+    plan=False,
+    resume=False,
+    key=None,
+    confirmation=None,
+    contributor=None,
+):
     batches = packets()
     meta = {"protocol": VERSION, "provider": provider, "model": model}
+    spec = HOSTED.get(provider)
+    if contributor is not None:
+        check_contributor(contributor)
+        meta["contributor"] = contributor
+    if confirmation and (not spec or confirmation != spec.access):
+        raise ValueError("The account confirmation does not match this route")
     if provider == "ollama":
         meta.update(installed_model(model))
     elif provider == "openrouter":
         require_free(model, request(OPENROUTER + "models")["data"])
     elif provider == "horde":
         horde_preflight(model)
+    elif spec:
+        meta.update(spec.settings(model))
     else:
         raise ValueError("Unknown provider")
     if plan:
-        print(json.dumps({**meta, "requests": len(batches)}, indent=2))
+        details = {**meta, "requests": len(batches)}
+        if spec:
+            details.update(
+                check="offline model list only",
+                environment=spec.environment,
+                requires="--confirm-" + spec.access,
+                max_output_tokens=LIMIT * len(batches),
+                interval_seconds=spec.interval,
+            )
+        print(json.dumps(details, indent=2))
         return
     if provider == "openrouter" and not key:
         raise ValueError("Set OPENROUTER_API_KEY for a named free route")
     if not path:
         raise ValueError("Provide --out with a new JSON path")
+    connection = spec.connection(confirmation) if spec else None
+    temp = path.with_suffix(path.suffix + ".part")
+    if temp.exists():
+        raise ValueError("Inspect the interrupted .part file before resuming")
     if resume:
-        run = json.loads(path.read_text(encoding="utf-8"))
-        if any(run[k] != value for k, value in meta.items()):
-            raise ValueError("The saved protocol or model differs")
-        for acc, row in run["responses"].items():
-            if row["prompt_sha256"] != batches[acc]["sha256"]:
-                raise ValueError("Prompt changed since the run began")
+        run = load_run(path)
+        if {k: v for k, v in run.items() if k != "responses"} != meta:
+            raise ValueError("The saved run settings differ")
+        known = {acc: batch for acc, batch in batches.items() if acc in run["responses"]}
+        validate_run(run, known)
     else:
         run = {**meta, "responses": {}}
         with path.open("x", encoding="utf-8") as out:
@@ -195,7 +255,11 @@ def collect(provider, model, path, *, plan=False, resume=False, key=None):
     for i, (acc, batch) in enumerate(batches.items(), 1):
         if acc in run["responses"]:
             continue
-        if provider == "ollama":
+        if spec:
+            if run["responses"]:
+                time.sleep(spec.interval)
+            result = account_chat(provider, model, batch["prompt"], connection)
+        elif provider == "ollama":
             result = local(model, batch["prompt"])
         else:
             if run["responses"]:
@@ -211,7 +275,6 @@ def collect(provider, model, path, *, plan=False, resume=False, key=None):
             "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             **public_response(result, batch["questions"]),
         }
-        temp = path.with_suffix(path.suffix + ".part")
         with temp.open("x", encoding="utf-8") as out:
             json.dump(run, out, indent=2)
             out.write("\n")
@@ -220,16 +283,40 @@ def collect(provider, model, path, *, plan=False, resume=False, key=None):
 
 
 def main():
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     group = cli.add_mutually_exclusive_group(required=True)
     group.add_argument("--ollama", metavar="TAG")
     group.add_argument("--openrouter", metavar="MODEL:free")
     group.add_argument("--horde", metavar="WORKER_MODEL")
-    cli.add_argument("--plan", action="store_true", help="check availability without inference")
+    for route, spec in HOSTED.items():
+        group.add_argument("--" + route, metavar="MODEL", help=spec.name)
+    group.add_argument(
+        "--list-hosted", action="store_true", help="list account-based routes offline"
+    )
+    access = cli.add_mutually_exclusive_group()
+    access.add_argument(
+        "--confirm-free-tier",
+        dest="confirmation",
+        action="store_const",
+        const="free-tier",
+        help="I checked this account cannot bill overages",
+    )
+    access.add_argument(
+        "--confirm-trial",
+        dest="confirmation",
+        action="store_const",
+        const="trial",
+        help="I checked this is a trial with paid usage disabled",
+    )
+    cli.add_argument("--contributor", help="optional public GitHub handle for attribution")
+    cli.add_argument("--plan", action="store_true", help="check the route without inference")
     cli.add_argument("--out", type=Path)
     cli.add_argument("--resume", action="store_true", help="skip saved requests after interruption")
     args = cli.parse_args()
-    provider = next(p for p in ("ollama", "openrouter", "horde") if getattr(args, p))
+    if args.list_hosted:
+        print(json.dumps(catalog(), indent=2))
+        return
+    provider = next(p for p in ("ollama", "openrouter", "horde", *HOSTED) if getattr(args, p))
     try:
         collect(
             provider,
@@ -237,19 +324,20 @@ def main():
             args.out,
             plan=args.plan,
             resume=args.resume,
-            key=os.getenv("OPENROUTER_API_KEY"),
+            key=os.getenv("OPENROUTER_API_KEY")
+            if provider == "openrouter" and not args.plan
+            else None,
+            confirmation=args.confirmation,
+            contributor=args.contributor,
         )
     except urllib.error.HTTPError as exc:
         # Avoid logging provider payloads, private request IDs and credentials.
-        try:
-            code = json.loads(exc.read(8192)).get("error", {}).get("code")
-        except (AttributeError, ValueError):
-            code = None
-        label = code if isinstance(code, str) and re.fullmatch(r"[\w.-]{1,64}", code) else ""
         delay = exc.headers.get("Retry-After", "")
-        hint = f" Retry after {delay} seconds." if delay.isdigit() else ""
-        cli.error(f"HTTP {exc.code} {label}.{hint} Saved completions are preserved.")
-    except (ValueError, OSError, KeyError, IndexError, TypeError) as exc:
+        hint = f" Retry after {delay} seconds." if re.fullmatch(r"[0-9]{1,7}", delay) else ""
+        cli.error(f"HTTP {exc.code}.{hint} Saved completions are preserved. Use --resume.")
+    except (OSError, KeyError, IndexError, AttributeError, TypeError, UnicodeError):
+        cli.error("Connection, response or file error. Check saved replies before resuming.")
+    except ValueError as exc:
         cli.error(str(exc))
 
 

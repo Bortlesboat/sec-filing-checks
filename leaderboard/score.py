@@ -12,13 +12,22 @@ from pathlib import Path
 from sec_filing_checks import CASES, answers, grade, parse_predictions
 
 from .protocol import VERSION, packets
+from .providers import HOSTED, served_ids
 
 PROVIDERS = {
     "ollama": "Ollama",
     "openrouter": "OpenRouter",
     "horde": "AI Horde",
     "manual": "Unverified chat",
+    **{route: spec.name for route, spec in HOSTED.items()},
 }
+
+
+def check_contributor(name):
+    if not isinstance(name, str) or not re.fullmatch(
+        r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}", name
+    ):
+        raise ValueError("Use a public GitHub handle without the @ prefix")
 
 
 def timestamp(row):
@@ -33,10 +42,20 @@ def validate_run(run, batches):
         raise ValueError("Unknown evaluation protocol")
     provider = run["provider"]
     model = run["model"]
-    if provider not in PROVIDERS or not re.fullmatch(r"[A-Za-z0-9._:/-]{1,120}", model):
+    if provider not in PROVIDERS or not isinstance(model, str):
         raise ValueError("Invalid provider or model")
     fields = {"protocol", "model", "provider", "responses"}
     receipt = {"prompt_sha256", "text", "finish", "at"}
+    if "contributor" in run and provider != "manual":
+        check_contributor(run["contributor"])
+        fields.add("contributor")
+    if provider in HOSTED:
+        settings = HOSTED[provider].settings(model)
+        if any(run.get(k) != v for k, v in settings.items()):
+            raise ValueError("Missing or incorrect account declaration or reasoning setting")
+        fields.update(settings)
+    elif not re.fullmatch(r"[A-Za-z0-9._:/-]{1,120}", model):
+        raise ValueError("Invalid provider or model")
     if provider == "ollama":
         fields.update({"runtime", "digest", "quantization"})
         if not re.fullmatch(r"[0-9a-f]{64}", run["digest"]):
@@ -47,7 +66,7 @@ def validate_run(run, batches):
             raise ValueError("Missing Ollama runtime or quantization")
     elif provider == "openrouter" and not model.endswith(":free"):
         raise ValueError("Expected a named free route")
-    if provider in {"openrouter", "horde"}:
+    if provider not in {"ollama", "manual"}:
         receipt.update({"served_model", "backend"})
     if provider == "openrouter":
         receipt.add("cost_usd")
@@ -73,7 +92,12 @@ def validate_run(run, batches):
             raise ValueError(f"Unexpected receipt metadata for {acc}")
         if provider == "openrouter" and (type(row["cost_usd"]) is not int or row["cost_usd"] != 0):
             raise ValueError("Expected a zero cost receipt")
-        if provider not in {"ollama", "manual"}:
+        if provider in HOSTED:
+            if row.get("backend") != PROVIDERS[provider] or row.get(
+                "served_model"
+            ) not in served_ids(provider, model):
+                raise ValueError(f"Wrong route or missing provider for {acc}")
+        elif provider in {"horde", "openrouter"}:
             valid = {model, model.removesuffix(":free")} if provider == "openrouter" else {model}
             if row["served_model"] not in valid or not row["backend"]:
                 raise ValueError(f"Wrong route or missing provider for {acc}")
@@ -82,7 +106,7 @@ def validate_run(run, batches):
 def unpack(text, questions):
     """Expand a compact reply. No numeric repairs, scale conversions or calculations."""
     text = text.strip()
-    fence = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, flags=re.S | re.I)
+    fence = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, flags=re.DOTALL | re.IGNORECASE)
     try:
         raw = parse_predictions(fence.group(1) if fence else text)
     except (ValueError, InvalidOperation, RecursionError):

@@ -22,7 +22,7 @@ python -m leaderboard.protocol > questions-batched.json
 python -m leaderboard.build --check
 ```
 
-For a fresh local run, install [Ollama](https://ollama.com/) and use a model already present in `ollama list`. The runner never pulls weights. Plan mode checks the local installation or a provider's current catalog without generating text.
+For a fresh local run, install [Ollama](https://ollama.com/) and use a model already present in `ollama list`. The runner never pulls weights. Plan mode checks the local installation or a supported catalog without generating text. For the four [account-based providers](#account-based-providers), the catalog is an offline list of supported model IDs.
 
 ```sh
 python -m leaderboard.run --ollama qwen3.5:4b --plan
@@ -47,6 +47,43 @@ python -m leaderboard.run --openrouter z-ai/glm-5.3:free --out run-glm.json
 ```
 
 After a network interruption, rerun the same command with `--resume`. The runner skips every saved response, including invalid JSON. A model that gives a bad answer cannot earn a retry. A missing provider response leaves an incomplete run. The scoreboard requires all 23 receipts and rejects mismatched prompt hashes.
+
+## Account-based providers
+
+**Check your account before running inference.** Cloudflare, Groq, Gemini and Cerebras use the same endpoints for paid accounts. These commands cannot verify your plan, remaining quota or final bill. Only run with an account that cannot incur charges. If you are unsure, use the anonymous AI Horde route above. Keep keys in your local environment and out of files, shell arguments and CI.
+
+Use these offline commands to see the supported IDs, required environment variables, request count and output limit. They need no credentials and do not contact the providers.
+
+```sh
+python -m leaderboard.run --list-hosted
+python -m leaderboard.run --cloudflare "@cf/mistralai/mistral-small-3.1-24b-instruct" --plan
+python -m leaderboard.run --groq qwen/qwen3.8-27b --plan
+python -m leaderboard.run --gemini gemini-3.1-flash-lite --plan
+python -m leaderboard.run --cerebras gpt-oss-120b --plan
+```
+
+| Service | Environment variables | Account and model settings |
+| --- | --- | --- |
+| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Workers Free with usage available. Mistral Small 3.1, Granite 4.0 H Micro, Llama 3.3 70B and Gemma 4 26B use provider defaults for reasoning. |
+| [Groq](https://console.groq.com/docs/rate-limits) | `GROQ_API_KEY` | Free plan. Qwen3.8 27B requests reasoning off. GPT-OSS 20B and 120B request [low effort](https://console.groq.com/docs/reasoning). |
+| [Gemini](https://ai.google.dev/gemini-api/docs/rate-limits) | `GEMINI_API_KEY` | Eligible free project with billing disabled. Gemini 3.1 Flash-Lite uses [minimal thinking](https://ai.google.dev/gemini-api/docs/openai). Only send public data under the [unpaid service terms](https://ai.google.dev/gemini-api/terms). |
+| [Cerebras](https://inference-docs.cerebras.ai/support/rate-limits) | `CEREBRAS_API_KEY` | **Expiring trial only.** Check the account has unexpired credits and no paid usage. Qwen 3.8 27B requests reasoning off. GPT-OSS 120B requests low effort. |
+
+After checking the provider dashboard and model terms, choose one command for an eligible account. The flag records your declaration. For Cloudflare, review the [publication conditions in section 2.2.2](https://www.cloudflare.com/terms/) and include the full reproduction method.
+
+```sh
+python -m leaderboard.run --cloudflare "@cf/mistralai/mistral-small-3.1-24b-instruct" --confirm-free-tier --out run-mistral.json
+python -m leaderboard.run --groq qwen/qwen3.8-27b --confirm-free-tier --out run-qwen.json
+python -m leaderboard.run --gemini gemini-3.1-flash-lite --confirm-free-tier --out run-gemini.json
+```
+
+The trial uses its own confirmation. Skip this route if you have a pay-as-you-go account.
+
+```sh
+python -m leaderboard.run --cerebras gpt-oss-120b --confirm-trial --out run-cerebras.json
+```
+
+Each command uses one fixed endpoint and model. The runner stops on HTTP errors, a reported charge or a model mismatch. After a quota error, check your allowance and any retry delay before adding `--resume` to the same command. The runner retains the model ID, provider, reasoning setting and access declaration. An account declaration is not a zero-cost receipt. OpenRouter's separate receipt requirement still applies.
 
 If a response hits the output limit without a single decodable answer, the runner stores a SHA-256 checksum in `omitted_sha256` and leaves the text empty. This avoids publishing unfinished drafts. Every question in that response still earns zero.
 
@@ -95,7 +132,9 @@ Inputs and Value overlap. Adding the columns would double-count correct answers.
 
 ## Submit a reproducible run
 
-Share the exact command, model version, completion dates, execution settings and any service interruptions. Include a complete, reviewed JSON response file under `leaderboard/runs/`. Never include credentials, machine names, private reasoning, request IDs or account details. Avoid cherry-picking among runs. The table accepts one entry per provider, model and local weight digest.
+Share the exact command, model version, completion dates, execution settings and any service interruptions. Include a complete, reviewed JSON response file under `leaderboard/runs/`. Never include credentials, machine names, private reasoning, request IDs or account details. Avoid cherry-picking among runs. The table accepts one primary entry per provider, model and local weight digest.
+
+To receive credit, add `--contributor YOUR-GITHUB-HANDLE` when collecting the run. This optional public name appears in the log, table and downloadable scores. To reproduce an existing entry, submit the fresh log under [replications](replications/). See the [step-by-step guide](../CONTRIBUTING.md#submit-a-model-run) and [PR checklist](../.github/PULL_REQUEST_TEMPLATE/benchmark.md).
 
 Run `python -m leaderboard.build` and `python -m unittest -v`. Review the generated [README table](../README.md) and [interactive page](../docs/index.html). Anyone can fabricate a log. Public review and reproducible commands matter even when every file passes validation.
 

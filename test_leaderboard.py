@@ -238,7 +238,10 @@ class TransportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run.horde("model", "prompt")
 
-    @patch("leaderboard.run.installed_model", return_value={"runtime": "test"})
+    @patch(
+        "leaderboard.run.installed_model",
+        return_value={"runtime": "test", "digest": "a" * 64, "quantization": "test"},
+    )
     @patch("leaderboard.run.local")
     def test_resume_does_not_reroll(self, local, installed):
         first = {"text": "malformed output", "finish": "stop"}

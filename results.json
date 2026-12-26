@@ -1,0 +1,63 @@
+{
+  "protocol": "filing-tables-v1",
+  "filings": 23,
+  "questions": 100,
+  "numeric": 98,
+  "cutoffs": 2,
+  "runs": [
+    {
+      "model": "Qwen/Qwen4-35B-A3B",
+      "provider": "horde",
+      "route": "AI Horde",
+      "date": "2026-12-26",
+      "log": "leaderboard/runs/host-horde.json",
+      "exact": 62,
+      "inputs": 84,
+      "value": 61,
+      "cutoffs": 2,
+      "invalid": 13,
+      "only_value_missed": 24,
+      "exact_by_category": {
+        "per_share": 1,
+        "statements": 49,
+        "treasury": 12
+      }
+    },
+    {
+      "model": "qwen3.5:4b",
+      "provider": "ollama",
+      "route": "Ollama 0.40.5 / nvfp4",
+      "date": "2026-12-26",
+      "log": "leaderboard/runs/qwen35-4b.json",
+      "exact": 3,
+      "inputs": 2,
+      "value": 16,
+      "cutoffs": 1,
+      "invalid": 36,
+      "only_value_missed": 0,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 1,
+        "treasury": 2
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "provider": "ollama",
+      "route": "Ollama 0.40.5 / Q4_K_M",
+      "date": "2026-12-26",
+      "log": "leaderboard/runs/qwen3-8b.json",
+      "exact": 0,
+      "inputs": 4,
+      "value": 20,
+      "cutoffs": 0,
+      "invalid": 10,
+      "only_value_missed": 4,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 0,
+        "treasury": 0
+      }
+    }
+  ]
+}

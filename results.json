@@ -96,6 +96,24 @@
       }
     },
     {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "provider": "openrouter",
+      "route": "OpenRouter",
+      "date": "2026-12-27",
+      "log": "leaderboard/runs/or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning.json",
+      "exact": 2,
+      "inputs": 3,
+      "value": 14,
+      "cutoffs": 0,
+      "invalid": 46,
+      "only_value_missed": 1,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 0,
+        "treasury": 2
+      }
+    },
+    {
       "model": "qwen3:8b",
       "provider": "ollama",
       "route": "Ollama 0.40.5 / Q4_K_M",

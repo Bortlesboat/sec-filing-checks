@@ -12,7 +12,7 @@ from pathlib import Path
 from sec_filing_checks import CASES, answers, grade, parse_predictions
 
 from .protocol import VERSION, packets
-from .providers import HOSTED, served_ids
+from .providers import HOSTED, openrouter_settings, served_ids
 
 PROVIDERS = {
     "ollama": "Ollama",
@@ -64,8 +64,13 @@ def validate_run(run, batches):
             re.fullmatch(r"[A-Za-z0-9._-]{1,64}", run[k]) for k in ("runtime", "quantization")
         ):
             raise ValueError("Missing Ollama runtime or quantization")
-    elif provider == "openrouter" and not model.endswith(":free"):
-        raise ValueError("Expected a named free route")
+    elif provider == "openrouter":
+        if not model.endswith(":free"):
+            raise ValueError("Expected a named free route")
+        settings = openrouter_settings(model)
+        if any(run.get(k) != v for k, v in settings.items()):
+            raise ValueError("Missing or incorrect OpenRouter reasoning setting")
+        fields.update(settings)
     if provider not in {"ollama", "manual"}:
         receipt.update({"served_model", "backend"})
     if provider == "openrouter":

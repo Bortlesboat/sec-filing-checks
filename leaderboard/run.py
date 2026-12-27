@@ -12,7 +12,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from .protocol import LIMIT, SYSTEM, TEMPERATURE, VERSION, packets
-from .providers import HOSTED, catalog, configure_chat, served_ids
+from .providers import HOSTED, catalog, configure_chat, openrouter_settings, served_ids
 from .score import check_contributor, load_run, public_response, validate_run
 
 OLLAMA = "http://127.0.0.1:11434/api/"
@@ -51,6 +51,24 @@ def require_free(name, catalog):
     pricing = matches[0]["pricing"]
     if not {"prompt", "completion"} <= pricing.keys() or not all(map(zero, pricing.values())):
         raise ValueError("Could not verify zero prices for this model")
+    return matches[0]
+
+
+def openrouter_reasoning(model, catalog):
+    entry = require_free(model, catalog)
+    capabilities = entry.get("reasoning") or {}
+    effort = openrouter_settings(model).get("reasoning_effort")
+    if not effort:
+        if capabilities.get("mandatory"):
+            raise ValueError("This model requires reasoning. No reviewed setting for this route.")
+        return {"enabled": False, "exclude": True}
+    if capabilities.get("mandatory") is not True:
+        raise ValueError("The model's reasoning requirement changed. Check the catalog.")
+    if effort == "required":
+        return {"enabled": True, "exclude": True}
+    if effort not in (capabilities.get("supported_efforts") or []):
+        raise ValueError("The model no longer advertises the requested reasoning effort")
+    return {"effort": effort, "exclude": True}
 
 
 def chat_request(model, prompt):
@@ -100,13 +118,27 @@ def horde(model, prompt):
     }
 
 
+def final_answer(reply):
+    """Retain only the final text and finish status, never private reasoning or IDs."""
+    choices = reply.get("choices")
+    if not isinstance(choices, list) or len(choices) != 1:
+        raise ValueError("Expected one completion")
+    choice = choices[0]
+    text = choice["message"].get("content")
+    if text is None and choice["finish_reason"] in {"length", "content_filter"}:
+        text = ""
+    if not isinstance(text, str) or re.search(r"</?think(?:ing)?>", text, re.IGNORECASE):
+        raise ValueError("Expected final answer text without private reasoning")
+    return {"text": text, "finish": choice["finish_reason"]}
+
+
 def hosted(model, prompt, key):
     if not key:
         raise ValueError("Set OPENROUTER_API_KEY for a named free route")
-    require_free(model, request(OPENROUTER + "models")["data"])
+    reasoning = openrouter_reasoning(model, request(OPENROUTER + "models")["data"])
     body = {
         **chat_request(model, prompt),
-        "reasoning": {"enabled": False, "exclude": True},
+        "reasoning": reasoning,
         "provider": {
             "allow_fallbacks": False,
             "max_price": {"prompt": 0, "completion": 0, "request": 0},
@@ -118,10 +150,8 @@ def hosted(model, prompt, key):
     # Some providers return the canonical model ID without the routing suffix.
     if reply.get("model") not in (model, model.removesuffix(":free")):
         raise ValueError("Response model differs from the requested model")
-    choice = reply["choices"][0]
     return {
-        "text": choice["message"].get("content") or "",
-        "finish": choice["finish_reason"],
+        **final_answer(reply),
         "cost_usd": 0,
         "served_model": reply["model"],
         "backend": reply["provider"],
@@ -139,19 +169,8 @@ def account_chat(provider, model, prompt, connection):
         for field in ("cost", "cost_usd"):
             if field in fields and not zero(fields[field]):
                 raise ValueError("Provider reported a charge or an invalid cost. Check billing.")
-    choices = reply.get("choices")
-    if not isinstance(choices, list) or len(choices) != 1:
-        raise ValueError("Expected one completion")
-    choice = choices[0]
-    # Do not copy request IDs, hidden thoughts, signatures or other response fields.
-    text = choice["message"].get("content")
-    if text is None and choice["finish_reason"] in {"length", "content_filter"}:
-        text = ""
-    if not isinstance(text, str) or re.search(r"</?think(?:ing)?>", text, re.IGNORECASE):
-        raise ValueError("Expected final answer text without private reasoning")
     return {
-        "text": text,
-        "finish": choice["finish_reason"],
+        **final_answer(reply),
         "served_model": reply["model"],
         "backend": HOSTED[provider].name,
     }
@@ -215,7 +234,8 @@ def collect(
     if provider == "ollama":
         meta.update(installed_model(model))
     elif provider == "openrouter":
-        require_free(model, request(OPENROUTER + "models")["data"])
+        openrouter_reasoning(model, request(OPENROUTER + "models")["data"])
+        meta.update(openrouter_settings(model))
     elif provider == "horde":
         horde_preflight(model)
     elif spec:

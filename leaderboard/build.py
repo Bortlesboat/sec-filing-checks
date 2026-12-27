@@ -95,13 +95,16 @@ def markdown(rows):
     for r in rows:
         s = r["stats"]
         link = f"[{r['model']}](leaderboard/runs/{r['file']})" + credit(r)
+        route = r["route"]
+        if s["provider"] == "openrouter" and "reasoning_effort" in r:
+            route += f" · {r['reasoning_effort']} reasoning"
         for replica in r.get("replications", []):
             link += (
                 f"<br>[Rerun {replica['exact']}/100](leaderboard/replications/{replica['file']})"
             )
             link += credit(replica)
         table.append(
-            f"| {link} | {r['route']} | **{s['exact']}** | {s['evidence']} | "
+            f"| {link} | {route} | **{s['exact']}** | {s['evidence']} | "
             f"{s['value_matches']} | {s['cutoffs']} | {len(s['unparsed'])} |"
         )
     return "\n".join(table)

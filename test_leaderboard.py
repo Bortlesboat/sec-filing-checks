@@ -204,6 +204,103 @@ class TransportTests(unittest.TestCase):
                 run.require_free(self.model, [{"id": self.model, "pricing": pricing}])
 
     @patch("leaderboard.run.request")
+    def test_required_reasoning_is_pinned_and_private(self, http):
+        for model, level in (
+            ("recursive/flint-v1.1:free", "required"),
+            ("liquid/lfm-3-1.7b:free", "required"),
+            ("prime-intellect/intellect-4:free", "low"),
+            ("z-ai/glm-5.3:free", "low"),
+        ):
+            with self.subTest(model=model):
+                capabilities = {"mandatory": True}
+                if level == "low":
+                    capabilities["supported_efforts"] = ["max", "high", "low"]
+                entry = dict(self.entry(), id=model, reasoning=capabilities)
+                message = {"content": None, "reasoning": "private", "reasoning_details": [{}]}
+                response = {
+                    "model": model,
+                    "provider": "mock",
+                    "usage": {"cost": 0},
+                    "choices": [{"message": message, "finish_reason": "length"}],
+                }
+                http.side_effect = [{"data": [entry]}, response]
+                receipt = run.hosted(model, "prompt", "dummy")
+                body = http.call_args.args[1]
+                expected = {"effort": "low"} if level == "low" else {"enabled": True}
+                self.assertEqual(body["reasoning"], {**expected, "exclude": True})
+                self.assertEqual(body["max_tokens"], 1536)
+                self.assertEqual(receipt["text"], "")
+                self.assertEqual(receipt["finish"], "length")
+                self.assertNotIn("private", json.dumps(receipt))
+                self.assertEqual(run.openrouter_settings(model), {"reasoning_effort": level})
+                message["content"] = "<think>private</think>"
+                http.side_effect = [{"data": [entry]}, response]
+                with self.assertRaisesRegex(ValueError, "private reasoning"):
+                    run.hosted(model, "prompt", "dummy")
+
+    @patch("leaderboard.run.request")
+    def test_reasoning_drift_stops_before_inference(self, http):
+        for model, capabilities in (
+            (self.model, {"mandatory": True}),
+            ("recursive/flint-v1.1:free", {"mandatory": False}),
+            ("z-ai/glm-5.3:free", {"mandatory": True, "supported_efforts": ["high"]}),
+        ):
+            http.reset_mock()
+            http.return_value = {"data": [dict(self.entry(), id=model, reasoning=capabilities)]}
+            with self.assertRaisesRegex(ValueError, "reasoning"):
+                run.hosted(model, "prompt", "dummy")
+            http.assert_called_once_with(run.OPENROUTER + "models")
+
+    @patch("leaderboard.run.request")
+    def test_reasoning_run_cannot_change_settings_on_resume(self, http):
+        model = "z-ai/glm-5.3:free"
+        capabilities = {"mandatory": True, "supported_efforts": ["low", "high"]}
+        catalog = {"data": [dict(self.entry(), id=model, reasoning=capabilities)]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "run.json"
+            http.side_effect = [catalog, catalog, OSError("interrupted")]
+            with self.assertRaises(OSError):
+                run.collect("openrouter", model, path, key="dummy")
+            data = load_run(path)
+            self.assertEqual(data["reasoning_effort"], "low")
+            for update in ("high", None):
+                if update:
+                    data["reasoning_effort"] = update
+                else:
+                    del data["reasoning_effort"]
+                path.write_text(json.dumps(data), encoding="utf-8")
+                http.side_effect = [catalog]
+                with self.assertRaisesRegex(ValueError, "settings differ"):
+                    run.collect("openrouter", model, path, key="dummy", resume=True)
+                with self.assertRaisesRegex(ValueError, "reasoning setting"):
+                    score(data)
+
+    def test_reasoning_label_survives_scoring_and_publication(self):
+        model = "liquid/lfm-3-1.7b:free"
+        record = {
+            "protocol": VERSION,
+            "model": model,
+            "provider": "openrouter",
+            "reasoning_effort": "required",
+            "responses": control()["responses"],
+        }
+        for row in record["responses"].values():
+            row.update(backend="mock", served_model=model, cost_usd=0)
+        acc = next(iter(record["responses"]))
+        record["responses"][acc].update(text="", finish="length")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(build, "ROOT", Path(tmp)):
+            folder = Path(tmp) / "runs"
+            folder.mkdir()
+            (folder / "test.json").write_text(json.dumps(record), encoding="utf-8")
+            rows = build.results()
+            self.assertIn("OpenRouter · required reasoning", build.markdown(rows))
+            result = build.summary(rows)["runs"][0]
+            self.assertEqual(result["reasoning_effort"], "required")
+            missed = len(packets()[acc]["questions"])
+            self.assertEqual(result["invalid"], missed)
+            self.assertEqual(result["exact"], 100 - missed)
+
+    @patch("leaderboard.run.request")
     def test_no_fallback_or_charge(self, http):
         response = {
             "model": self.model,
@@ -219,6 +316,9 @@ class TransportTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     run.hosted(self.model, "prompt", "dummy")
             guard = http.call_args.args[1]["provider"]
+            self.assertEqual(
+                http.call_args.args[1]["reasoning"], {"enabled": False, "exclude": True}
+            )
             self.assertFalse(guard["allow_fallbacks"])
             self.assertEqual(guard["max_price"], {"prompt": 0, "completion": 0, "request": 0})
 

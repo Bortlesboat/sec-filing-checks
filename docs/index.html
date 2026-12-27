@@ -220,7 +220,9 @@ function name(run){
   return run.model.split('/').pop().replace(/:free$/,'').replace(/^qwen3\.5:4b$/i,'Qwen3.5 4B').replace(/^qwen3:8b$/i,'Qwen3 8B')
     .replace(/^Qwen3\.8-Flash-Next$/i,'Qwen3.8 Flash Next').replace(/^Qwen4-35B-A3B$/,'Qwen4 35B A3B')
     .replace(/^nemotron-3\.5-super-vl$/,'Nemotron 3.5 Super VL').replace(/^nemotron-3\.5-lightning$/,'Nemotron 3.5 Lightning')
-    .replace(/^nemotron-3-nano-omni-30b-a3b-reasoning$/,'Nemotron 3 Nano Omni 30B A3B');
+    .replace(/^nemotron-3-nano-omni-30b-a3b-reasoning$/,'Nemotron 3 Nano Omni 30B A3B')
+    .replace(/^flint-v1\.1$/,'Flint v1.1').replace(/^glm-5\.3$/,'GLM 5.3')
+    .replace(/^intellect-4$/,'INTELLECT-4').replace(/^lfm-3-1\.7b$/,'LFM3 1.7B');
 }
 const titles = {revenue:'Revenue growth',margin:'Margin change',shares:'Diluted shares',eps:'Diluted EPS',mix:'Revenue mix',
   purr:'HYPE per share',purr_20261104:'HYPE at cutoff',mstr:'BTC Yield',mstr_basic:'BTC per basic share',

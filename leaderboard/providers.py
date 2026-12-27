@@ -4,6 +4,20 @@ import os
 import re
 from dataclasses import dataclass
 
+# Pin settings by route so the scorer can validate logs without a live catalog.
+# "required" means the model offers no selectable level of effort.
+OPENROUTER_REASONING = {
+    "recursive/flint-v1.1:free": "required",
+    "z-ai/glm-5.3:free": "low",
+    "prime-intellect/intellect-4:free": "low",
+    "liquid/lfm-3-1.7b:free": "required",
+}
+
+
+def openrouter_settings(model):
+    effort = OPENROUTER_REASONING.get(model)
+    return {"reasoning_effort": effort} if effort else {}
+
 
 @dataclass(frozen=True)
 class Provider:

@@ -111,9 +111,25 @@ python -m leaderboard.run --openrouter nvidia/nemotron-3.5-lightning:free --out 
 python -m leaderboard.run --openrouter nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free --out nano-omni.json
 ```
 
-### OpenRouter compatibility
+### OpenRouter reasoning settings
 
-On December 27, 2026 UTC, Flint v1.1, GLM 5.3, INTELLECT-4 and LFM3 1.7B returned HTTP 400 for the reasoning setting. The [OpenRouter catalog](https://openrouter.ai/api/v1/models) listed [reasoning as mandatory](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens) on those free routes. This protocol requests reasoning off. A successful `--plan` checks catalog prices but cannot guarantee that a provider accepts the request. Rejected requests receive no score.
+The runner requests reasoning off when the model allows it. Four free routes rejected that setting. The runner now checks the [catalog](https://openrouter.ai/api/v1/models) before each request and records the following exceptions as `reasoning_effort` in the log and scores JSON.
+
+| Free model ID | Setting | What the runner requests |
+| --- | --- | --- |
+| `z-ai/glm-5.3:free` | `low` | Lowest advertised reasoning effort |
+| `prime-intellect/intellect-4:free` | `low` | Lowest advertised reasoning effort |
+| `recursive/flint-v1.1:free` | `required` | Reasoning enabled, no effort selector |
+| `liquid/lfm-3-1.7b:free` | `required` | Reasoning enabled, no effort selector |
+
+The same 1,536-token limit covers [reasoning and the final answer](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens). Hidden reasoning is excluded from the response. A model can use the entire budget before it emits an answer. A completed reply with no usable answer scores zero for that filing. A rejected request leaves the filing pending.
+
+Use an exact ID from the table with `--openrouter`. Check the planned setting before starting. If a provider rate-limits the run, wait for capacity and add `--resume` to the same collection command. The runner rejects a change of setting within a log.
+
+```sh
+python -m leaderboard.run --openrouter z-ai/glm-5.3:free --plan
+python -m leaderboard.run --openrouter z-ai/glm-5.3:free --out run-glm.json
+```
 
 ## What the scores mean
 
@@ -132,7 +148,7 @@ Inputs and Value overlap. Adding the columns would double-count correct answers.
 - The [100 questions and grader](https://github.com/Bortlesboat/sec-filing-checks/tree/v0.1.0) come from 23 filings spanning 22 issuers. Six questions cover per-share calculations, 14 cover treasury disclosures and 80 apply five recurring checks to 16 annual reports.
 - [Evidence](evidence.json) consists of transcribed financial facts with edited labels, original column order, printed units and some extra rows such as basic shares and prior-year comparatives. The data is curated for these questions. This makes the task easier than reading an entire filing. [Audit the original SEC documents](../SOURCES.md).
 - [Prompt construction](protocol.py) sends one independent request per accession. Each includes the SEC acceptance timestamp, evidence, questions, cutoff dates, input labels and output units. No expected results, grader feedback, tools, retrieval, constrained decoding or retries for low scores. All questions about one filing share a prompt. An invalid document can therefore affect several cases.
-- Temperature is 0.2 and the output cap is 1,536 tokens. Local Ollama runs request thinking off. OpenRouter requests reasoning off. Volunteer workers use their own defaults. Providers can implement sampling differently. One run does not measure variability.
+- Temperature is 0.2 and the output cap is 1,536 tokens. Local Ollama runs request thinking off. [OpenRouter settings](#openrouter-reasoning-settings) depend on whether the model requires reasoning. Volunteer workers use their own defaults. Providers can implement sampling differently. One run does not measure variability.
 - The compact reply includes the filing accession once and maps each ID to `[dates, inputs, unit, value]`. Per-share items append a fifth field for the share basis. The inputs must follow the order specified in each question. An unavailable filing requires `null`. The [decoder](score.py) converts this structure to the existing grader format without correcting numbers, units or dates. A single outer Markdown JSON fence is allowed. Duplicate keys, invalid JSON or unexpected question IDs invalidate that filing response.
 - Numbers use exact decimal comparison. The reference grader computes ratios as fractions and rounds only the final value to two decimals, with ties away from zero. There is no tolerance interval.
 - The dataset and reference answers are public. These scores describe a model and serving configuration on this fixed task. They cannot prove that models have never seen the answers. They do not establish which model performs best on financial analysis in general.

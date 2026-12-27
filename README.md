@@ -16,6 +16,7 @@ One request per filing. Each model gets the same selected rows and questions, wi
 | [qwen3.5:4b](leaderboard/runs/qwen35-4b.json) | Ollama 0.40.5 / nvfp4 | **3** | 2 | 16 | 1 | 36 |
 | [nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free](leaderboard/runs/or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning.json) | OpenRouter | **2** | 3 | 14 | 0 | 46 |
 | [qwen3:8b](leaderboard/runs/qwen3-8b.json) | Ollama 0.40.5 / Q4_K_M | **0** | 4 | 20 | 0 | 10 |
+| [recursive/flint-v1.1:free](leaderboard/runs/or-recursive-flint-v1-1.json) | OpenRouter · required reasoning<br>Empty at token limit on 23/23 filings | **0** | 0 | 0 | 0 | 100 |
 <!-- scores:end -->
 
 Inputs and final values are scored separately on the 98 numeric questions. The other two questions test when to decline an answer. Each row represents one run. Hosted names are reported by their providers.

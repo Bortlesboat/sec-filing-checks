@@ -131,6 +131,12 @@ python -m leaderboard.run --openrouter z-ai/glm-5.3:free --plan
 python -m leaderboard.run --openrouter z-ai/glm-5.3:free --out run-glm.json
 ```
 
+### Flint v1.1 at the token limit
+
+On December 27, 2026 UTC, [Flint v1.1](runs/or-recursive-flint-v1-1.json) returned 23 zero-cost completions through Recursive on OpenRouter. All 23 ended with `finish_reason: length` and empty final text, including the first filing saved before resuming. This left all 100 questions unanswered. The 0/100 score describes performance under this token budget. There were no calculations to assess.
+
+To reproduce the run, use `python -m leaderboard.run --openrouter recursive/flint-v1.1:free --out run-flint.json`. The `empty_at_limit` field in the scores JSON counts filings where the token limit was reached with no visible answer. A checksum replacing an unfinished draft is excluded from that count.
+
 ## What the scores mean
 
 | Column | Criterion |

@@ -40,6 +40,13 @@ def reviewed(folder):
         identity = (provider, model, run.get("digest"))
         completed = max(timestamp(r) for r in run["responses"].values())
         info = {"date": completed.astimezone(timezone.utc).date().isoformat()}
+        # A redacted, unfinished answer had visible text. Count only empty responses.
+        empty = sum(
+            row["finish"] == "length" and not row["text"] and "omitted_sha256" not in row
+            for row in run["responses"].values()
+        )
+        if empty:
+            info["empty_at_limit"] = empty
         for field in ("contributor", "declared_access", "reasoning_effort"):
             if field in run:
                 info[field] = run[field]
@@ -98,6 +105,8 @@ def markdown(rows):
         route = r["route"]
         if s["provider"] == "openrouter" and "reasoning_effort" in r:
             route += f" · {r['reasoning_effort']} reasoning"
+        if r.get("empty_at_limit"):
+            route += f"<br>Empty at token limit on {r['empty_at_limit']}/{len(packets())} filings"
         for replica in r.get("replications", []):
             link += (
                 f"<br>[Rerun {replica['exact']}/100](leaderboard/replications/{replica['file']})"
@@ -131,7 +140,12 @@ def summary(rows):
                 "exact_by_category": stats["by_type"],
                 **{
                     k: row[k]
-                    for k in ("contributor", "declared_access", "reasoning_effort")
+                    for k in (
+                        "contributor",
+                        "declared_access",
+                        "reasoning_effort",
+                        "empty_at_limit",
+                    )
                     if k in row
                 },
             }

@@ -271,6 +271,9 @@ function rank(){
     }
     credit(details,run);
     title.append(anchor(repo+'runs/'+run.file,name(run)),details);
+    if(category==='all' && run.empty_at_limit){
+      title.append(node('small','Empty at token limit on '+run.empty_at_limit+'/'+filings.length+' filings'));
+    }
     if(category==='all')for(const rerun of run.replications||[]){
       const label=node('small',null);
       label.append(anchor(repo+'replications/'+rerun.file,'Rerun '+rerun.exact+'/100'));

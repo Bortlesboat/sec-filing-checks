@@ -296,9 +296,14 @@ class TransportTests(unittest.TestCase):
             self.assertIn("OpenRouter · required reasoning", build.markdown(rows))
             result = build.summary(rows)["runs"][0]
             self.assertEqual(result["reasoning_effort"], "required")
+            self.assertEqual(result["empty_at_limit"], 1)
+            self.assertIn("Empty at token limit on 1/23 filings", build.markdown(rows))
             missed = len(packets()[acc]["questions"])
             self.assertEqual(result["invalid"], missed)
             self.assertEqual(result["exact"], 100 - missed)
+            record["responses"][acc]["omitted_sha256"] = "a" * 64
+            (folder / "test.json").write_text(json.dumps(record), encoding="utf-8")
+            self.assertNotIn("empty_at_limit", build.summary(build.results())["runs"][0])
 
     @patch("leaderboard.run.request")
     def test_no_fallback_or_charge(self, http):

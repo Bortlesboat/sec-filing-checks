@@ -130,6 +130,26 @@
         "statements": 0,
         "treasury": 0
       }
+    },
+    {
+      "model": "recursive/flint-v1.1:free",
+      "provider": "openrouter",
+      "route": "OpenRouter",
+      "date": "2026-12-27",
+      "log": "leaderboard/runs/or-recursive-flint-v1-1.json",
+      "exact": 0,
+      "inputs": 0,
+      "value": 0,
+      "cutoffs": 0,
+      "invalid": 100,
+      "only_value_missed": 0,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 0,
+        "treasury": 0
+      },
+      "reasoning_effort": "required",
+      "empty_at_limit": 23
     }
   ]
 }

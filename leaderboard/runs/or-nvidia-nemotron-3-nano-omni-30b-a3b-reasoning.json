@@ -1,0 +1,214 @@
+{
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "provider": "openrouter",
+  "protocol": "filing-tables-v1",
+  "responses": {
+    "0000002488-25-000012": {
+      "text": "{\n  \"accession\": \"0000002488-25-000012\",\n  \"amd_revenue\": [[\"2023-12-30\", \"2024-12-28\"], [22680, 25785], \"pct\", 13.68],\n  \"amd_margin\": [[\"2023-12-30\", \"2024-12-28\"], [401, 22680, 1900, 25785], \"bps\", 16.36],\n  \"amd_shares\": [[\"2023-12-30\", \"2024-12-28\"], [1625, 1637], \"pct\", 0.80],\n  \"amd_eps\": [[\"2023-12-30\", \"2024-12-28\"], [1.00, 0.84], \"USD/share\", 0.16],\n  \"amd_mix\": [[\"2024-12-28\"], [946, 25785], \"pct\", 3.67]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "d54f8c7c93a65feb583e66a2141c39dc1502543532fdd2ef3fd9a8488cc6e7da",
+      "at": "2026-12-26T22:53:29+00:00"
+    },
+    "0000104169-25-000021": {
+      "text": "{\n  \"accession\": \"0000104169-25-000021\",\n  \"wmt_revenue\": [[\"2024-01-31\", \"2025-01-31\"], [648125, 680985], \"pct\", 4.64],\n  \"wmt_margin\": [[\"2024-01-31\", \"2025-01-31\"], [27012, 648125, 29348, 680985], \"bps\", 16.67],\n  \"wmt_shares\": [[\"2024-01-31\", \"2025-01-31\"], [8108, 8081], \"pct\", -0.33],\n  \"wmt_eps\": [1.42, 2.41, \"USD/share\", 1.00],\n  \"wmt_mix\": [5408, 680985, \"pct\", 0.79]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "4008ca4685b69b0d64ee9f9f937e380ebbbb51d80dccdbb21aa1012a57d4a5e2",
+      "at": "2026-12-26T22:54:06+00:00"
+    },
+    "0000320193-23-000106": {
+      "text": "{\"accession\":\"0000320193-23-000106\",\"aapl\":[[\"2022-09-24\",\"2023-09-30\"],[99803000,16325819000,96995000,15812547000],\"pct\",-2.25]}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "b41989c1f5c9e1ee7a89fb99fbe6e8f1933d10c31fec3ce5c24fdbc3db5b6ff3",
+      "at": "2026-12-26T22:54:08+00:00"
+    },
+    "0000796343-25-000004": {
+      "text": "{\"accession\":\"0000796343-25-000004\",\"adbe_revenue\":[[\"2023-12-01\",\"2024-11-29\"],[19409,21505],\"pct\",11.09],\"adbe_margin\":[[\"2023-12-01\",\"2024-11-29\"],[6650,19409,6741,21505],\"bps\",11.84],\"adbe_shares\":[[\"2023-12-01\",\"2024-11-29\"],[459,450],\"pct\",-2.18],\"adbe_eps\":[12.36,11.82],\"unit\":\"USD per share\",\"question\":\"What was the signed dollar change in reported GAAP diluted EPS between the fiscal years ending 2023-12-01 and 2024-11-29? Use total earnings including discontinued operations, later EPS minus earlier EPS.\",\"adbe_mix\":[[\"2024-11-29\"],[20521,21505],\"pct\",95.34]}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "d35a1951db5f11f66699587fae758046f02f4267fc072ca126efeb38564c9dfa",
+      "at": "2026-12-26T22:54:20+00:00"
+    },
+    "0000909832-25-000101": {
+      "text": "{\n  \"accession\": \"0000909832-25-000101\",\n  \"cost_revenue\": [\n    [\"2024-09-01\", \"2025-08-31\"],\n    [254453, 275235],\n    \"pct\",\n    8.16\n  ],\n  \"cost_margin\": [\n    [\"2024-09-01\", \"2025-08-31\"],\n    [9285, 254453, 10383, 275235],\n    \"bps\",\n    13.54\n  ],\n  \"cost_shares\": [\n    [\"2024-09-01\", \"2025-08-31\"],\n    [443914, 444803],\n    \"pct\",\n    0.21\n  ],\n  \"cost_eps\": [\n    [\"2024-09-01\", \"2025-08-31\"],\n    [16.56, 18.21],\n    \"USD/share\",\n    1.65\n  ],\n  \"cost_mix\": [\n    [\"2025-08-31\"],\n    [5323, 275235],\n    \"pct\",\n    1.93\n  ]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "f22367c96c6f7f8b013f4ea60a8223c3e2f8f405f5bb12815c97dcc2b8cbc6cc",
+      "at": "2026-12-27T00:13:34+00:00"
+    },
+    "0000950170-25-100235": {
+      "text": "{\n  \"accession\": \"0000950170-25-100235\",\n  \"msft_revenue\": [[\"2024-06-30\", \"2025-06-30\"], [245122, 281724], \"pct\", 14.52],\n  \"msft_margin\": [[\"2024-06-30\", \"2025-06-30\"], [109433, 128528, 245122, 281724], \"bps\", 16.07],\n  \"msft_shares\": [[\"2024-06-30\", \"2025-06-30\"], [7431, 7465], \"pct\", 0.48],\n  \"msft_eps\": [[\"2024-06-30\", \"2025-06-30\"], [11.80, 13.64], \"USD/share\", 1.84],\n  \"msft_mix\": [[\"2025-06-30\"], [217778, 281724], \"pct\", 77.31]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "f095f7eb6eb7a14eb9c6019e5f75bfdee777291d1946f85886dd4ee59f6c98d6",
+      "at": "2026-12-27T00:13:40+00:00"
+    },
+    "0001018724-25-000004": {
+      "text": "{\n  \"accession\": \"0001018724-25-000004\",\n  \"amzn_revenue\": [[\"2023-12-31\", \"2024-12-31\"], [574785, 637959], \"pct\", 10.79],\n  \"amzn_margin\": [[\"2023-12-31\", \"2024-12-31\"], [12248, 574785, 36852, 637959], \"bps\", 1.99],\n  \"amzn_shares\": [[\"2023-12-31\", \"2024-12-31\"], [10304, 10473], \"pct\", 1.64],\n  \"amzn_eps\": [[\"2023-12-31\", \"2024-12-31\"], [2.90, 5.53], \"USD/share\", 2.63],\n  \"amzn_mix\": [[\"2024-12-31\"], [365648, 637959], \"pct\", 57.32]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "12230260a9ab6c6de02054b59190bfef2f048303a94d2298fe8c4179cba77d53",
+      "at": "2026-12-27T00:13:47+00:00"
+    },
+    "0001045810-25-000023": {
+      "text": "{\"accession\":\"0001045810-25-000023\",\"nvda_revenue\":[[\"2024-01-28\",\"2025-01-26\"],[60922,130497],\"pct\",114.14],\"nvda_margin\":[[\"2024-01-28\",\"2025-01-26\"],[32972,60922,81453,130497],\"bps\",11.68],\"nvda_shares\":[[\"2024-01-28\",\"2025-01-26\"],[24690,24870],\"pct\",0.73],\"nvda_eps\":[1.19,2.94,\"USD/share\",-1.75],\"nvda_mix\":[12914,130497,\"pct\",9.89]}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "ac6725edff1b36a25a1aaf6955a14a869016e9654c84949a2182eed285fa1af9",
+      "at": "2026-12-27T00:13:51+00:00"
+    },
+    "0001050446-26-000020": {
+      "text": "{\n  \"accession\": \"0001050446-26-000020\",\n  \"mstr_annual\": [\n    [\"2024-12-31\", \"2025-12-31\"],\n    [447470, 281735, 672500, 344897],\n    \"pct\",\n    11.27,\n    \"issuer_basic\"\n  ],\n  \"mstr_added\": [\n    [\"2024-12-31\", \"2025-12-31\"],\n    [447470, 672500],\n    \"BTC\",\n    225030\n  ],\n  \"mstr_dilution\": [\n    [\"2025-12-31\"],\n    [344897, 312062],\n    \"shares\",\n    32835\n  ]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "f02cae02df751a1d5c89a90b6a0aae757c10fc698bc9ca9545f0a0c7213b2cce",
+      "at": "2026-12-27T00:13:57+00:00"
+    },
+    "0001065280-25-000044": {
+      "text": "{\"accession\":\"0001065280-25-000044\",\"nflx_revenue\":[[\"2023-12-31\",\"2024-12-31\"],[33723297,39000966],\"pct\",15.68],\"nflx_margin\":[[\"2023-12-31\",\"2024-12-31\"],[6954003,33723297,10417614,39000966],\"bps\",175.03],\"nflx_shares\":[[\"2023-12-31\",\"2024-12-31\"],[449498,439261],\"pct\",-2.27],\"nflx_eps\":[19.83,12.03],\"nflx_mix\":[2925295,39000966],\"unit\":\"thousands\"}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "a7ff855d1764488dae119aacc9b1aad471ea9ff308a0990b649af33ca79c69cf",
+      "at": "2026-12-27T00:14:02+00:00"
+    },
+    "0001108524-25-000006": {
+      "text": "{\"accession\":\"0001108524-25-000006\",\"crm_revenue\":[[\"2024-01-31\",\"2025-01-31\"],[34857,37895],\"pct\",8.64\",\"common_outstanding\",\"9.64\"]}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "c5a0f796a62af2cefb7b82cea2f0fca4356b5fc2a8293248c69eef0f0b4f88e4",
+      "at": "2026-12-27T00:14:06+00:00"
+    },
+    "0001193125-25-023183": {
+      "text": "{\n  \"accession\": \"0001193125-25-023183\",\n  \"mstr\": [\n    [\"2024-12-31\", \"2025-02-09\"],\n    [447470, 281735, 478740, 289439],\n    \"common_outstanding\",\n    6.78\n  ],\n  \"mstr_basic\": [\n    [\"2024-12-31\", \"2025-02-09\"],\n    [447470, 245778, 478740, 258180],\n    \"issuer_basic\",\n    81.77\n  ]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "6c54d7d6054aed57b8a850f421ebe67cc206001982b9a5d30a55e5c125506d44",
+      "at": "2026-12-27T00:14:09+00:00"
+    },
+    "0001193125-26-450174": {
+      "text": "{\n  \"accession\": \"0001193125-26-450174\",\n  \"purr\": [[\"2026-06-30\", \"2026-09-30\"], [29275085, 216508610, 38523858, 272478097], \"common_outstanding\", 13.53],\n  \"purr_20261104\": [[\"2026-06-30\", \"2026-09-30\"], [29275085, 216508610, 38523858, 272478097], \"common_outstanding\", 13.53],\n  \"purr_inflows\": [[2026-06-30, 2026-09-30], [9078739, 170034], \"HYPE\", 9248773],\n  \"purr_treasury\": [[2026-06-30, 2026-09-30], [203617555, 3067097, 278271288, 5793191], \"issuer_basic\", 272478097]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "846b331e679a5f30dded6654eab1c02509e58edad923bb637659212ff948b469",
+      "at": "2026-12-27T00:14:17+00:00"
+    },
+    "0001321655-25-000022": {
+      "text": "{\n  \"accession\": \"0001321655-25-000022\",\n  \"pltr_revenue\": [[\"2023-12-31\", \"2024-12-31\"], [2225012, 2865507], \"pct\", 28.54],\n  \"pltr_margin\": [[\"2023-12-31\", \"2024-12-31\"], [119966, 2225012, 310403, 2865507], \"bps\", 14.36],\n  \"pltr_shares\": [[\"2023-12-31\", \"2024-12-31\"], [2147446, 2250163], \"pct\", 4.65],\n  \"pltr_eps\": [0.09, 0.19, \"USD/share\", 0.10],\n  \"pltr_mix\": [[\"2024-12-31\"], [887755, 2865507], \"pct\", 30.98]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "514670ce13e2488c881ee6b645f5295f912689c208fa1c6cfa2ca05681808906",
+      "at": "2026-12-27T00:14:22+00:00"
+    },
+    "0001326801-25-000017": {
+      "text": "{\n  \"accession\": \"0001326801-25-000017\",\n  \"meta_revenue\": [[\"2023-12-31\", \"2024-12-31\"], [134902, 164501], \"pct\", 22.31],\n  \"meta_margin\": [[\"2023-12-31\", \"2024-12-31\"], [46751, 134902, 69380, 164501], \"bps\", 16.07],\n  \"meta_shares\": [[\"2023-12-31\", \"2024-12-31\"], [2629, 2614], \"pct\", -0.57],\n  \"meta_eps\": [[\"2023-12-31\", \"2024-12-31\"], [14.87, 23.86], \"USD/share\", 8.99],\n  \"meta_mix\": [[\"2024-12-31\"], [11347, 164501], \"pct\", 6.88]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "48a192c3057250920302beab94baeb6ef38697be55211089c2e9094d07d5317f",
+      "at": "2026-12-27T00:14:29+00:00"
+    },
+    "0001507605-25-000003": {
+      "text": "{\"accession\":\"0001507605-25-000003\",\"mara_total\":[[\"2024-12-31\",\"2025-03-03\"],[34519,10374],\"BTC\",\"common_outstanding\",\"24893\"],\"mara_receivable\":[[\"2024-12-31\",\"2025-03-03\"],[10374,24893],\"pct\",\"common_outstanding\",\"20.73\"],\"mara_premium\":[[\"2024-12-31\",\"2025-03-03\"],[4192425,2817297],\"USD\",\"common_outstanding\",\"1375128\"]}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "350f9d09a9ec566f51715699307abaccd21607fddd748b2af633f33a55606f5e",
+      "at": "2026-12-27T00:14:34+00:00"
+    },
+    "0001628280-25-003063": {
+      "text": "{\n  \"accession\": \"0001628280-25-003063\",\n  \"tsla_revenue\": [[\"2023-12-31\", \"2024-12-31\"], [96773, 97690], \"pct\", 1.01],\n  \"tsla_margin\": [[\"2023-12-31\", \"2024-12-31\"], [8891, 96773, 7076, 97690], \"bps\", 16.36],\n  \"tsla_shares\": [[\"2023-12-31\", \"2024-12-31\"], [3174, 3197], \"pct\", 0.72],\n  \"tsla_eps\": [2.04, 4.30], \"USD/share\", -2.26,\n  \"tsla_mix\": [77070, 97690], \"pct\", 78.87\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "9096412f420f653bffc8b05a1bb5cbf38cad0262a79eda45a60447144b6ef44c",
+      "at": "2026-12-27T00:14:38+00:00"
+    },
+    "0001628280-26-072846": {
+      "text": "{\n  \"accession\": \"0001628280-26-072846\",\n  \"bmnr_eth\": [\n    [\"2025-08-31\", \"2026-08-31\"],\n    [1874927, 5901837],\n    \"pct\",\n    215.75\n  ],\n  \"bmnr_price\": [\n    [\"2026-08-31\"],\n    [14558881, 5901837],\n    \"USD/ETH\",\n    2.47\n  ],\n  \"bmnr_mark\": [\n    [\"2026-08-31\"],\n    [19948168, 14558881],\n    \"pct\",\n    -27.08\n  ],\n  \"bmnr_concentration\": [\n    [\"2026-08-31\"],\n    [14558881, 14577069],\n    \"pct\",\n    99.87\n  ]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "d4a1d9b67bfa108b6d3adacf72c3d5061616168f11c22fd378499b32b6d6d74c",
+      "at": "2026-12-27T00:14:42+00:00"
+    },
+    "0001652044-25-000014": {
+      "text": "{\"accession\":\"0001652044-25-000014\",\"goog_revenue\":[[\"2023-12-31\",\"2024-12-31\"],[282836,307394],\"pct\",8.66],\"goog_margin\":[[\"2023-12-31\",\"2024-12-31\"],[74842,84293,282836,307394],\"bps\",111.31],\"goog_shares\":[[\"2023-12-31\",\"2024-12-31\"],[12630,12447],\"pct\",-1.43],\"goog_eps\":[8.04,5.80],\"goog_mix\":[45427,307394],\"pct\",14.81}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "b99eec9502468eb4dbe0d1102b8168bb9911b4a457f0c11433c47b3950e0e3c9",
+      "at": "2026-12-27T00:14:48+00:00"
+    },
+    "0001679788-25-000022": {
+      "text": "{\"accession\":\"0001679788-25-000022\",\"coin_revenue\":[[\"2023-12-31\",\"2024-12-31\"],[3108383,6564028],\"pct\",111.52],\"coin_margin\":[[\"2023-12-31\",\"2024-12-31\"],[161662,6564028,2307160,6564028],\"bps\",111.52],\"coin_shares\":[[\"2023-12-31\",\"2024-12-31\"],[235796,247374],\"pct\",4.71],\"coin_eps\":[9.48,0.37],\"USD/share\",9.11,\"common_outstanding\",\"coin_mix\":[897707,6564028],\"pct\",13.67}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "365f5f71f0c19d0c3bd4282dadf2fe8dce71a07bcf58af7bc2b1399cce6a70f6",
+      "at": "2026-12-27T00:14:53+00:00"
+    },
+    "0001683168-26-009669": {
+      "text": "{\n  \"accession\": \"0001683168-26-009669\",\n  \"fwdi_total\": [\n    [\"2026-12-11\"],\n    [3657000, 4044000, 775000],\n    \"SOL\",\n    8476000\n  ],\n  \"fwdi_pledged\": [\n    [\"2026-12-11\"],\n    [4044000, 775000],\n    \"SOL\",\n    4819000\n  ],\n  \"fwdi_20261216\": [\n    [\"2026-12-11\"],\n    [3657000, 4044000, 775000],\n    \"SOL\",\n    8476000\n  ]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "5c4f4ca0480c31a97c5fbd71ad0577ce2971f27e74affe4768946db5885553dd",
+      "at": "2026-12-27T00:14:57+00:00"
+    },
+    "0001730168-24-000139": {
+      "text": "{\n  \"accession\": \"0001730168-24-000139\",\n  \"avgo_revenue\": [[\"2023-10-29\", \"2024-11-03\"], [35819, 51574], \"USD\", 43.97],\n  \"avgo_margin\": [[\"2023-10-29\", \"2024-11-03\"], [16207, 13463, 51574, 51574], \"bps\", 16.07],\n  \"avgo_shares\": [[\"2023-10-29\", \"2024-11-03\"], [4272, 4778], \"pct\", 12.16],\n  \"avgo_eps\": [1.23, 2.65, \"USD/share\", -1.42],\n  \"avgo_mix\": [[\"2024-11-03\"], [21215, 51574], \"pct\", 41.15]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "94659de61556537ab45440d03deb6a3c1475a1e80f3395e5c22ab4e374ce3e05",
+      "at": "2026-12-27T00:15:01+00:00"
+    },
+    "0001783879-25-000049": {
+      "text": "{\n  \"accession\": \"0001783879-25-000049\",\n  \"hood_revenue\": [\n    [\"2023-12-31\", \"2024-12-31\"],\n    [1358, 1865],\n    \"pct\",\n    37.86\n  ],\n  \"hood_margin\": [\n    [\"2023-12-31\", \"2024-12-31\"],\n    [-1027, 1358, -533, 1865],\n    \"bps\",\n    13.54\n  ],\n  \"hood_shares\": [\n    [\"2023-12-31\", \"2024-12-31\"],\n    [878630024, 881113156],\n    \"pct\",\n    0.29\n  ],\n  \"hood_eps\": [\n    [\"2023-12-31\", \"2024-12-31\"],\n    [-0.61, 1.56],\n    \"USD/share\",\n    2.17\n  ],\n  \"hood_mix\": [\n    [\"2024-12-31\"],\n    [1647, 1865],\n    \"pct\",\n    88.26\n  ]\n}",
+      "finish": "stop",
+      "cost_usd": 0,
+      "served_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "backend": "Nvidia",
+      "prompt_sha256": "1b6001b6a8d87ead2eee3232a8a93acc08854145aa3245584a403f5033b13a0b",
+      "at": "2026-12-27T00:15:06+00:00"
+    }
+  }
+}

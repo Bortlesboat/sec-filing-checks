@@ -42,8 +42,8 @@ A hosted run sends the public prompts and data rows to an external service. Use 
 [OpenRouter](https://openrouter.ai/collections/free-models) requires an API key in the environment variable `OPENROUTER_API_KEY`. For this route the runner checks every catalog price, uses only named `:free` variants, sets [zero prompt, completion and request price ceilings](https://openrouter.ai/docs/guides/routing/provider-selection), disables provider fallback and checks that each response reports zero cost. Model names, capacity and quotas change. An API error stops collection.
 
 ```sh
-python -m leaderboard.run --openrouter z-ai/glm-5.3:free --plan
-python -m leaderboard.run --openrouter z-ai/glm-5.3:free --out run-glm.json
+python -m leaderboard.run --openrouter nvidia/nemotron-3.5-super-vl:free --plan
+python -m leaderboard.run --openrouter nvidia/nemotron-3.5-super-vl:free --out run-super-vl.json
 ```
 
 After a network interruption, rerun the same command with `--resume`. The runner skips every saved response, including invalid JSON. A model that gives a bad answer cannot earn a retry. A missing provider response leaves an incomplete run. The scoreboard requires all 23 receipts and rejects mismatched prompt hashes.
@@ -101,12 +101,19 @@ On December 26, 2026, [Super VL](runs/or-nvidia-nemotron-3-5-super-vl.json) matc
 
 [Lightning](runs/or-nvidia-nemotron-3-5-lightning.json) resumed after seven filings and kept the original replies. Six replies contained invalid JSON, affecting 23 of its 28 invalid answers. Each run has 23 responses from Nvidia. All 46 reported zero cost.
 
+[Nano Omni 30B A3B](runs/or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning.json) scored 2/100. It kept four replies from December 26 and completed the other 19 on December 27 UTC. All 23 reported zero cost. On [BitMine’s Ether holdings](https://bortlesboat.github.io/sec-filing-checks/#all/bmnr_eth), it copied both balances correctly but reported 215.75% growth. The increase from 1,874,927 to 5,901,837 ETH was 214.78%. Across the full run, 46 answers were missing or invalid.
+
 To reproduce these runs with the settings above, choose fresh output paths. If interrupted, repeat the command with `--resume`.
 
 ```sh
 python -m leaderboard.run --openrouter nvidia/nemotron-3.5-super-vl:free --out super-vl.json
 python -m leaderboard.run --openrouter nvidia/nemotron-3.5-lightning:free --out lightning.json
+python -m leaderboard.run --openrouter nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free --out nano-omni.json
 ```
+
+### OpenRouter compatibility
+
+On December 27, 2026 UTC, Flint v1.1, GLM 5.3, INTELLECT-4 and LFM3 1.7B returned HTTP 400 for the reasoning setting. The [OpenRouter catalog](https://openrouter.ai/api/v1/models) listed [reasoning as mandatory](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens) on those free routes. This protocol requests reasoning off. A successful `--plan` checks catalog prices but cannot guarantee that a provider accepts the request. Rejected requests receive no score.
 
 ## What the scores mean
 

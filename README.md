@@ -14,6 +14,7 @@ One request per filing. Each model gets the same selected rows and questions, wi
 | [nvidia/nemotron-3.5-super-vl:free](leaderboard/runs/or-nvidia-nemotron-3-5-super-vl.json) | OpenRouter | **21** | 27 | 65 | 0 | 1 |
 | [nvidia/nemotron-3.5-lightning:free](leaderboard/runs/or-nvidia-nemotron-3-5-lightning.json) | OpenRouter | **6** | 8 | 25 | 0 | 28 |
 | [qwen3.5:4b](leaderboard/runs/qwen35-4b.json) | Ollama 0.40.5 / nvfp4 | **3** | 2 | 16 | 1 | 36 |
+| [nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free](leaderboard/runs/or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning.json) | OpenRouter | **2** | 3 | 14 | 0 | 46 |
 | [qwen3:8b](leaderboard/runs/qwen3-8b.json) | Ollama 0.40.5 / Q4_K_M | **0** | 4 | 20 | 0 | 10 |
 <!-- scores:end -->
 

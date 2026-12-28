@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 from leaderboard import build, run
 from leaderboard.protocol import LIMIT, SYSTEM, TEMPERATURE, packets
-from leaderboard.providers import ANTHROPIC_VERSION, HOSTED
+from leaderboard.providers import ANTHROPIC_TEMPERATURE_MODELS, ANTHROPIC_VERSION, HOSTED
 from leaderboard.score import load_run, score
 from test_leaderboard import control
 
@@ -162,6 +162,8 @@ class HostedTests(unittest.TestCase):
                                 if effort == "none"
                                 else {"type": "adaptive"},
                             }
+                            if model in ANTHROPIC_TEMPERATURE_MODELS:
+                                expected_body["temperature"] = TEMPERATURE
                             if effort != "none":
                                 expected_body["output_config"] = {"effort": effort}
                             self.assertEqual(body, expected_body)

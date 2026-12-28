@@ -141,7 +141,7 @@ footer{margin-top:23px;padding-top:14px;border-top:1px solid var(--rule)}
 <main>
 <header>
   <strong class="brand"><svg class="logo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 2h12l4 4v16H4zM8 7h6M8 11h6m-6 5 3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>SEC Filing Checks</strong>
-  <div class="links"><a href="https://github.com/Bortlesboat/sec-filing-checks/tree/main/leaderboard">Method</a><a href="https://github.com/Bortlesboat/sec-filing-checks">GitHub ↗</a></div>
+  <div class="links"><a href="full-filings.html">Full filings</a><a href="https://github.com/Bortlesboat/sec-filing-checks/tree/main/leaderboard">Method</a><a href="https://github.com/Bortlesboat/sec-filing-checks">GitHub ↗</a></div>
 </header>
 <div class="heading"><h1>Model leaderboard</h1><span class="date" id="date"></span></div>
 <div class="byline" id="summary"></div>
@@ -222,7 +222,9 @@ function name(run){
     .replace(/^nemotron-3\.5-super-vl$/,'Nemotron 3.5 Super VL').replace(/^nemotron-3\.5-lightning$/,'Nemotron 3.5 Lightning')
     .replace(/^nemotron-3-nano-omni-30b-a3b-reasoning$/,'Nemotron 3 Nano Omni 30B A3B')
     .replace(/^flint-v1\.1$/,'Flint v1.1').replace(/^glm-5\.3$/,'GLM 5.3')
-    .replace(/^intellect-4$/,'INTELLECT-4').replace(/^lfm-3-1\.7b$/,'LFM3 1.7B');
+    .replace(/^intellect-4$/,'INTELLECT-4').replace(/^lfm-3-1\.7b$/,'LFM3 1.7B')
+    .replace(/^claude-(opus|sonnet|haiku)-(\d+)-(\d+)(?:-\d{8})?$/i,(_,f,a,b)=>'Claude '+f[0].toUpperCase()+f.slice(1)+' '+a+'.'+b)
+    .replace(/^claude-(opus|sonnet|haiku)-(\d+)$/i,(_,f,a)=>'Claude '+f[0].toUpperCase()+f.slice(1)+' '+a);
 }
 const titles = {revenue:'Revenue growth',margin:'Margin change',shares:'Diluted shares',eps:'Diluted EPS',mix:'Revenue mix',
   purr:'HYPE per share',purr_20261104:'HYPE at cutoff',mstr:'BTC Yield',mstr_basic:'BTC per basic share',

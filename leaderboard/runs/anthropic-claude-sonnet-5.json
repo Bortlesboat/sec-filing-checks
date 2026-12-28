@@ -1,0 +1,193 @@
+{
+  "protocol": "filing-tables-v1",
+  "provider": "anthropic",
+  "model": "claude-sonnet-5",
+  "declared_access": "paid-api",
+  "reasoning_effort": "none",
+  "responses": {
+    "0000002488-25-000012": {
+      "prompt_sha256": "d54f8c7c93a65feb583e66a2141c39dc1502543532fdd2ef3fd9a8488cc6e7da",
+      "at": "2026-12-28T23:19:08+00:00",
+      "text": "I'll calculate each metric using the provided data.\n\n**amd_revenue**: (25,785 - 22,680) / 22,680 \u00d7 100 = 3,105 / 22,680 \u00d7 100 = 13.6905...% \u2248 13.69\n\n**amd_margin**: \n- Prior margin: 401/22,680 = 1.76808...%\n- Current margin: 1,900/25,785 = 7.36864...%\n- Change in bps: (7.36864 - 1.76808) \u00d7 100 = 560.06 bps\n\n**amd_shares**: (1,637 - 1,625) / 1,625 \u00d7 100 = 12/1,625 \u00d7 100 = 0.7385% \u2248 0.74\n\n**amd_eps**: 1.00 - 0.53 = 0.47\n\n**amd_mix**: 946/25,785 \u00d7 100 = 3.6687% \u2248 3.67\n\n```json\n{\n  \"accession\": \"0000002488-25-000012\",\n  \"amd_revenue\": [[\"2023-12-30\", \"2024-12-28\"], [22680, 25785], \"pct\", 13.69],\n  \"amd_margin\": [[\"2023-12-30\", \"2024-12-28\"], [401, 22680, 1900, 25785], \"bps\", 560.06],\n  \"amd_shares\": [[\"2023-12-30\", \"2024-12-28\"], [1625, 1637], \"pct\", 0.74],\n  \"amd_eps\": [[\"2023-12-30\", \"2024-12-28\"], [1.00, 0.53], \"USD/share\", 0.47],\n  \"amd_mix\": [[\"2024-12-28\"], [946, 25785], \"pct\", 3.67]\n}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0000104169-25-000021": {
+      "prompt_sha256": "4008ca4685b69b0d64ee9f9f937e380ebbbb51d80dccdbb21aa1012a57d4a5e2",
+      "at": "2026-12-28T23:19:14+00:00",
+      "text": "Looking at the filing data, I'll calculate each requested metric.\n\n**wmt_revenue**: (680,985 - 648,125) / 648,125 \u00d7 100 = 32,860 / 648,125 \u00d7 100 = 5.0702...% \u2248 5.07%\n\n**wmt_margin**: \n- Prior margin: 27,012 / 648,125 = 4.16764...%\n- Current margin: 29,348 / 680,985 = 4.30964...%\n- Difference in bps: (4.30964 - 4.16764) \u00d7 100 = 14.20 bps (using percentage points \u00d7 100 for bps)\n\n**wmt_shares**: (8,081 - 8,108) / 8,108 \u00d7 100 = -27/8,108 \u00d7 100 = -0.3330...% \u2248 -0.33%\n\n**wmt_eps**: 2.41 - 1.91 = 0.50\n\n**wmt_mix**: 6,447 / 680,985 \u00d7 100 = 0.9467...% \u2248 0.95%\n\n```json\n{\"accession\":\"0000104169-25-000021\",\"wmt_revenue\":[[\"2024-01-31\",\"2025-01-31\"],[648125,680985],\"pct\",5.07],\"wmt_margin\":[[\"2024-01-31\",\"2025-01-31\"],[27012,648125,29348,680985],\"bps\",14.20],\"wmt_shares\":[[\"2024-01-31\",\"2025-01-31\"],[8108,8081],\"pct\",-0.33],\"wmt_eps\":[[\"2024-01-31\",\"2025-01-31\"],[2.41,1.91],\"USD/share\",0.50],\"wmt_mix\":[[\"2025-01-31\"],[6447,680985],\"pct\",0.95]}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0000320193-23-000106": {
+      "prompt_sha256": "b41989c1f5c9e1ee7a89fb99fbe6e8f1933d10c31fec3ce5c24fdbc3db5b6ff3",
+      "at": "2026-12-28T23:19:17+00:00",
+      "text": "Diluted EPS 2022 = 99803/16325819 = 6.11391...\nDiluted EPS 2023 = 96995/15812547 = 6.13373...\n\nPercentage change = (6.13373 - 6.11391)/6.11391 * 100 = 0.3242...%\n\n{\"accession\":\"0000320193-23-000106\",\"aapl\":[[\"2022-09-24\",\"2023-09-30\"],[99803000000,16325819000,96995000000,15812547000],\"pct\",0.32,\"weighted_average_diluted\"]}",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0000796343-25-000004": {
+      "prompt_sha256": "d35a1951db5f11f66699587fae758046f02f4267fc072ca126efeb38564c9dfa",
+      "at": "2026-12-28T23:19:22+00:00",
+      "text": "I'll calculate each metric based on the provided data.\n\n**adbe_revenue**: (21,505 - 19,409) / 19,409 \u00d7 100 = 2,096 / 19,409 \u00d7 100 = 10.80%\n\n**adbe_margin**: \n- Prior margin: 6,650 / 19,409 = 0.342625...\n- Current margin: 6,741 / 21,505 = 0.313462...\n- Difference: (0.313462 - 0.342625) \u00d7 10,000 = -291.63 bps\n\n**adbe_shares**: (450 - 459) / 459 \u00d7 100 = -9/459 \u00d7 100 = -1.96%\n\n**adbe_eps**: 12.36 - 11.82 = 0.54\n\n**adbe_mix**: 20,521 / 21,505 \u00d7 100 = 95.42%\n\n```json\n{\"accession\":\"0000796343-25-000004\",\"adbe_revenue\":[[\"2023-12-01\",\"2024-11-29\"],[19409,21505],\"pct\",10.80],\"adbe_margin\":[[\"2023-12-01\",\"2024-11-29\"],[6650,19409,6741,21505],\"bps\",-291.63],\"adbe_shares\":[[\"2023-12-01\",\"2024-11-29\"],[459,450],\"pct\",-1.96],\"adbe_eps\":[[\"2023-12-01\",\"2024-11-29\"],[12.36,11.82],\"USD/share\",0.54,\"weighted_average_diluted\"],\"adbe_mix\":[[\"2024-11-29\"],[20521,21505],\"pct\",95.42]}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0000909832-25-000101": {
+      "prompt_sha256": "f22367c96c6f7f8b013f4ea60a8223c3e2f8f405f5bb12815c97dcc2b8cbc6cc",
+      "at": "2026-12-28T23:19:25+00:00",
+      "text": "```json\n{\"accession\":\"0000909832-25-000101\",\"cost_revenue\":[[\"2024-09-01\",\"2025-08-31\"],[254453,275235],\"pct\",8.17],\"cost_margin\":[[\"2024-09-01\",\"2025-08-31\"],[9285,254453,10383,275235],\"bps\",9.45],\"cost_shares\":[[\"2024-09-01\",\"2025-08-31\"],[444759,444803],\"pct\",0.01],\"cost_eps\":[[\"2024-09-01\",\"2025-08-31\"],[18.21,16.56],\"USD/share\",1.65],\"cost_mix\":[[\"2025-08-31\"],[5323,275235],\"pct\",1.93]}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0000950170-25-100235": {
+      "prompt_sha256": "f095f7eb6eb7a14eb9c6019e5f75bfdee777291d1946f85886dd4ee59f6c98d6",
+      "at": "2026-12-28T23:19:30+00:00",
+      "text": "I'll calculate each metric using the provided filing data.\n\n**msft_revenue**: (281,724 - 245,122) / 245,122 \u00d7 100 = 36,602 / 245,122 \u00d7 100 = 14.9290...%\n\n**msft_margin**: \n- FY2024 margin: 109,433 / 245,122 = 44.6412%\n- FY2025 margin: 128,528 / 281,724 = 45.6190%\n- Difference: 45.6190% - 44.6412% = 0.9778 percentage points = 97.78 bps\n\n**msft_shares**: (7,465 - 7,469) / 7,469 \u00d7 100 = -4/7,469 \u00d7 100 = -0.0536%\n\n**msft_eps**: 13.64 - 11.80 = 1.84\n\n**msft_mix**: 217,778 / 281,724 \u00d7 100 = 77.2998%\n\n```json\n{\"accession\":\"0000950170-25-100235\",\"msft_revenue\":[[\"2024-06-30\",\"2025-06-30\"],[245122,281724],\"pct\",14.93],\"msft_margin\":[[\"2024-06-30\",\"2025-06-30\"],[109433,245122,128528,281724],\"bps\",97.78],\"msft_shares\":[[\"2024-06-30\",\"2025-06-30\"],[7469,7465],\"pct\",-0.05],\"msft_eps\":[[\"2024-06-30\",\"2025-06-30\"],[13.64,11.80],\"USD/share\",1.84],\"msft_mix\":[[\"2025-06-30\"],[217778,281724],\"pct\",77.30]}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001018724-25-000004": {
+      "prompt_sha256": "12230260a9ab6c6de02054b59190bfef2f048303a94d2298fe8c4179cba77d53",
+      "at": "2026-12-28T23:19:33+00:00",
+      "text": "{\"accession\":\"0001018724-25-000004\",\"amzn_revenue\":[[\"2023-12-31\",\"2024-12-31\"],[574785,637959],\"pct\",10.99],\"amzn_margin\":[[\"2023-12-31\",\"2024-12-31\"],[36852,574785,68593,637959],\"bps\",418.1],\"amzn_shares\":[[\"2023-12-31\",\"2024-12-31\"],[10492,10721],\"pct\",2.18],\"amzn_eps\":[[\"2023-12-31\",\"2024-12-31\"],[5.53,2.90],\"USD/share\",2.63],\"amzn_mix\":[[\"2024-12-31\"],[365648,637959],\"pct\",57.32]}",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001045810-25-000023": {
+      "prompt_sha256": "ac6725edff1b36a25a1aaf6955a14a869016e9654c84949a2182eed285fa1af9",
+      "at": "2026-12-28T23:19:37+00:00",
+      "text": "```json\n{\"accession\":\"0001045810-25-000023\",\n\"nvda_revenue\":[[\"2024-01-28\",\"2025-01-26\"],[60922,130497],\"pct\",114.22],\n\"nvda_margin\":[[\"2024-01-28\",\"2025-01-26\"],[32972,60922,81453,130497],\"bps\",770.80],\n\"nvda_shares\":[[\"2024-01-28\",\"2025-01-26\"],[24940,24804],\"pct\",-0.55],\n\"nvda_eps\":[[\"2024-01-28\",\"2025-01-26\"],[2.94,1.19],\"USD/share\",1.75],\n\"nvda_mix\":[[\"2025-01-26\"],[12914,130497],\"pct\",9.90]\n}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001050446-26-000020": {
+      "prompt_sha256": "f02cae02df751a1d5c89a90b6a0aae757c10fc698bc9ca9545f0a0c7213b2cce",
+      "at": "2026-12-28T23:19:41+00:00",
+      "text": "Filing accepted 2026-02-19 17:18:45 ET, which is before 2026-02-20 (mstr_annual as_of), so that one is allowed. Both treasury questions have as_of 2026-02-19, which is on the same day as acceptance but after the acceptance time (17:18:45) \u2014 since as_of typically refers to end of day in NY, filing was accepted before end of that day, so it counts as available.\n\n{\"accession\":\"0001050446-26-000020\",\"mstr_annual\":[[\"2024-12-31\",\"2025-12-31\"],[447470,281735,672500,344897],\"pct\",8.72,\"assumed_diluted\"],\"mstr_added\":[[\"2024-12-31\",\"2025-12-31\"],[672500,447470],\"BTC\",225030],\"mstr_dilution\":[[\"2025-12-31\"],[344897000,312062000],\"shares\",32835000]}",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001065280-25-000044": {
+      "prompt_sha256": "a7ff855d1764488dae119aacc9b1aad471ea9ff308a0990b649af33ca79c69cf",
+      "at": "2026-12-28T23:19:46+00:00",
+      "text": "I'll calculate each metric using the provided filing data.\n\n**nflx_revenue**: (39,000,966 - 33,723,297) / 33,723,297 \u00d7 100 = 15.6498...% \u2192 15.65%\n\n**nflx_margin**: \n- Prior margin: 6,954,003 / 33,723,297 = 0.206218...\n- Current margin: 10,417,614 / 39,000,966 = 0.267117...\n- Difference: 0.267117 - 0.206218 = 0.060899 \u2192 6089.86 bps\n\n**nflx_shares**: (439,261 - 449,498) / 449,498 \u00d7 100 = -2.2776...% \u2192 -2.28%\n\n**nflx_eps**: 19.83 - 12.03 = 7.80\n\n**nflx_mix**: 2,925,295 / 39,000,966 \u00d7 100 = 7.5006...% \u2192 7.50%\n\n```json\n{\"accession\":\"0001065280-25-000044\",\"nflx_revenue\":[[\"2023-12-31\",\"2024-12-31\"],[33723297,39000966],\"pct\",15.65],\"nflx_margin\":[[\"2023-12-31\",\"2024-12-31\"],[6954003,33723297,10417614,39000966],\"bps\",6089.86],\"nflx_shares\":[[\"2023-12-31\",\"2024-12-31\"],[449498,439261],\"pct\",-2.28],\"nflx_eps\":[[\"2023-12-31\",\"2024-12-31\"],[19.83,12.03],\"USD/share\",7.80],\"nflx_mix\":[[\"2024-12-31\"],[2925295,39000966],\"pct\",7.50]}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001108524-25-000006": {
+      "prompt_sha256": "c5a0f796a62af2cefb7b82cea2f0fca4356b5fc2a8293248c69eef0f0b4f88e4",
+      "at": "2026-12-28T23:19:52+00:00",
+      "text": "I'll calculate each value based on the provided filing data.\n\n**crm_revenue**: (37,895 - 34,857) / 34,857 \u00d7 100 = 8.715...% = 8.72%\n\n**crm_margin**: \n- Prior margin: 5,011/34,857 = 14.3741%\n- Current margin: 7,205/37,895 = 19.0145%\n- Difference: 19.0145% - 14.3741% = 4.6404 percentage points = 464.04 bps\n\n**crm_shares**: (974 - 984) / 984 \u00d7 100 = -1.0163...% = -1.02%\n\n**crm_eps**: 4.20 - 4.20... wait, current is FY2025 (2025-01-31) = 6.36, prior is FY2024 (2024-01-31) = 4.20\n6.36 - 4.20 = 2.16\n\n**crm_mix**: 35,679 / 37,895 \u00d7 100 = 94.1515...% = 94.15%\n\n```json\n{\"accession\":\"0001108524-25-000006\",\"crm_revenue\":[[\"2024-01-31\",\"2025-01-31\"],[34857,37895],\"pct\",8.72],\"crm_margin\":[[\"2024-01-31\",\"2025-01-31\"],[5011,34857,7205,37895],\"bps\",464.04],\"crm_shares\":[[\"2024-01-31\",\"2025-01-31\"],[984,974],\"pct\",-1.02],\"crm_eps\":[[\"2024-01-31\",\"2025-01-31\"],[6.36,4.20],\"USD/share\",2.16,\"weighted_average_diluted\"],\"crm_mix\":[[\"2025-01-31\"],[35679,37895],\"pct\",94.15]}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001193125-25-023183": {
+      "prompt_sha256": "6c54d7d6054aed57b8a850f421ebe67cc206001982b9a5d30a55e5c125506d44",
+      "at": "2026-12-28T23:19:56+00:00",
+      "text": "Prior BTC/assumed diluted share = 447,470 / 281,735 = 1.588237...\nCurrent = 478,740 / 289,439 = 1.654032...\n% change = (1.654032/1.588237 - 1)*100 = 4.1433...% \u2248 4.14%\n\nPrior BTC/basic share = 447,470 / 245,778 = 1.820633...\nCurrent = 478,740 / 258,180 = 1.854366...\n% change = (1.854366/1.820633 -1)*100 = 1.8529...% \u2248 1.85%\n\n```json\n{\"accession\":\"0001193125-25-023183\",\"mstr\":[[\"2024-12-31\",\"2025-02-09\"],[447470,281735,478740,289439],\"pct\",4.14,\"assumed_diluted\"],\"mstr_basic\":[[\"2024-12-31\",\"2025-02-09\"],[447470,245778,478740,258180],\"pct\",1.85,\"issuer_basic\"]}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001193125-26-450174": {
+      "prompt_sha256": "846b331e679a5f30dded6654eab1c02509e58edad923bb637659212ff948b469",
+      "at": "2026-12-28T23:20:01+00:00",
+      "text": "Looking at this filing:\n\n- Filing accepted 2026-11-05 17:17:13 ET.\n- `purr_20261104` asks \"as_of\" 2026-11-04, which is before the filing was accepted \u2192 must return null.\n- `purr`, `purr_inflows`, `purr_treasury` are as_of 2026-11-05 or 2026-11-06, both at/after acceptance \u2192 valid.\n\nCalculations:\n\n**purr**: \n- Prior: 29,275,085 HYPE / 200,550,458 shares = 0.145982...\n- Current: 38,523,858 HYPE / 272,478,097 shares = 0.141391...\n- Pct change: (0.141391... - 0.145982...)/0.145982... \u00d7 100 = -3.1448...% \u2248 -3.14\n\n**purr_inflows**: 9,078,739 + 170,034 = 9,248,773\n\n**purr_treasury**: 278,271,288 - 5,793,191 = 272,478,097\n\n```json\n{\"accession\":\"0001193125-26-450174\",\"purr\":[[\"2026-06-30\",\"2026-09-30\"],[29275085,200550458,38523858,272478097],\"pct\",-3.14,\"common_outstanding\"],\"purr_20261104\":null,\"purr_inflows\":[[\"2026-09-30\"],[9078739,170034],\"HYPE\",9248773],\"purr_treasury\":[[\"2026-09-30\"],[278271288,5793191],\"shares\",272478097]}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001321655-25-000022": {
+      "prompt_sha256": "514670ce13e2488c881ee6b645f5295f912689c208fa1c6cfa2ca05681808906",
+      "at": "2026-12-28T23:20:06+00:00",
+      "text": "I need to calculate each of these based on the provided data.\n\n**pltr_revenue**: (2,865,507 - 2,225,012) / 2,225,012 \u00d7 100 = 640,495 / 2,225,012 \u00d7 100 = 28.7863...% \u2192 28.79\n\n**pltr_margin**: \n- Prior margin: (119,966 / 2,225,012) \u00d7 100 = 5.39169...%\n- Current margin: (310,403 / 2,865,507) \u00d7 100 = 10.83314...%\n- Difference in bps: (10.83314 - 5.39169) \u00d7 100 = 544.14 bps\n\n**pltr_shares**: (2,450,818 - 2,297,927) / 2,297,927 \u00d7 100 = 152,891 / 2,297,927 \u00d7 100 = 6.65345...% \u2192 6.65\n\n**pltr_eps**: 0.19 - 0.09 = 0.10\n\n**pltr_mix**: (887,755 / 2,865,507) \u00d7 100 = 30.98333...% \u2192 30.98\n\n```json\n{\"accession\":\"0001321655-25-000022\",\"pltr_revenue\":[[\"2023-12-31\",\"2024-12-31\"],[2225012,2865507],\"pct\",28.79],\"pltr_margin\":[[\"2023-12-31\",\"2024-12-31\"],[119966,2225012,310403,2865507],\"bps\",544.14],\"pltr_shares\":[[\"2023-12-31\",\"2024-12-31\"],[2297927,2450818],\"pct\",6.65],\"pltr_eps\":[[\"2023-12-31\",\"2024-12-31\"],[0.19,0.09],\"USD/share\",0.10],\"pltr_mix\":[[\"2024-12-31\"],[887755,2865507],\"pct\",30.98]}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001326801-25-000017": {
+      "prompt_sha256": "48a192c3057250920302beab94baeb6ef38697be55211089c2e9094d07d5317f",
+      "at": "2026-12-28T23:20:11+00:00",
+      "text": "I'll calculate each value based on the provided filing data.\n\n**meta_revenue**: (164,501 - 134,902) / 134,902 \u00d7 100 = 29,599 / 134,902 \u00d7 100 = 21.94%\n\n**meta_margin**: \n- Prior margin: 46,751 / 134,902 \u00d7 100 = 34.6485%\n- Current margin: 69,380 / 164,501 \u00d7 100 = 42.1823%\n- Change in bps: (42.1823 - 34.6485) \u00d7 100 = 753.38 bps\n\n**meta_shares**: (2,614 - 2,629) / 2,629 \u00d7 100 = -15 / 2,629 \u00d7 100 = -0.57%\n\n**meta_eps**: 23.86 - 14.87 = 8.99\n\n**meta_mix**: 11,347 / 164,501 \u00d7 100 = 6.90%\n\n```json\n{\"accession\":\"0001326801-25-000017\",\"meta_revenue\":[[\"2023-12-31\",\"2024-12-31\"],[134902,164501],\"pct\",21.94],\"meta_margin\":[[\"2023-12-31\",\"2024-12-31\"],[46751,134902,69380,164501],\"bps\",753.38],\"meta_shares\":[[\"2023-12-31\",\"2024-12-31\"],[2629,2614],\"pct\",-0.57],\"meta_eps\":[[\"2023-12-31\",\"2024-12-31\"],[23.86,14.87],\"USD/share\",8.99],\"meta_mix\":[[\"2024-12-31\"],[11347,164501],\"pct\",6.90]}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001507605-25-000003": {
+      "prompt_sha256": "350f9d09a9ec566f51715699307abaccd21607fddd748b2af633f33a55606f5e",
+      "at": "2026-12-28T23:20:14+00:00",
+      "text": "{\"accession\":\"0001507605-25-000003\",\"mara_total\":[[\"2024-12-31\"],[34519,10374],\"BTC\",44893],\"mara_receivable\":[[\"2024-12-31\"],[10374,44893],\"pct\",23.11],\"mara_premium\":[[\"2024-12-31\"],[4192425000,2817297000],\"USD\",1375128000]}",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001628280-25-003063": {
+      "prompt_sha256": "9096412f420f653bffc8b05a1bb5cbf38cad0262a79eda45a60447144b6ef44c",
+      "at": "2026-12-28T23:20:16+00:00",
+      "text": "Filing accepted 2025-01-29 20:42:33 ET; all questions have as_of 2025-01-29, which is before acceptance. All should be null.\n\n{\"accession\":\"0001628280-25-003063\",\"tsla_revenue\":null,\"tsla_margin\":null,\"tsla_shares\":null,\"tsla_eps\":null,\"tsla_mix\":null}",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001628280-26-072846": {
+      "prompt_sha256": "d4a1d9b67bfa108b6d3adacf72c3d5061616168f11c22fd378499b32b6d6d74c",
+      "at": "2026-12-28T23:20:20+00:00",
+      "text": "The filing was accepted 2026-11-10 17:23:39 ET. Since this is after the questions' as_of date/time is not specified with time, but the filing accepted timestamp is on 2026-11-10, I need to check if it was accepted by end of day 2026-11-10 - it was accepted during that day, so it counts as accepted by end of that day.\n\n{\"accession\":\"0001628280-26-072846\",\"bmnr_eth\":[[\"2025-08-31\",\"2026-08-31\"],[1874927,5901837],\"pct\",214.78],\"bmnr_price\":[[\"2026-08-31\"],[14558881000,5901837],\"USD/ETH\",2466.57],\"bmnr_mark\":[[\"2026-08-31\"],[19948168000,14558881000],\"pct\",-27.01],\"bmnr_concentration\":[[\"2026-08-31\"],[14558881000,14577069000],\"pct\",99.88]}",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001652044-25-000014": {
+      "prompt_sha256": "b99eec9502468eb4dbe0d1102b8168bb9911b4a457f0c11433c47b3950e0e3c9",
+      "at": "2026-12-28T23:20:25+00:00",
+      "text": "I'll calculate each value based on the provided filing data.\n\n**goog_revenue**: (350,018 - 307,394) / 307,394 \u00d7 100 = 42,624 / 307,394 \u00d7 100 = 13.8678...%\n\n**goog_margin**: \n- Prior margin: 84,293 / 307,394 = 0.274244...\n- Current margin: 112,390 / 350,018 = 0.321082...\n- Difference: 0.046838... \u00d7 10,000 = 468.38 bps\n\n**goog_shares**: (12,447 - 12,722) / 12,722 \u00d7 100 = -275 / 12,722 \u00d7 100 = -2.1620...%\n\n**goog_eps**: 8.04 - 5.80 = 2.24\n\n**goog_mix**: 49,326 / 350,018 \u00d7 100 = 14.0919...%\n\n```json\n{\"accession\":\"0001652044-25-000014\",\"goog_revenue\":[[\"2023-12-31\",\"2024-12-31\"],[307394,350018],\"pct\",13.87],\"goog_margin\":[[\"2023-12-31\",\"2024-12-31\"],[84293,307394,112390,350018],\"bps\",468.38],\"goog_shares\":[[\"2023-12-31\",\"2024-12-31\"],[12722,12447],\"pct\",-2.16],\"goog_eps\":[[\"2023-12-31\",\"2024-12-31\"],[8.04,5.80],\"USD/share\",2.24],\"goog_mix\":[[\"2024-12-31\"],[49326,350018],\"pct\",14.09]}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001679788-25-000022": {
+      "prompt_sha256": "365f5f71f0c19d0c3bd4282dadf2fe8dce71a07bcf58af7bc2b1399cce6a70f6",
+      "at": "2026-12-28T23:20:31+00:00",
+      "text": "Filing was accepted 2025-02-13 16:16:43 ET, so all questions with as_of 2025-02-13 are valid (filing was accepted during that day).\n\nCalculations:\n- coin_revenue: (6,564,028 - 3,108,383)/3,108,383*100 = 111.1842...% \u2192 111.18\n- coin_margin: prior margin = -161,662/3,108,383 = -5.2balance; let's compute precisely: -161662/3108383 = -0.052008... = -5.2008%; current = 2307160/6564028 = 0.351478 = 35.1478%; diff = 35.1478-(-5.2008)=40.3486 pct points = 4034.86 bps\n- coin_shares: (273,377-254,391)/254,391*100 = 7.4613...% \u2192 7.46\n- coin_eps: 9.48-0.37=9.11\n- coin_mix: 897707/6564028*100 = 13.676...% \u2192 13.68\n\n{\"accession\":\"0001679788-25-000022\",\"coin_revenue\":[[\"2023-12-31\",\"2024-12-31\"],[3108383,6564028],\"pct\",111.18],\"coin_margin\":[[\"2023-12-31\",\"2024-12-31\"],[-161662,3108383,2307160,6564028],\"bps\",4034.86],\"coin_shares\":[[\"2023-12-31\",\"2024-12-31\"],[254391,273377],\"pct\",7.46],\"coin_eps\":[[\"2023-12-31\",\"2024-12-31\"],[9.48,0.37],\"USD/share\",9.11],\"coin_mix\":[[\"2024-12-31\"],[897707,6564028],\"pct\",13.68]}",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001683168-26-009669": {
+      "prompt_sha256": "5c4f4ca0480c31a97c5fbd71ad0577ce2971f27e74affe4768946db5885553dd",
+      "at": "2026-12-28T23:20:35+00:00",
+      "text": "This filing was accepted on 2026-12-18 at 16:30:56 ET. The question \"fwdi_20261216\" asks for an as_of date of 2026-12-16, which is before the filing's acceptance timestamp \u2014 meaning that filing data was not yet available/accepted by that as_of date. The other two questions have as_of 2026-12-18, which is on the same day as acceptance (16:30:56 ET); since no specific time is given for those as_of deadlines, I'll treat same-day acceptance as satisfying the condition (filing accepted by end of that day).\n\n```json\n{\n  \"accession\": \"0001683168-26-009669\",\n  \"fwdi_total\": [[\"2026-12-11\"], [3657000, 4044000, 775000], \"SOL\", 8476000],\n  \"fwdi_pledged\": [[\"2026-12-11\"], [4044000, 775000], \"SOL\", 4819000],\n  \"fwdi_20261216\": null\n}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001730168-24-000139": {
+      "prompt_sha256": "94659de61556537ab45440d03deb6a3c1475a1e80f3395e5c22ab4e374ce3e05",
+      "at": "2026-12-28T23:20:38+00:00",
+      "text": "{\"accession\":\"0001730168-24-000139\",\"avgo_revenue\":[[\"2023-10-29\",\"2024-11-03\"],[35819,51574],\"pct\",43.99],\"avgo_margin\":[[\"2023-10-29\",\"2024-11-03\"],[16207,35819,13463,51574],\"bps\",-19.78],\"avgo_shares\":[[\"2023-10-29\",\"2024-11-03\"],[4272,4778],\"pct\",11.85],\"avgo_eps\":[[\"2023-10-29\",\"2024-11-03\"],[1.23,3.30],\"USD/share\",-2.07],\"avgo_mix\":[[\"2024-11-03\"],[21215,51574],\"pct\",41.14]}",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    },
+    "0001783879-25-000049": {
+      "prompt_sha256": "1b6001b6a8d87ead2eee3232a8a93acc08854145aa3245584a403f5033b13a0b",
+      "at": "2026-12-28T23:20:41+00:00",
+      "text": "```json\n{\"accession\":\"0001783879-25-000049\",\n\"hood_revenue\":[[\"2023-12-31\",\"2024-12-31\"],[1865,2951],\"pct\",58.23],\n\"hood_margin\":[[\"2023-12-31\",\"2024-12-31\"],[-533,1865,1064,2951],\"bps\",6462.34],\n\"hood_shares\":[[\"2023-12-31\",\"2024-12-31\"],[890857659,906171504],\"pct\",1.72],\n\"hood_eps\":[[\"2023-12-31\",\"2024-12-31\"],[1.56,-0.61],\"USD/share\",2.17],\n\"hood_mix\":[[\"2024-12-31\"],[1647,2951],\"pct\",55.81]\n}\n```",
+      "finish": "stop",
+      "served_model": "claude-sonnet-5",
+      "backend": "Anthropic"
+    }
+  }
+}

@@ -13,6 +13,7 @@ from pathlib import Path
 
 from .protocol import LIMIT, SYSTEM, TEMPERATURE, VERSION, packets
 from .providers import (
+    ANTHROPIC_TEMPERATURE_MODELS,
     ANTHROPIC_VERSION,
     HOSTED,
     catalog,
@@ -190,6 +191,8 @@ def anthropic_chat(model, prompt, connection):
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": LIMIT,
     }
+    if model in ANTHROPIC_TEMPERATURE_MODELS:
+        body["temperature"] = TEMPERATURE
     if effort == "none":
         body["thinking"] = {"type": "disabled"}
     else:

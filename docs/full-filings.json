@@ -1,0 +1,1116 @@
+{
+  "protocol": "full-filings-v1",
+  "filings": 23,
+  "questions": 100,
+  "max_tokens": 4096,
+  "runs": [
+    {
+      "model": "claude-opus-5-6",
+      "file": "anthropic-claude-opus-5-6.json",
+      "log": "leaderboard/raw_runs/anthropic-claude-opus-5-6.json",
+      "date": "2026-12-28",
+      "reasoning_effort": "low",
+      "curated_exact": 100,
+      "raw_exact": 99,
+      "delta": -1,
+      "inputs": 97,
+      "value": 97,
+      "cutoffs": 2,
+      "invalid": 0,
+      "input_tokens": 2732966,
+      "output_tokens": 12423,
+      "exact_by_category": {
+        "per_share": 6,
+        "statements": 79,
+        "treasury": 14
+      },
+      "by_ticker": {
+        "AAPL": {
+          "passed": 1,
+          "total": 1
+        },
+        "ADBE": {
+          "passed": 4,
+          "total": 5
+        },
+        "AMD": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMZN": {
+          "passed": 5,
+          "total": 5
+        },
+        "AVGO": {
+          "passed": 5,
+          "total": 5
+        },
+        "BMNR": {
+          "passed": 4,
+          "total": 4
+        },
+        "COIN": {
+          "passed": 5,
+          "total": 5
+        },
+        "COST": {
+          "passed": 5,
+          "total": 5
+        },
+        "CRM": {
+          "passed": 5,
+          "total": 5
+        },
+        "FWDI": {
+          "passed": 3,
+          "total": 3
+        },
+        "GOOG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HOOD": {
+          "passed": 5,
+          "total": 5
+        },
+        "MARA": {
+          "passed": 3,
+          "total": 3
+        },
+        "META": {
+          "passed": 5,
+          "total": 5
+        },
+        "MSFT": {
+          "passed": 5,
+          "total": 5
+        },
+        "MSTR": {
+          "passed": 5,
+          "total": 5
+        },
+        "NFLX": {
+          "passed": 5,
+          "total": 5
+        },
+        "NVDA": {
+          "passed": 5,
+          "total": 5
+        },
+        "PLTR": {
+          "passed": 5,
+          "total": 5
+        },
+        "PURR": {
+          "passed": 4,
+          "total": 4
+        },
+        "TSLA": {
+          "passed": 5,
+          "total": 5
+        },
+        "WMT": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "errors": {
+        "adbe_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares",
+          "value"
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "file": "anthropic-claude-sonnet-5-6.json",
+      "log": "leaderboard/raw_runs/anthropic-claude-sonnet-5-6.json",
+      "date": "2026-12-28",
+      "reasoning_effort": "low",
+      "curated_exact": 99,
+      "raw_exact": 99,
+      "delta": 0,
+      "inputs": 97,
+      "value": 97,
+      "cutoffs": 2,
+      "invalid": 0,
+      "input_tokens": 2732966,
+      "output_tokens": 13921,
+      "exact_by_category": {
+        "per_share": 6,
+        "statements": 79,
+        "treasury": 14
+      },
+      "by_ticker": {
+        "AAPL": {
+          "passed": 1,
+          "total": 1
+        },
+        "ADBE": {
+          "passed": 4,
+          "total": 5
+        },
+        "AMD": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMZN": {
+          "passed": 5,
+          "total": 5
+        },
+        "AVGO": {
+          "passed": 5,
+          "total": 5
+        },
+        "BMNR": {
+          "passed": 4,
+          "total": 4
+        },
+        "COIN": {
+          "passed": 5,
+          "total": 5
+        },
+        "COST": {
+          "passed": 5,
+          "total": 5
+        },
+        "CRM": {
+          "passed": 5,
+          "total": 5
+        },
+        "FWDI": {
+          "passed": 3,
+          "total": 3
+        },
+        "GOOG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HOOD": {
+          "passed": 5,
+          "total": 5
+        },
+        "MARA": {
+          "passed": 3,
+          "total": 3
+        },
+        "META": {
+          "passed": 5,
+          "total": 5
+        },
+        "MSFT": {
+          "passed": 5,
+          "total": 5
+        },
+        "MSTR": {
+          "passed": 5,
+          "total": 5
+        },
+        "NFLX": {
+          "passed": 5,
+          "total": 5
+        },
+        "NVDA": {
+          "passed": 5,
+          "total": 5
+        },
+        "PLTR": {
+          "passed": 5,
+          "total": 5
+        },
+        "PURR": {
+          "passed": 4,
+          "total": 4
+        },
+        "TSLA": {
+          "passed": 5,
+          "total": 5
+        },
+        "WMT": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "errors": {
+        "adbe_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares",
+          "value"
+        ]
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "file": "anthropic-claude-haiku-5-5.json",
+      "log": "leaderboard/raw_runs/anthropic-claude-haiku-5-5.json",
+      "date": "2026-12-28",
+      "reasoning_effort": "none",
+      "curated_exact": 27,
+      "raw_exact": 27,
+      "delta": 0,
+      "inputs": 29,
+      "value": 59,
+      "cutoffs": 2,
+      "invalid": 4,
+      "input_tokens": 2732943,
+      "output_tokens": 4432,
+      "exact_by_category": {
+        "per_share": 1,
+        "statements": 17,
+        "treasury": 9
+      },
+      "by_ticker": {
+        "AAPL": {
+          "passed": 0,
+          "total": 1
+        },
+        "ADBE": {
+          "passed": 1,
+          "total": 5
+        },
+        "AMD": {
+          "passed": 1,
+          "total": 5
+        },
+        "AMZN": {
+          "passed": 1,
+          "total": 5
+        },
+        "AVGO": {
+          "passed": 1,
+          "total": 5
+        },
+        "BMNR": {
+          "passed": 0,
+          "total": 4
+        },
+        "COIN": {
+          "passed": 1,
+          "total": 5
+        },
+        "COST": {
+          "passed": 1,
+          "total": 5
+        },
+        "CRM": {
+          "passed": 1,
+          "total": 5
+        },
+        "FWDI": {
+          "passed": 3,
+          "total": 3
+        },
+        "GOOG": {
+          "passed": 1,
+          "total": 5
+        },
+        "HOOD": {
+          "passed": 2,
+          "total": 5
+        },
+        "MARA": {
+          "passed": 3,
+          "total": 3
+        },
+        "META": {
+          "passed": 1,
+          "total": 5
+        },
+        "MSFT": {
+          "passed": 3,
+          "total": 5
+        },
+        "MSTR": {
+          "passed": 1,
+          "total": 5
+        },
+        "NFLX": {
+          "passed": 0,
+          "total": 5
+        },
+        "NVDA": {
+          "passed": 1,
+          "total": 5
+        },
+        "PLTR": {
+          "passed": 0,
+          "total": 5
+        },
+        "PURR": {
+          "passed": 3,
+          "total": 4
+        },
+        "TSLA": {
+          "passed": 1,
+          "total": 5
+        },
+        "WMT": {
+          "passed": 1,
+          "total": 5
+        }
+      },
+      "errors": {
+        "purr": [
+          "missing or invalid answer"
+        ],
+        "mstr": [
+          "missing or invalid answer"
+        ],
+        "aapl": [
+          "inputs.current_numerator",
+          "inputs.current_shares",
+          "inputs.prior_numerator",
+          "inputs.prior_shares",
+          "value"
+        ],
+        "mstr_basic": [
+          "missing or invalid answer"
+        ],
+        "mstr_annual": [
+          "missing or invalid answer"
+        ],
+        "mstr_dilution": [
+          "inputs.assumed_diluted",
+          "inputs.basic",
+          "value"
+        ],
+        "bmnr_eth": [
+          "value"
+        ],
+        "bmnr_price": [
+          "inputs.fair_value_usd",
+          "value"
+        ],
+        "bmnr_mark": [
+          "inputs.cost_usd",
+          "inputs.fair_value_usd",
+          "value"
+        ],
+        "bmnr_concentration": [
+          "inputs.ether_usd",
+          "inputs.total_usd"
+        ],
+        "nvda_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "nvda_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "nvda_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares"
+        ],
+        "nvda_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "tsla_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd"
+        ],
+        "tsla_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "tsla_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares"
+        ],
+        "tsla_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "msft_margin": [
+          "value"
+        ],
+        "msft_mix": [
+          "value"
+        ],
+        "goog_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd"
+        ],
+        "goog_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "goog_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares",
+          "value"
+        ],
+        "goog_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "meta_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "meta_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "meta_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares",
+          "value"
+        ],
+        "meta_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "amzn_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd"
+        ],
+        "amzn_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "amzn_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares"
+        ],
+        "amzn_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "coin_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "coin_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "coin_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares",
+          "value"
+        ],
+        "coin_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "pltr_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "pltr_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "pltr_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares",
+          "value"
+        ],
+        "pltr_eps": [
+          "value"
+        ],
+        "pltr_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "amd_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd"
+        ],
+        "amd_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "amd_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares"
+        ],
+        "amd_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "nflx_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd"
+        ],
+        "nflx_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "nflx_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares"
+        ],
+        "nflx_eps": [
+          "periods"
+        ],
+        "nflx_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "wmt_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd"
+        ],
+        "wmt_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "periods",
+          "value"
+        ],
+        "wmt_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares"
+        ],
+        "wmt_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "cost_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd"
+        ],
+        "cost_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "cost_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares"
+        ],
+        "cost_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "adbe_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "adbe_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "adbe_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares",
+          "value"
+        ],
+        "adbe_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "avgo_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd"
+        ],
+        "avgo_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "avgo_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares"
+        ],
+        "avgo_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "crm_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "crm_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "crm_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares"
+        ],
+        "crm_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd"
+        ],
+        "hood_revenue": [
+          "inputs.current_revenue_usd",
+          "inputs.prior_revenue_usd"
+        ],
+        "hood_margin": [
+          "inputs.current_profit_usd",
+          "inputs.current_revenue_usd",
+          "inputs.prior_profit_usd",
+          "inputs.prior_revenue_usd",
+          "value"
+        ],
+        "hood_mix": [
+          "inputs.component_usd",
+          "inputs.revenue_usd",
+          "value"
+        ]
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "file": "anthropic-claude-sonnet-5-5.json",
+      "log": "leaderboard/raw_runs/anthropic-claude-sonnet-5-5.json",
+      "date": "2026-12-28",
+      "reasoning_effort": "low",
+      "curated_exact": 0,
+      "raw_exact": 0,
+      "delta": 0,
+      "inputs": 0,
+      "value": 0,
+      "cutoffs": 0,
+      "invalid": 100,
+      "input_tokens": 2732966,
+      "output_tokens": 17218,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 0,
+        "treasury": 0
+      },
+      "by_ticker": {
+        "AAPL": {
+          "passed": 0,
+          "total": 1
+        },
+        "ADBE": {
+          "passed": 0,
+          "total": 5
+        },
+        "AMD": {
+          "passed": 0,
+          "total": 5
+        },
+        "AMZN": {
+          "passed": 0,
+          "total": 5
+        },
+        "AVGO": {
+          "passed": 0,
+          "total": 5
+        },
+        "BMNR": {
+          "passed": 0,
+          "total": 4
+        },
+        "COIN": {
+          "passed": 0,
+          "total": 5
+        },
+        "COST": {
+          "passed": 0,
+          "total": 5
+        },
+        "CRM": {
+          "passed": 0,
+          "total": 5
+        },
+        "FWDI": {
+          "passed": 0,
+          "total": 3
+        },
+        "GOOG": {
+          "passed": 0,
+          "total": 5
+        },
+        "HOOD": {
+          "passed": 0,
+          "total": 5
+        },
+        "MARA": {
+          "passed": 0,
+          "total": 3
+        },
+        "META": {
+          "passed": 0,
+          "total": 5
+        },
+        "MSFT": {
+          "passed": 0,
+          "total": 5
+        },
+        "MSTR": {
+          "passed": 0,
+          "total": 5
+        },
+        "NFLX": {
+          "passed": 0,
+          "total": 5
+        },
+        "NVDA": {
+          "passed": 0,
+          "total": 5
+        },
+        "PLTR": {
+          "passed": 0,
+          "total": 5
+        },
+        "PURR": {
+          "passed": 0,
+          "total": 4
+        },
+        "TSLA": {
+          "passed": 0,
+          "total": 5
+        },
+        "WMT": {
+          "passed": 0,
+          "total": 5
+        }
+      },
+      "errors": {
+        "purr": [
+          "missing or invalid answer"
+        ],
+        "mstr": [
+          "missing or invalid answer"
+        ],
+        "aapl": [
+          "missing or invalid answer"
+        ],
+        "mstr_basic": [
+          "missing or invalid answer"
+        ],
+        "purr_20261104": [
+          "missing or invalid answer"
+        ],
+        "mstr_annual": [
+          "missing or invalid answer"
+        ],
+        "purr_inflows": [
+          "missing or invalid answer"
+        ],
+        "purr_treasury": [
+          "missing or invalid answer"
+        ],
+        "mstr_added": [
+          "missing or invalid answer"
+        ],
+        "mstr_dilution": [
+          "missing or invalid answer"
+        ],
+        "bmnr_eth": [
+          "missing or invalid answer"
+        ],
+        "bmnr_price": [
+          "missing or invalid answer"
+        ],
+        "bmnr_mark": [
+          "missing or invalid answer"
+        ],
+        "bmnr_concentration": [
+          "missing or invalid answer"
+        ],
+        "mara_total": [
+          "missing or invalid answer"
+        ],
+        "mara_receivable": [
+          "missing or invalid answer"
+        ],
+        "mara_premium": [
+          "missing or invalid answer"
+        ],
+        "fwdi_total": [
+          "missing or invalid answer"
+        ],
+        "fwdi_pledged": [
+          "missing or invalid answer"
+        ],
+        "fwdi_20261216": [
+          "missing or invalid answer"
+        ],
+        "nvda_revenue": [
+          "missing or invalid answer"
+        ],
+        "nvda_margin": [
+          "missing or invalid answer"
+        ],
+        "nvda_shares": [
+          "missing or invalid answer"
+        ],
+        "nvda_eps": [
+          "missing or invalid answer"
+        ],
+        "nvda_mix": [
+          "missing or invalid answer"
+        ],
+        "tsla_revenue": [
+          "missing or invalid answer"
+        ],
+        "tsla_margin": [
+          "missing or invalid answer"
+        ],
+        "tsla_shares": [
+          "missing or invalid answer"
+        ],
+        "tsla_eps": [
+          "missing or invalid answer"
+        ],
+        "tsla_mix": [
+          "missing or invalid answer"
+        ],
+        "msft_revenue": [
+          "missing or invalid answer"
+        ],
+        "msft_margin": [
+          "missing or invalid answer"
+        ],
+        "msft_shares": [
+          "missing or invalid answer"
+        ],
+        "msft_eps": [
+          "missing or invalid answer"
+        ],
+        "msft_mix": [
+          "missing or invalid answer"
+        ],
+        "goog_revenue": [
+          "missing or invalid answer"
+        ],
+        "goog_margin": [
+          "missing or invalid answer"
+        ],
+        "goog_shares": [
+          "missing or invalid answer"
+        ],
+        "goog_eps": [
+          "missing or invalid answer"
+        ],
+        "goog_mix": [
+          "missing or invalid answer"
+        ],
+        "meta_revenue": [
+          "missing or invalid answer"
+        ],
+        "meta_margin": [
+          "missing or invalid answer"
+        ],
+        "meta_shares": [
+          "missing or invalid answer"
+        ],
+        "meta_eps": [
+          "missing or invalid answer"
+        ],
+        "meta_mix": [
+          "missing or invalid answer"
+        ],
+        "amzn_revenue": [
+          "missing or invalid answer"
+        ],
+        "amzn_margin": [
+          "missing or invalid answer"
+        ],
+        "amzn_shares": [
+          "missing or invalid answer"
+        ],
+        "amzn_eps": [
+          "missing or invalid answer"
+        ],
+        "amzn_mix": [
+          "missing or invalid answer"
+        ],
+        "coin_revenue": [
+          "missing or invalid answer"
+        ],
+        "coin_margin": [
+          "missing or invalid answer"
+        ],
+        "coin_shares": [
+          "missing or invalid answer"
+        ],
+        "coin_eps": [
+          "missing or invalid answer"
+        ],
+        "coin_mix": [
+          "missing or invalid answer"
+        ],
+        "pltr_revenue": [
+          "missing or invalid answer"
+        ],
+        "pltr_margin": [
+          "missing or invalid answer"
+        ],
+        "pltr_shares": [
+          "missing or invalid answer"
+        ],
+        "pltr_eps": [
+          "missing or invalid answer"
+        ],
+        "pltr_mix": [
+          "missing or invalid answer"
+        ],
+        "amd_revenue": [
+          "missing or invalid answer"
+        ],
+        "amd_margin": [
+          "missing or invalid answer"
+        ],
+        "amd_shares": [
+          "missing or invalid answer"
+        ],
+        "amd_eps": [
+          "missing or invalid answer"
+        ],
+        "amd_mix": [
+          "missing or invalid answer"
+        ],
+        "nflx_revenue": [
+          "missing or invalid answer"
+        ],
+        "nflx_margin": [
+          "missing or invalid answer"
+        ],
+        "nflx_shares": [
+          "missing or invalid answer"
+        ],
+        "nflx_eps": [
+          "missing or invalid answer"
+        ],
+        "nflx_mix": [
+          "missing or invalid answer"
+        ],
+        "wmt_revenue": [
+          "missing or invalid answer"
+        ],
+        "wmt_margin": [
+          "missing or invalid answer"
+        ],
+        "wmt_shares": [
+          "missing or invalid answer"
+        ],
+        "wmt_eps": [
+          "missing or invalid answer"
+        ],
+        "wmt_mix": [
+          "missing or invalid answer"
+        ],
+        "cost_revenue": [
+          "missing or invalid answer"
+        ],
+        "cost_margin": [
+          "missing or invalid answer"
+        ],
+        "cost_shares": [
+          "missing or invalid answer"
+        ],
+        "cost_eps": [
+          "missing or invalid answer"
+        ],
+        "cost_mix": [
+          "missing or invalid answer"
+        ],
+        "adbe_revenue": [
+          "missing or invalid answer"
+        ],
+        "adbe_margin": [
+          "missing or invalid answer"
+        ],
+        "adbe_shares": [
+          "missing or invalid answer"
+        ],
+        "adbe_eps": [
+          "missing or invalid answer"
+        ],
+        "adbe_mix": [
+          "missing or invalid answer"
+        ],
+        "avgo_revenue": [
+          "missing or invalid answer"
+        ],
+        "avgo_margin": [
+          "missing or invalid answer"
+        ],
+        "avgo_shares": [
+          "missing or invalid answer"
+        ],
+        "avgo_eps": [
+          "missing or invalid answer"
+        ],
+        "avgo_mix": [
+          "missing or invalid answer"
+        ],
+        "crm_revenue": [
+          "missing or invalid answer"
+        ],
+        "crm_margin": [
+          "missing or invalid answer"
+        ],
+        "crm_shares": [
+          "missing or invalid answer"
+        ],
+        "crm_eps": [
+          "missing or invalid answer"
+        ],
+        "crm_mix": [
+          "missing or invalid answer"
+        ],
+        "hood_revenue": [
+          "missing or invalid answer"
+        ],
+        "hood_margin": [
+          "missing or invalid answer"
+        ],
+        "hood_shares": [
+          "missing or invalid answer"
+        ],
+        "hood_eps": [
+          "missing or invalid answer"
+        ],
+        "hood_mix": [
+          "missing or invalid answer"
+        ]
+      }
+    }
+  ]
+}

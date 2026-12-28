@@ -5,6 +5,7 @@ predictions*.json
 .env
 *.egg-info/
 .ruff_cache/
+.cache/
 build/
 dist/
 result*.json

@@ -64,7 +64,7 @@ python -m leaderboard.run --cerebras gpt-oss-120b --plan
 
 | Service | Environment variables | Account and model settings |
 | --- | --- | --- |
-| [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) | `ANTHROPIC_API_KEY` | **Paid API / credits.** Claude Haiku 5.5 requests thinking disabled; Claude Sonnet 5.6 and Opus 5.6 use adaptive thinking at `low` effort with thinking blocks discarded (`--confirm-paid-api`). `temperature` is omitted because Claude 5.x deprecates it. |
+| [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) | `ANTHROPIC_API_KEY` | **Paid API / credits.** Claude Opus 5.5, Sonnet 5.5, Sonnet 5.6 and Opus 5.6 use adaptive thinking at `low` effort with thinking blocks discarded (`--confirm-paid-api`). Earlier Claude 4.5–5.0 models and Haiku 5.5 request thinking disabled; `temperature` (0.2) is sent only for Claude 4.5 and 4.6 models because 4.7+ deprecate it. |
 | [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Workers Free with usage available. Mistral Small 3.1, Granite 4.0 H Micro, Llama 3.3 70B and Gemma 4 26B use provider defaults for reasoning. |
 | [Groq](https://console.groq.com/docs/rate-limits) | `GROQ_API_KEY` | Free plan. Qwen3.8 27B requests reasoning off. GPT-OSS 20B and 120B request [low effort](https://console.groq.com/docs/reasoning). |
 | [Gemini](https://ai.google.dev/gemini-api/docs/rate-limits) | `GEMINI_API_KEY` | Eligible free project with billing disabled. Gemini 3.1 Flash-Lite uses [minimal thinking](https://ai.google.dev/gemini-api/docs/openai). Only send public data under the [unpaid service terms](https://ai.google.dev/gemini-api/terms). |
@@ -97,18 +97,33 @@ The [Qwen4 response log](runs/host-horde.json) illustrates why the columns diffe
 
 In the [Qwen3.8 Flash Next run](runs/host-flash.json), seven replies hit the output limit without a decodable answer. That accounts for 31 of its 32 invalid answers. The reported score includes all 100 questions. Raising the cap would change the protocol.
 
-### Claude 5.5 and 5.6 on Anthropic
+### Claude 4.5 through 5.6 on Anthropic
 
-On December 28, 2026 UTC, all three Anthropic runs completed 23 of 23 filings with `finish: stop` under the fixed 1,536-token output budget.
+On December 28, 2026 UTC, 13 Anthropic Claude models spanning 4.5 through 5.6 ran across all 23 filings under the fixed 1,536-token output budget (`--anthropic <model> --confirm-paid-api`).
 
-- [Claude Opus 5.6](runs/anthropic-claude-opus-5-6.json) (adaptive thinking at `low` effort, thinking blocks discarded) scored **100/100**, matching all 98 numeric inputs and final values and both cutoff cases.
-- [Claude Sonnet 5.6](runs/anthropic-claude-sonnet-5-6.json) (same `low` effort setting) scored **99/100**, matching all 98 final values and both cutoffs. Its only miss was labeling `mstr_basic` as `common_outstanding` instead of `issuer_basic`.
-- [Claude Haiku 5.5](runs/anthropic-claude-haiku-5-5.json) (thinking disabled) scored **27/100**, matching 57 of 98 final values and both cutoffs, with scale-normalization errors on "(in millions)" statement tables and seven value-only arithmetic misses.
+- **Adaptive reasoning (`low` effort, thinking blocks discarded):** [Claude Opus 5.6](runs/anthropic-claude-opus-5-6.json) and [Claude Opus 5.5](runs/anthropic-claude-opus-5-5.json) both scored **100/100** (98/98 inputs, 98/98 final values, 2/2 cutoffs, 0 invalid). [Claude Sonnet 5.6](runs/anthropic-claude-sonnet-5-6.json) scored **99/100** (only miss: labeling `mstr_basic` as `common_outstanding` instead of `issuer_basic`). [Claude Sonnet 5.5](runs/anthropic-claude-sonnet-5-5.json) finished all 23 filings with `finish: stop` and included JSON answers, but wrote visible plain-text arithmetic scratchpad before the JSON object on all 23 filings; because `filing-tables-v1` requires a single JSON object without prose, the strict decoder marks all 100 answers invalid (**0/100**).
+- **Thinking disabled (`none`):** [Claude Opus 4.5](runs/anthropic-claude-opus-4-5-20251101.json) (**73/100**, 98/98 inputs, 27 value-only arithmetic misses), [Claude Opus 4.6](runs/anthropic-claude-opus-4-6.json) (**66/100**, 94/98 inputs, 30 value-only misses), and [Claude Opus 5](runs/anthropic-claude-opus-5.json) (**74/100**, 93/98 inputs, 21 value-only misses; Meta 10-K returned `content_filter`) mostly extracted the right inputs but missed multi-step arithmetic without a scratchpad. [Claude Sonnet 4.6](runs/anthropic-claude-sonnet-4-6.json) (**37/100**, 35 invalid), [Claude Opus 4.7](runs/anthropic-claude-opus-4-7.json) (**32/100**, 30 invalid), [Claude Opus 4.8](runs/anthropic-claude-opus-4-8.json) (**25/100**, 10 invalid), and [Claude Sonnet 5](runs/anthropic-claude-sonnet-5.json) (**9/100**, 72 invalid) frequently leaked visible prose calculations before the JSON object, causing strict-schema rejections.
+- **Haiku tier (thinking disabled):** [Claude Haiku 4.5](runs/anthropic-claude-haiku-4-5-20251001.json) (**26/100**, 52/98 final values, 2/2 cutoffs) and [Claude Haiku 5.5](runs/anthropic-claude-haiku-5-5.json) (**27/100**, 57/98 final values, 2/2 cutoffs) frequently returned the right percentage while copying unnormalized "(in millions)" numbers into whole-USD input fields.
 
 ```sh
-python -m leaderboard.run --anthropic claude-opus-5-6 --confirm-paid-api --out claude-opus.json
-python -m leaderboard.run --anthropic claude-sonnet-5-6 --confirm-paid-api --out claude-sonnet.json
-python -m leaderboard.run --anthropic claude-haiku-5-5 --confirm-paid-api --out claude-haiku.json
+python -m leaderboard.run --anthropic claude-opus-5-6 --confirm-paid-api --out claude-opus-5-6.json
+python -m leaderboard.run --anthropic claude-sonnet-5-6 --confirm-paid-api --out claude-sonnet-5-6.json
+python -m leaderboard.run --anthropic claude-haiku-5-5 --confirm-paid-api --out claude-haiku-5-5.json
+```
+
+### Complete SEC filings track (`full-filings-v1`)
+
+Because `filing-tables-v1` saturates at 99–100/100 on Opus 5.5/5.6 and Sonnet 5.6, [`leaderboard/full_filings.py`](full_filings.py) adds a second track (`full-filings-v1`, `max_tokens=4096`) that sends the complete plain-text conversion of all 23 SEC 10-K, 10-Q, and 8-K filings (~2.73M input tokens per model across 23 requests, no search, no calculator) and grades the exact same 100 questions.
+
+- [Claude Opus 5.6](raw_runs/anthropic-claude-opus-5-6.json) scored **99/100** (down 1 from 100/100 on curated tables; 2,732,966 input tokens, 0 invalid). Its sole divergence was `adbe_shares`: Adobe's Consolidated Statements of Income rounds diluted shares to whole millions (459 → 450, −1.96%), whereas Note 15 (*Net Income Per Share*) in the full 10-K reports one decimal place (459.1 → 449.7, −2.05%).
+- [Claude Sonnet 5.6](raw_runs/anthropic-claude-sonnet-5-6.json) scored **99/100** (unchanged from 99/100 on curated tables; 2,732,966 input tokens, 0 invalid). Given the complete Strategy 10-K it fixed its curated-table `mstr_basic` basis miss, and diverged only on the same Adobe Note 15 `adbe_shares` figure.
+- [Claude Haiku 5.5](raw_runs/anthropic-claude-haiku-5-5.json) scored **27/100** (unchanged from 27/100 on curated tables; 59/98 final values, 29/98 inputs, 2/2 cutoffs, 4 invalid).
+- [Claude Sonnet 5.5](raw_runs/anthropic-claude-sonnet-5-5.json) scored **0/100** (100 invalid) for the same reason as on curated tables: all 23 completions finished with `finish: stop` and included JSON answers, but prepended visible prose scratchpad before the JSON object.
+
+```sh
+python -m leaderboard.full_filings run --model claude-opus-5-6 --confirm-paid-api --out raw-opus-5-6.json
+python -m leaderboard.full_filings score raw-opus-5-6.json
+python -m leaderboard.full_filings build --check
 ```
 
 ### Nemotron on OpenRouter

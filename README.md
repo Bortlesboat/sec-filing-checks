@@ -9,15 +9,25 @@ One request per filing. Each model gets the same selected rows and questions, wi
 <!-- scores:start -->
 | Model and responses | Served by | Exact / 100 | Inputs / 98 | Value / 98 | Cutoffs / 2 | Invalid |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [claude-opus-5-5](leaderboard/runs/anthropic-claude-opus-5-5.json) | Anthropic · low reasoning | **100** | 98 | 98 | 2 | 0 |
 | [claude-opus-5-6](leaderboard/runs/anthropic-claude-opus-5-6.json) | Anthropic · low reasoning | **100** | 98 | 98 | 2 | 0 |
 | [claude-sonnet-5-6](leaderboard/runs/anthropic-claude-sonnet-5-6.json) | Anthropic · low reasoning | **99** | 97 | 98 | 2 | 0 |
+| [claude-opus-5](leaderboard/runs/anthropic-claude-opus-5.json) | Anthropic | **74** | 93 | 72 | 2 | 5 |
+| [claude-opus-4-5-20251101](leaderboard/runs/anthropic-claude-opus-4-5-20251101.json) | Anthropic | **73** | 98 | 71 | 2 | 0 |
+| [claude-opus-4-6](leaderboard/runs/anthropic-claude-opus-4-6.json) | Anthropic | **66** | 94 | 67 | 2 | 0 |
 | [Qwen/Qwen4-35B-A3B](leaderboard/runs/host-horde.json) | AI Horde | **62** | 84 | 61 | 2 | 13 |
 | [Qwen/Qwen3.8-Flash-Next](leaderboard/runs/host-flash.json) | AI Horde | **52** | 66 | 51 | 1 | 32 |
+| [claude-sonnet-4-6](leaderboard/runs/anthropic-claude-sonnet-4-6.json) | Anthropic | **37** | 60 | 40 | 0 | 35 |
+| [claude-opus-4-7](leaderboard/runs/anthropic-claude-opus-4-7.json) | Anthropic | **32** | 39 | 52 | 2 | 30 |
 | [claude-haiku-5-5](leaderboard/runs/anthropic-claude-haiku-5-5.json) | Anthropic | **27** | 32 | 57 | 2 | 1 |
+| [claude-haiku-4-5-20251001](leaderboard/runs/anthropic-claude-haiku-4-5-20251001.json) | Anthropic | **26** | 26 | 52 | 2 | 0 |
+| [claude-opus-4-8](leaderboard/runs/anthropic-claude-opus-4-8.json) | Anthropic | **25** | 29 | 68 | 1 | 10 |
 | [nvidia/nemotron-3.5-super-vl:free](leaderboard/runs/or-nvidia-nemotron-3-5-super-vl.json) | OpenRouter | **21** | 27 | 65 | 0 | 1 |
+| [claude-sonnet-5](leaderboard/runs/anthropic-claude-sonnet-5.json) | Anthropic | **9** | 9 | 21 | 0 | 72 |
 | [nvidia/nemotron-3.5-lightning:free](leaderboard/runs/or-nvidia-nemotron-3-5-lightning.json) | OpenRouter | **6** | 8 | 25 | 0 | 28 |
 | [qwen3.5:4b](leaderboard/runs/qwen35-4b.json) | Ollama 0.40.5 / nvfp4 | **3** | 2 | 16 | 1 | 36 |
 | [nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free](leaderboard/runs/or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning.json) | OpenRouter | **2** | 3 | 14 | 0 | 46 |
+| [claude-sonnet-5-5](leaderboard/runs/anthropic-claude-sonnet-5-5.json) | Anthropic · low reasoning | **0** | 0 | 0 | 0 | 100 |
 | [qwen3:8b](leaderboard/runs/qwen3-8b.json) | Ollama 0.40.5 / Q4_K_M | **0** | 4 | 20 | 0 | 10 |
 | [recursive/flint-v1.1:free](leaderboard/runs/or-recursive-flint-v1-1.json) | OpenRouter · required reasoning<br>Empty at token limit on 23/23 filings | **0** | 0 | 0 | 0 | 100 |
 <!-- scores:end -->
@@ -29,6 +39,21 @@ Inputs and final values are scored separately on the 98 numeric questions. The o
 **[Run a model](CONTRIBUTING.md#submit-a-model-run)** · [Pick a first issue](https://github.com/Bortlesboat/sec-filing-checks/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Compare provider options](leaderboard/README.md#account-based-providers)
 
 One submission covers all 100 questions in 23 prompts. Use a volunteer AI Horde worker without an API key, run local Ollama weights, or bring your own eligible provider account. Independent reruns appear alongside the original score.
+
+## [Curated tables vs. complete SEC filings](https://bortlesboat.github.io/sec-filing-checks/full-filings.html)
+
+The main leaderboard tests normalization and arithmetic on curated excerpts (`filing-tables-v1`). The [`full-filings-v1`](https://bortlesboat.github.io/sec-filing-checks/full-filings.html) track grades the exact same 100 questions when models read all 23 complete plain-text SEC filings from cover page to signatures (~2.73M input tokens per model, no search, no calculator).
+
+<!-- raw-scores:start -->
+| Model (full-filings-v1) | Curated tables | Full SEC filings | Delta | Inputs / 98 | Value / 98 | Input tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [claude-opus-5-6](leaderboard/raw_runs/anthropic-claude-opus-5-6.json) (low reasoning) | 100/100 | **99/100** | -1 | 97 | 97 | 2,732,966 |
+| [claude-sonnet-5-6](leaderboard/raw_runs/anthropic-claude-sonnet-5-6.json) (low reasoning) | 99/100 | **99/100** | 0 | 97 | 97 | 2,732,966 |
+| [claude-haiku-5-5](leaderboard/raw_runs/anthropic-claude-haiku-5-5.json) (reasoning off) | 27/100 | **27/100** | 0 | 29 | 59 | 2,732,943 |
+| [claude-sonnet-5-5](leaderboard/raw_runs/anthropic-claude-sonnet-5-5.json) (low reasoning) | 0/100 | **0/100** | 0 | 0 | 0 | 2,732,966 |
+<!-- raw-scores:end -->
+
+[Inspect the full-filings comparison](https://bortlesboat.github.io/sec-filing-checks/full-filings.html) · [Download full-filings scores (JSON)](https://bortlesboat.github.io/sec-filing-checks/full-filings.json) · [Raw run logs](leaderboard/raw_runs)
 
 ## Right headline number, wrong inputs
 

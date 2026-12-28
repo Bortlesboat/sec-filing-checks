@@ -65,6 +65,15 @@ class Provider:
 
 
 ANTHROPIC_VERSION = "2023-06-01"
+# Models that still accept the temperature parameter in the Messages API.
+ANTHROPIC_TEMPERATURE_MODELS = frozenset(
+    {
+        "claude-sonnet-4-6",
+        "claude-opus-4-6",
+        "claude-opus-4-5-20251101",
+        "claude-haiku-4-5-20251001",
+    }
+)
 
 HOSTED = {
     "anthropic": Provider(
@@ -74,7 +83,17 @@ HOSTED = {
         {
             "claude-opus-5-6": "low",
             "claude-sonnet-5-6": "low",
+            "claude-opus-5-5": "low",
+            "claude-sonnet-5-5": "low",
             "claude-haiku-5-5": "none",
+            "claude-opus-5": "none",
+            "claude-sonnet-5": "none",
+            "claude-opus-4-8": "none",
+            "claude-opus-4-7": "none",
+            "claude-sonnet-4-6": "none",
+            "claude-opus-4-6": "none",
+            "claude-opus-4-5-20251101": "none",
+            "claude-haiku-4-5-20251001": "none",
         },
         1.0,
         access="paid-api",

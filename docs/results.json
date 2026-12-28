@@ -6,6 +6,26 @@
   "cutoffs": 2,
   "runs": [
     {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-opus-5-5.json",
+      "exact": 100,
+      "inputs": 98,
+      "value": 98,
+      "cutoffs": 2,
+      "invalid": 0,
+      "only_value_missed": 0,
+      "exact_by_category": {
+        "per_share": 6,
+        "statements": 80,
+        "treasury": 14
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "low"
+    },
+    {
       "model": "claude-opus-5-6",
       "provider": "anthropic",
       "route": "Anthropic",
@@ -46,6 +66,66 @@
       "reasoning_effort": "low"
     },
     {
+      "model": "claude-opus-5",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-opus-5.json",
+      "exact": 74,
+      "inputs": 93,
+      "value": 72,
+      "cutoffs": 2,
+      "invalid": 5,
+      "only_value_missed": 21,
+      "exact_by_category": {
+        "per_share": 1,
+        "statements": 59,
+        "treasury": 14
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "none"
+    },
+    {
+      "model": "claude-opus-4-5-20251101",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-opus-4-5-20251101.json",
+      "exact": 73,
+      "inputs": 98,
+      "value": 71,
+      "cutoffs": 2,
+      "invalid": 0,
+      "only_value_missed": 27,
+      "exact_by_category": {
+        "per_share": 2,
+        "statements": 58,
+        "treasury": 13
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "none"
+    },
+    {
+      "model": "claude-opus-4-6",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-opus-4-6.json",
+      "exact": 66,
+      "inputs": 94,
+      "value": 67,
+      "cutoffs": 2,
+      "invalid": 0,
+      "only_value_missed": 30,
+      "exact_by_category": {
+        "per_share": 1,
+        "statements": 53,
+        "treasury": 12
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "none"
+    },
+    {
       "model": "Qwen/Qwen4-35B-A3B",
       "provider": "horde",
       "route": "AI Horde",
@@ -82,6 +162,46 @@
       }
     },
     {
+      "model": "claude-sonnet-4-6",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-sonnet-4-6.json",
+      "exact": 37,
+      "inputs": 60,
+      "value": 40,
+      "cutoffs": 0,
+      "invalid": 35,
+      "only_value_missed": 23,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 30,
+        "treasury": 7
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "none"
+    },
+    {
+      "model": "claude-opus-4-7",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-opus-4-7.json",
+      "exact": 32,
+      "inputs": 39,
+      "value": 52,
+      "cutoffs": 2,
+      "invalid": 30,
+      "only_value_missed": 9,
+      "exact_by_category": {
+        "per_share": 1,
+        "statements": 21,
+        "treasury": 10
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "none"
+    },
+    {
       "model": "claude-haiku-5-5",
       "provider": "anthropic",
       "route": "Anthropic",
@@ -96,6 +216,46 @@
       "exact_by_category": {
         "per_share": 1,
         "statements": 15,
+        "treasury": 11
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "none"
+    },
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-haiku-4-5-20251001.json",
+      "exact": 26,
+      "inputs": 26,
+      "value": 52,
+      "cutoffs": 2,
+      "invalid": 0,
+      "only_value_missed": 2,
+      "exact_by_category": {
+        "per_share": 1,
+        "statements": 17,
+        "treasury": 8
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "none"
+    },
+    {
+      "model": "claude-opus-4-8",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-opus-4-8.json",
+      "exact": 25,
+      "inputs": 29,
+      "value": 68,
+      "cutoffs": 1,
+      "invalid": 10,
+      "only_value_missed": 5,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 14,
         "treasury": 11
       },
       "declared_access": "paid-api",
@@ -118,6 +278,26 @@
         "statements": 14,
         "treasury": 7
       }
+    },
+    {
+      "model": "claude-sonnet-5",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-sonnet-5.json",
+      "exact": 9,
+      "inputs": 9,
+      "value": 21,
+      "cutoffs": 0,
+      "invalid": 72,
+      "only_value_missed": 0,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 6,
+        "treasury": 3
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "none"
     },
     {
       "model": "nvidia/nemotron-3.5-lightning:free",
@@ -172,6 +352,26 @@
         "statements": 0,
         "treasury": 2
       }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-sonnet-5-5.json",
+      "exact": 0,
+      "inputs": 0,
+      "value": 0,
+      "cutoffs": 0,
+      "invalid": 100,
+      "only_value_missed": 0,
+      "exact_by_category": {
+        "per_share": 0,
+        "statements": 0,
+        "treasury": 0
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "low"
     },
     {
       "model": "qwen3:8b",

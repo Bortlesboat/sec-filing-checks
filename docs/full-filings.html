@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Full SEC Filings Track · SEC Filing Checks</title>
+<style>
+:root{--ink:#192b33;--rule:#d2d9d7;--dim:#54666f;--green:#087454;--miss:#9f3e23;--serif:Georgia,"Iowan Old Style",serif}
+@media(prefers-color-scheme:dark){:root{--ink:#e9eeee;--rule:#394644;--dim:#afbfbe;--green:#68d1ad;--miss:#ffb293}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1040px,94%);margin:0 auto;padding:28px 0 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--rule);font-size:14px}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--green)}
+h1{font:500 clamp(28px,4.5vw,44px)/1.1 var(--serif);margin:24px 0 10px;letter-spacing:-.03em}
+h2{font:500 20px/1.2 var(--serif);margin:26px 0 8px;letter-spacing:-.02em}
+p.lede{color:var(--dim);max-width:78ch;margin:0 0 22px}
+ul.notes{color:var(--dim);max-width:78ch;padding-left:18px;margin:8px 0 0}
+ul.notes li{margin:6px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+th:first-child,td:first-child{padding-left:0}
+th{font-size:12px;color:var(--dim);font-weight:600}
+td small{display:block;font-size:12px;color:var(--dim)}
+.num{text-align:right}
+.strong{font-weight:700;color:var(--green)}
+.delta-neg{color:var(--miss);font-weight:600}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <strong>SEC Filing Checks · Full SEC Filings (full-filings-v1)</strong>
+  <div><a href="./">← Curated tables leaderboard</a> · <a href="full-filings.json">JSON</a> · <a href="https://github.com/Bortlesboat/sec-filing-checks">GitHub ↗</a></div>
+</header>
+<h1>Curated tables vs. complete SEC filings</h1>
+<p class="lede">Each model answered the same 100 deterministic SEC Filing Checks questions, receiving the complete plain-text conversion of all 23 SEC 10-K, 10-Q, and 8-K filings from cover page to signatures (~2.73M input tokens per model, no search, no calculator).</p>
+<div class="scroll">
+<table>
+<thead>
+<tr><th>Model / response log</th><th class="num">Curated tables</th><th class="num">Full SEC filings</th><th class="num">Delta</th><th class="num">Inputs</th><th class="num">Value</th><th class="num">Cutoffs</th><th class="num">Invalid</th><th class="num">Input tokens</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://github.com/Bortlesboat/sec-filing-checks/blob/main/leaderboard/raw_runs/anthropic-claude-opus-5-6.json">claude-opus-5-6</a><small>Anthropic · low reasoning</small></td><td class="num">100/100</td><td class="num strong">99/100</td><td class="num delta-neg">-1</td><td class="num">97/98</td><td class="num">97/98</td><td class="num">2/2</td><td class="num">0</td><td class="num">2,732,966</td></tr>
+<tr><td><a href="https://github.com/Bortlesboat/sec-filing-checks/blob/main/leaderboard/raw_runs/anthropic-claude-sonnet-5-6.json">claude-sonnet-5-6</a><small>Anthropic · low reasoning</small></td><td class="num">99/100</td><td class="num strong">99/100</td><td class="num">0</td><td class="num">97/98</td><td class="num">97/98</td><td class="num">2/2</td><td class="num">0</td><td class="num">2,732,966</td></tr>
+<tr><td><a href="https://github.com/Bortlesboat/sec-filing-checks/blob/main/leaderboard/raw_runs/anthropic-claude-haiku-5-5.json">claude-haiku-5-5</a><small>Anthropic · thinking off</small></td><td class="num">27/100</td><td class="num strong">27/100</td><td class="num">0</td><td class="num">29/98</td><td class="num">59/98</td><td class="num">2/2</td><td class="num">4</td><td class="num">2,732,943</td></tr>
+<tr><td><a href="https://github.com/Bortlesboat/sec-filing-checks/blob/main/leaderboard/raw_runs/anthropic-claude-sonnet-5-5.json">claude-sonnet-5-5</a><small>Anthropic · low reasoning</small></td><td class="num">0/100</td><td class="num strong">0/100</td><td class="num">0</td><td class="num">0/98</td><td class="num">0/98</td><td class="num">0/2</td><td class="num">100</td><td class="num">2,732,966</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Key observations</h2>
+<ul class="notes">
+  <li><strong>Adobe diluted shares (<code>adbe_shares</code>):</strong> Both Claude Opus 5.6 and Claude Sonnet 5.6 scored 99/100 on complete filings and missed only <code>adbe_shares</code>. On the face of Adobe's FY2024 Consolidated Statements of Income, diluted shares are rounded to whole millions (459 → 450, −1.96%). Reading the entire 10-K, both models located Note 15 (Net Income Per Share), which reports one decimal place (459.1 → 449.7, −2.05%).</li>
+  <li><strong>Strategy share basis (<code>mstr_basic</code>):</strong> Claude Sonnet 5.6 fixed its sole curated-table miss (<code>mstr_basic</code> basis label) when given the complete Strategy 10-K, offsetting the Adobe Note 15 divergence for 99/100 on both tracks.</li>
+  <li><strong>Strict JSON compliance (<code>claude-sonnet-5-5</code>):</strong> All 23 completions finished cleanly (<code>finish: stop</code>) and included JSON answers, but prepended visible prose scratchpad before the JSON object. Because the protocol requires a single JSON object without prose, the strict decoder marks all 100 answers invalid.</li>
+</ul>
+<footer>
+  <span>Protocol: full-filings-v1 · 23 filings · 100 questions · max_tokens=4096</span>
+  <a href="https://github.com/Bortlesboat/sec-filing-checks/blob/main/SOURCES.md">SEC sources ↗</a>
+</footer>
+</main>
+</body>
+</html>

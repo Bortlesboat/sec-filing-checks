@@ -241,6 +241,136 @@
       }
     },
     {
+      "model": "claude-opus-5-5",
+      "file": "anthropic-claude-opus-5-5.json",
+      "log": "leaderboard/raw_runs/anthropic-claude-opus-5-5.json",
+      "date": "2026-12-28",
+      "reasoning_effort": "low",
+      "curated_exact": 100,
+      "raw_exact": 95,
+      "delta": -5,
+      "inputs": 96,
+      "value": 94,
+      "cutoffs": 2,
+      "invalid": 0,
+      "input_tokens": 2732966,
+      "output_tokens": 13662,
+      "exact_by_category": {
+        "per_share": 5,
+        "statements": 76,
+        "treasury": 14
+      },
+      "by_ticker": {
+        "AAPL": {
+          "passed": 1,
+          "total": 1
+        },
+        "ADBE": {
+          "passed": 4,
+          "total": 5
+        },
+        "AMD": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMZN": {
+          "passed": 5,
+          "total": 5
+        },
+        "AVGO": {
+          "passed": 4,
+          "total": 5
+        },
+        "BMNR": {
+          "passed": 4,
+          "total": 4
+        },
+        "COIN": {
+          "passed": 4,
+          "total": 5
+        },
+        "COST": {
+          "passed": 5,
+          "total": 5
+        },
+        "CRM": {
+          "passed": 5,
+          "total": 5
+        },
+        "FWDI": {
+          "passed": 3,
+          "total": 3
+        },
+        "GOOG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HOOD": {
+          "passed": 4,
+          "total": 5
+        },
+        "MARA": {
+          "passed": 3,
+          "total": 3
+        },
+        "META": {
+          "passed": 5,
+          "total": 5
+        },
+        "MSFT": {
+          "passed": 5,
+          "total": 5
+        },
+        "MSTR": {
+          "passed": 4,
+          "total": 5
+        },
+        "NFLX": {
+          "passed": 5,
+          "total": 5
+        },
+        "NVDA": {
+          "passed": 5,
+          "total": 5
+        },
+        "PLTR": {
+          "passed": 5,
+          "total": 5
+        },
+        "PURR": {
+          "passed": 4,
+          "total": 4
+        },
+        "TSLA": {
+          "passed": 5,
+          "total": 5
+        },
+        "WMT": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "errors": {
+        "mstr_basic": [
+          "basis"
+        ],
+        "coin_margin": [
+          "value"
+        ],
+        "adbe_shares": [
+          "inputs.current_shares",
+          "inputs.prior_shares",
+          "value"
+        ],
+        "avgo_margin": [
+          "value"
+        ],
+        "hood_margin": [
+          "value"
+        ]
+      }
+    },
+    {
       "model": "claude-haiku-5-5",
       "file": "anthropic-claude-haiku-5-5.json",
       "log": "leaderboard/raw_runs/anthropic-claude-haiku-5-5.json",

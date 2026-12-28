@@ -1,0 +1,689 @@
+{
+  "protocol": "fpa-cross-filing-v1",
+  "issuers": 10,
+  "filings": 20,
+  "questions": 50,
+  "max_tokens": 8192,
+  "runs": [
+    {
+      "model": "claude-sonnet-5-6",
+      "reasoning_effort": "low",
+      "file": "anthropic-claude-sonnet-5-6-low.json",
+      "log": "leaderboard/fpa_runs/anthropic-claude-sonnet-5-6-low.json",
+      "date": "2026-12-28",
+      "exact": 50,
+      "total": 50,
+      "inputs": 50,
+      "value": 50,
+      "invalid": 0,
+      "value_only_misses": 0,
+      "by_family": {
+        "op_lease_interest_pct": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_capex_share": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_op_margin_bps": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_rev_growth": {
+          "passed": 10,
+          "total": 10
+        },
+        "sbc_fcf_margin": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "by_ticker": {
+        "ADBE": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMD": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMZN": {
+          "passed": 5,
+          "total": 5
+        },
+        "CRM": {
+          "passed": 5,
+          "total": 5
+        },
+        "GOOG": {
+          "passed": 5,
+          "total": 5
+        },
+        "META": {
+          "passed": 5,
+          "total": 5
+        },
+        "MSFT": {
+          "passed": 5,
+          "total": 5
+        },
+        "NVDA": {
+          "passed": 5,
+          "total": 5
+        },
+        "TSLA": {
+          "passed": 5,
+          "total": 5
+        },
+        "WMT": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "input_tokens": 1876957,
+      "output_tokens": 7727,
+      "est_cost_usd": 3.83,
+      "errors": {}
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "reasoning_effort": "medium",
+      "file": "anthropic-claude-sonnet-5-6-medium.json",
+      "log": "leaderboard/fpa_runs/anthropic-claude-sonnet-5-6-medium.json",
+      "date": "2026-12-28",
+      "exact": 50,
+      "total": 50,
+      "inputs": 50,
+      "value": 50,
+      "invalid": 0,
+      "value_only_misses": 0,
+      "by_family": {
+        "op_lease_interest_pct": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_capex_share": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_op_margin_bps": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_rev_growth": {
+          "passed": 10,
+          "total": 10
+        },
+        "sbc_fcf_margin": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "by_ticker": {
+        "ADBE": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMD": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMZN": {
+          "passed": 5,
+          "total": 5
+        },
+        "CRM": {
+          "passed": 5,
+          "total": 5
+        },
+        "GOOG": {
+          "passed": 5,
+          "total": 5
+        },
+        "META": {
+          "passed": 5,
+          "total": 5
+        },
+        "MSFT": {
+          "passed": 5,
+          "total": 5
+        },
+        "NVDA": {
+          "passed": 5,
+          "total": 5
+        },
+        "TSLA": {
+          "passed": 5,
+          "total": 5
+        },
+        "WMT": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "input_tokens": 1876957,
+      "output_tokens": 8110,
+      "est_cost_usd": 3.84,
+      "errors": {}
+    },
+    {
+      "model": "claude-opus-5-6",
+      "reasoning_effort": "low",
+      "file": "anthropic-claude-opus-5-6-low.json",
+      "log": "leaderboard/fpa_runs/anthropic-claude-opus-5-6-low.json",
+      "date": "2026-12-28",
+      "exact": 50,
+      "total": 50,
+      "inputs": 50,
+      "value": 50,
+      "invalid": 0,
+      "value_only_misses": 0,
+      "by_family": {
+        "op_lease_interest_pct": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_capex_share": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_op_margin_bps": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_rev_growth": {
+          "passed": 10,
+          "total": 10
+        },
+        "sbc_fcf_margin": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "by_ticker": {
+        "ADBE": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMD": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMZN": {
+          "passed": 5,
+          "total": 5
+        },
+        "CRM": {
+          "passed": 5,
+          "total": 5
+        },
+        "GOOG": {
+          "passed": 5,
+          "total": 5
+        },
+        "META": {
+          "passed": 5,
+          "total": 5
+        },
+        "MSFT": {
+          "passed": 5,
+          "total": 5
+        },
+        "NVDA": {
+          "passed": 5,
+          "total": 5
+        },
+        "TSLA": {
+          "passed": 5,
+          "total": 5
+        },
+        "WMT": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "input_tokens": 1876957,
+      "output_tokens": 6799,
+      "est_cost_usd": 7.64,
+      "errors": {}
+    },
+    {
+      "model": "claude-opus-5-6",
+      "reasoning_effort": "high",
+      "file": "anthropic-claude-opus-5-6-high.json",
+      "log": "leaderboard/fpa_runs/anthropic-claude-opus-5-6-high.json",
+      "date": "2026-12-28",
+      "exact": 50,
+      "total": 50,
+      "inputs": 50,
+      "value": 50,
+      "invalid": 0,
+      "value_only_misses": 0,
+      "by_family": {
+        "op_lease_interest_pct": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_capex_share": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_op_margin_bps": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_rev_growth": {
+          "passed": 10,
+          "total": 10
+        },
+        "sbc_fcf_margin": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "by_ticker": {
+        "ADBE": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMD": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMZN": {
+          "passed": 5,
+          "total": 5
+        },
+        "CRM": {
+          "passed": 5,
+          "total": 5
+        },
+        "GOOG": {
+          "passed": 5,
+          "total": 5
+        },
+        "META": {
+          "passed": 5,
+          "total": 5
+        },
+        "MSFT": {
+          "passed": 5,
+          "total": 5
+        },
+        "NVDA": {
+          "passed": 5,
+          "total": 5
+        },
+        "TSLA": {
+          "passed": 5,
+          "total": 5
+        },
+        "WMT": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "input_tokens": 1876957,
+      "output_tokens": 7426,
+      "est_cost_usd": 7.66,
+      "errors": {}
+    },
+    {
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "low",
+      "file": "anthropic-claude-opus-5-5-low.json",
+      "log": "leaderboard/fpa_runs/anthropic-claude-opus-5-5-low.json",
+      "date": "2026-12-28",
+      "exact": 49,
+      "total": 50,
+      "inputs": 50,
+      "value": 49,
+      "invalid": 0,
+      "value_only_misses": 1,
+      "by_family": {
+        "op_lease_interest_pct": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_capex_share": {
+          "passed": 10,
+          "total": 10
+        },
+        "q4_op_margin_bps": {
+          "passed": 9,
+          "total": 10
+        },
+        "q4_rev_growth": {
+          "passed": 10,
+          "total": 10
+        },
+        "sbc_fcf_margin": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "by_ticker": {
+        "ADBE": {
+          "passed": 4,
+          "total": 5
+        },
+        "AMD": {
+          "passed": 5,
+          "total": 5
+        },
+        "AMZN": {
+          "passed": 5,
+          "total": 5
+        },
+        "CRM": {
+          "passed": 5,
+          "total": 5
+        },
+        "GOOG": {
+          "passed": 5,
+          "total": 5
+        },
+        "META": {
+          "passed": 5,
+          "total": 5
+        },
+        "MSFT": {
+          "passed": 5,
+          "total": 5
+        },
+        "NVDA": {
+          "passed": 5,
+          "total": 5
+        },
+        "TSLA": {
+          "passed": 5,
+          "total": 5
+        },
+        "WMT": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "input_tokens": 1876957,
+      "output_tokens": 7967,
+      "est_cost_usd": 7.67,
+      "errors": {
+        "adbe_q4_op_margin_bps": [
+          "value"
+        ]
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "reasoning_effort": "none",
+      "file": "anthropic-claude-haiku-5-5-none.json",
+      "log": "leaderboard/fpa_runs/anthropic-claude-haiku-5-5-none.json",
+      "date": "2026-12-28",
+      "exact": 3,
+      "total": 50,
+      "inputs": 9,
+      "value": 5,
+      "invalid": 25,
+      "value_only_misses": 6,
+      "by_family": {
+        "op_lease_interest_pct": {
+          "passed": 3,
+          "total": 10
+        },
+        "q4_capex_share": {
+          "passed": 0,
+          "total": 10
+        },
+        "q4_op_margin_bps": {
+          "passed": 0,
+          "total": 10
+        },
+        "q4_rev_growth": {
+          "passed": 0,
+          "total": 10
+        },
+        "sbc_fcf_margin": {
+          "passed": 0,
+          "total": 10
+        }
+      },
+      "by_ticker": {
+        "ADBE": {
+          "passed": 0,
+          "total": 5
+        },
+        "AMD": {
+          "passed": 0,
+          "total": 5
+        },
+        "AMZN": {
+          "passed": 0,
+          "total": 5
+        },
+        "CRM": {
+          "passed": 0,
+          "total": 5
+        },
+        "GOOG": {
+          "passed": 0,
+          "total": 5
+        },
+        "META": {
+          "passed": 0,
+          "total": 5
+        },
+        "MSFT": {
+          "passed": 1,
+          "total": 5
+        },
+        "NVDA": {
+          "passed": 0,
+          "total": 5
+        },
+        "TSLA": {
+          "passed": 1,
+          "total": 5
+        },
+        "WMT": {
+          "passed": 1,
+          "total": 5
+        }
+      },
+      "input_tokens": 1876947,
+      "output_tokens": 3015,
+      "est_cost_usd": 0.19,
+      "errors": {
+        "nvda_q4_rev_growth": [
+          "invalid"
+        ],
+        "nvda_q4_op_margin_bps": [
+          "invalid"
+        ],
+        "nvda_q4_capex_share": [
+          "invalid"
+        ],
+        "nvda_sbc_fcf_margin": [
+          "invalid"
+        ],
+        "nvda_op_lease_interest_pct": [
+          "invalid"
+        ],
+        "msft_q4_rev_growth": [
+          "inputs.fy_prior_revenue_usd",
+          "inputs.ytd9m_prior_revenue_usd",
+          "inputs.ytd9m_current_revenue_usd",
+          "value"
+        ],
+        "msft_q4_op_margin_bps": [
+          "inputs.fy_prior_opinc_usd",
+          "inputs.ytd9m_prior_opinc_usd",
+          "inputs.fy_prior_revenue_usd",
+          "inputs.ytd9m_prior_revenue_usd",
+          "inputs.fy_current_opinc_usd",
+          "inputs.ytd9m_current_opinc_usd",
+          "inputs.fy_current_revenue_usd",
+          "value"
+        ],
+        "msft_q4_capex_share": [
+          "value"
+        ],
+        "msft_sbc_fcf_margin": [
+          "value"
+        ],
+        "amzn_q4_rev_growth": [
+          "invalid"
+        ],
+        "amzn_q4_op_margin_bps": [
+          "invalid"
+        ],
+        "amzn_q4_capex_share": [
+          "invalid"
+        ],
+        "amzn_sbc_fcf_margin": [
+          "invalid"
+        ],
+        "amzn_op_lease_interest_pct": [
+          "invalid"
+        ],
+        "goog_q4_rev_growth": [
+          "inputs.fy_prior_revenue_usd",
+          "inputs.fy_current_revenue_usd",
+          "inputs.ytd9m_current_revenue_usd",
+          "value"
+        ],
+        "goog_q4_op_margin_bps": [
+          "inputs.fy_prior_opinc_usd",
+          "inputs.fy_prior_revenue_usd",
+          "inputs.fy_current_opinc_usd",
+          "inputs.fy_current_revenue_usd",
+          "value"
+        ],
+        "goog_q4_capex_share": [
+          "inputs.fy_capex_usd",
+          "inputs.ytd9m_capex_usd",
+          "value"
+        ],
+        "goog_sbc_fcf_margin": [
+          "value"
+        ],
+        "goog_op_lease_interest_pct": [
+          "value"
+        ],
+        "meta_q4_rev_growth": [
+          "inputs.fy_prior_revenue_usd",
+          "inputs.ytd9m_prior_revenue_usd",
+          "inputs.fy_current_revenue_usd",
+          "inputs.ytd9m_current_revenue_usd",
+          "value"
+        ],
+        "meta_q4_op_margin_bps": [
+          "inputs.fy_prior_opinc_usd",
+          "inputs.ytd9m_prior_opinc_usd",
+          "inputs.fy_prior_revenue_usd",
+          "inputs.ytd9m_prior_revenue_usd",
+          "inputs.fy_current_opinc_usd",
+          "inputs.ytd9m_current_opinc_usd",
+          "inputs.fy_current_revenue_usd",
+          "inputs.ytd9m_current_revenue_usd",
+          "value"
+        ],
+        "meta_q4_capex_share": [
+          "inputs.fy_capex_usd",
+          "inputs.ytd9m_capex_usd"
+        ],
+        "meta_sbc_fcf_margin": [
+          "inputs.fy_ocf_usd",
+          "inputs.fy_capex_usd",
+          "inputs.fy_sbc_usd",
+          "inputs.fy_revenue_usd",
+          "value"
+        ],
+        "meta_op_lease_interest_pct": [
+          "inputs.op_lease_imputed_interest_usd",
+          "inputs.op_lease_undiscounted_total_usd"
+        ],
+        "tsla_q4_rev_growth": [
+          "inputs.fy_prior_revenue_usd",
+          "value"
+        ],
+        "tsla_q4_op_margin_bps": [
+          "inputs.fy_prior_opinc_usd",
+          "inputs.fy_prior_revenue_usd",
+          "value"
+        ],
+        "tsla_q4_capex_share": [
+          "inputs.fy_capex_usd",
+          "inputs.ytd9m_capex_usd",
+          "value"
+        ],
+        "tsla_sbc_fcf_margin": [
+          "value"
+        ],
+        "amd_q4_rev_growth": [
+          "invalid"
+        ],
+        "amd_q4_op_margin_bps": [
+          "invalid"
+        ],
+        "amd_q4_capex_share": [
+          "invalid"
+        ],
+        "amd_sbc_fcf_margin": [
+          "invalid"
+        ],
+        "amd_op_lease_interest_pct": [
+          "invalid"
+        ],
+        "crm_q4_rev_growth": [
+          "invalid"
+        ],
+        "crm_q4_op_margin_bps": [
+          "invalid"
+        ],
+        "crm_q4_capex_share": [
+          "invalid"
+        ],
+        "crm_sbc_fcf_margin": [
+          "invalid"
+        ],
+        "crm_op_lease_interest_pct": [
+          "invalid"
+        ],
+        "adbe_q4_rev_growth": [
+          "invalid"
+        ],
+        "adbe_q4_op_margin_bps": [
+          "invalid"
+        ],
+        "adbe_q4_capex_share": [
+          "invalid"
+        ],
+        "adbe_sbc_fcf_margin": [
+          "invalid"
+        ],
+        "adbe_op_lease_interest_pct": [
+          "invalid"
+        ],
+        "wmt_q4_rev_growth": [
+          "inputs.ytd9m_prior_revenue_usd",
+          "inputs.ytd9m_current_revenue_usd",
+          "value"
+        ],
+        "wmt_q4_op_margin_bps": [
+          "inputs.ytd9m_prior_opinc_usd",
+          "inputs.ytd9m_prior_revenue_usd",
+          "value"
+        ],
+        "wmt_q4_capex_share": [
+          "inputs.fy_capex_usd",
+          "inputs.ytd9m_capex_usd",
+          "value"
+        ],
+        "wmt_sbc_fcf_margin": [
+          "value"
+        ]
+      }
+    }
+  ]
+}

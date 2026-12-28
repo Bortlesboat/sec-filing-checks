@@ -619,7 +619,7 @@ footer{{margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);displa
 <main>
 <header>
   <strong>SEC Filing Checks · Full SEC Filings (full-filings-v1)</strong>
-  <div><a href="./">← Curated tables leaderboard</a> · <a href="full-filings.json">JSON</a> · <a href="https://github.com/Bortlesboat/sec-filing-checks">GitHub ↗</a></div>
+  <div><a href="./">← Curated tables</a> · <a href="fpa-cross-filing.html">Cross-filing FP&amp;A</a> · <a href="full-filings.json">JSON</a> · <a href="https://github.com/Bortlesboat/sec-filing-checks">GitHub ↗</a></div>
 </header>
 <h1>Curated tables vs. complete SEC filings</h1>
 <p class="lede">Each model answered the same 100 deterministic SEC Filing Checks questions, receiving the complete plain-text conversion of all 23 SEC 10-K, 10-Q, and 8-K filings from cover page to signatures (~2.73M input tokens per model, no search, no calculator).</p>
@@ -635,6 +635,7 @@ footer{{margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);displa
 </div>
 <h2>Key observations</h2>
 <ul class="notes">
+  <li><strong>Opus 5.5 vs. Opus 5.6 long-context separation:</strong> Both scored 100/100 on curated tables, but on complete raw filings Claude Opus 5.5 dropped to 95/100 (−5)—missing three margin calculations on long 10-Ks (<code>avgo_margin</code>, <code>coin_margin</code>, <code>hood_margin</code>), <code>mstr_basic</code> basis, and <code>adbe_shares</code>—while Opus 5.6 held 99/100.</li>
   <li><strong>Adobe diluted shares (<code>adbe_shares</code>):</strong> Both Claude Opus 5.6 and Claude Sonnet 5.6 scored 99/100 on complete filings and missed only <code>adbe_shares</code>. On the face of Adobe's FY2024 Consolidated Statements of Income, diluted shares are rounded to whole millions (459 → 450, −1.96%). Reading the entire 10-K, both models located Note 15 (Net Income Per Share), which reports one decimal place (459.1 → 449.7, −2.05%).</li>
   <li><strong>Strategy share basis (<code>mstr_basic</code>):</strong> Claude Sonnet 5.6 fixed its sole curated-table miss (<code>mstr_basic</code> basis label) when given the complete Strategy 10-K, offsetting the Adobe Note 15 divergence for 99/100 on both tracks.</li>
   <li><strong>Strict JSON compliance (<code>claude-sonnet-5-5</code>):</strong> All 23 completions finished cleanly (<code>finish: stop</code>) and included JSON answers, but prepended visible prose scratchpad before the JSON object. Because the protocol requires a single JSON object without prose, the strict decoder marks all 100 answers invalid.</li>

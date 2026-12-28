@@ -49,11 +49,29 @@ The main leaderboard tests normalization and arithmetic on curated excerpts (`fi
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [claude-opus-5-6](leaderboard/raw_runs/anthropic-claude-opus-5-6.json) (low reasoning) | 100/100 | **99/100** | -1 | 97 | 97 | 2,732,966 |
 | [claude-sonnet-5-6](leaderboard/raw_runs/anthropic-claude-sonnet-5-6.json) (low reasoning) | 99/100 | **99/100** | 0 | 97 | 97 | 2,732,966 |
+| [claude-opus-5-5](leaderboard/raw_runs/anthropic-claude-opus-5-5.json) (low reasoning) | 100/100 | **95/100** | -5 | 96 | 94 | 2,732,966 |
 | [claude-haiku-5-5](leaderboard/raw_runs/anthropic-claude-haiku-5-5.json) (reasoning off) | 27/100 | **27/100** | 0 | 29 | 59 | 2,732,943 |
 | [claude-sonnet-5-5](leaderboard/raw_runs/anthropic-claude-sonnet-5-5.json) (low reasoning) | 0/100 | **0/100** | 0 | 0 | 0 | 2,732,966 |
 <!-- raw-scores:end -->
 
 [Inspect the full-filings comparison](https://bortlesboat.github.io/sec-filing-checks/full-filings.html) · [Download full-filings scores (JSON)](https://bortlesboat.github.io/sec-filing-checks/full-filings.json) · [Raw run logs](leaderboard/raw_runs)
+
+## [Cross-filing FP&A reconciliations](https://bortlesboat.github.io/sec-filing-checks/fpa-cross-filing.html)
+
+Single-filing checks saturate at 99–100/100 on Opus 5.6 and Sonnet 5.6. The [`fpa-cross-filing-v1`](https://bortlesboat.github.io/sec-filing-checks/fpa-cross-filing.html) track grades **50 deterministic multi-filing FP&A checks** across 10 mega-cap issuers (NVDA, MSFT, AMZN, GOOG, META, TSLA, AMD, CRM, ADBE, WMT): each prompt supplies **both** the complete companion Q3 Form 10-Q and full-year Form 10-K (~150K–280K tokens per request, ~1.9M input tokens per run) and tests standalone Q4 revenue/margin/CapEx back-outs (`FY − 9M`), SBC-adjusted FCF margins, and ASC 842 operating-lease imputed interest footnotes.
+
+<!-- fpa-scores:start -->
+| Model & effort (`fpa-cross-filing-v1`) | Exact / 50 | Inputs / 50 | Value / 50 | Invalid | Q4 Rev | Q4 Margin | Q4 CapEx | SBC FCF | Leases | Est. cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [claude-sonnet-5-6](leaderboard/fpa_runs/anthropic-claude-sonnet-5-6-low.json) (low reasoning) | **50/50** | 50 | 50 | 0 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | $3.83 |
+| [claude-sonnet-5-6](leaderboard/fpa_runs/anthropic-claude-sonnet-5-6-medium.json) (medium reasoning) | **50/50** | 50 | 50 | 0 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | $3.84 |
+| [claude-opus-5-6](leaderboard/fpa_runs/anthropic-claude-opus-5-6-low.json) (low reasoning) | **50/50** | 50 | 50 | 0 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | $7.64 |
+| [claude-opus-5-6](leaderboard/fpa_runs/anthropic-claude-opus-5-6-high.json) (high reasoning) | **50/50** | 50 | 50 | 0 | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 | $7.66 |
+| [claude-opus-5-5](leaderboard/fpa_runs/anthropic-claude-opus-5-5-low.json) (low reasoning) | **49/50** | 50 | 49 | 0 | 10/10 | 9/10 | 10/10 | 10/10 | 10/10 | $7.67 |
+| [claude-haiku-5-5](leaderboard/fpa_runs/anthropic-claude-haiku-5-5-none.json) (thinking off) | **3/50** | 9 | 5 | 25 | 0/10 | 0/10 | 0/10 | 0/10 | 3/10 | $0.19 |
+<!-- fpa-scores:end -->
+
+[Inspect the cross-filing FP&A leaderboard](https://bortlesboat.github.io/sec-filing-checks/fpa-cross-filing.html) · [Download FP&A scores (JSON)](https://bortlesboat.github.io/sec-filing-checks/fpa-cross-filing.json) · [FP&A run logs](leaderboard/fpa_runs)
 
 ## Right headline number, wrong inputs
 

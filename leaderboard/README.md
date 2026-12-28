@@ -117,6 +117,7 @@ Because `filing-tables-v1` saturates at 99–100/100 on Opus 5.5/5.6 and Sonnet 
 
 - [Claude Opus 5.6](raw_runs/anthropic-claude-opus-5-6.json) scored **99/100** (down 1 from 100/100 on curated tables; 2,732,966 input tokens, 0 invalid). Its sole divergence was `adbe_shares`: Adobe's Consolidated Statements of Income rounds diluted shares to whole millions (459 → 450, −1.96%), whereas Note 15 (*Net Income Per Share*) in the full 10-K reports one decimal place (459.1 → 449.7, −2.05%).
 - [Claude Sonnet 5.6](raw_runs/anthropic-claude-sonnet-5-6.json) scored **99/100** (unchanged from 99/100 on curated tables; 2,732,966 input tokens, 0 invalid). Given the complete Strategy 10-K it fixed its curated-table `mstr_basic` basis miss, and diverged only on the same Adobe Note 15 `adbe_shares` figure.
+- [Claude Opus 5.5](raw_runs/anthropic-claude-opus-5-5.json) scored **95/100** (down 5 from 100/100 on curated tables; 2,732,966 input tokens, 0 invalid), exposing a long-context gap hidden by curated excerpts: three value-only margin misses on long 10-Ks (`avgo_margin`, `coin_margin`, `hood_margin`), `mstr_basic` basis, and the same Adobe Note 15 `adbe_shares` divergence.
 - [Claude Haiku 5.5](raw_runs/anthropic-claude-haiku-5-5.json) scored **27/100** (unchanged from 27/100 on curated tables; 59/98 final values, 29/98 inputs, 2/2 cutoffs, 4 invalid).
 - [Claude Sonnet 5.5](raw_runs/anthropic-claude-sonnet-5-5.json) scored **0/100** (100 invalid) for the same reason as on curated tables: all 23 completions finished with `finish: stop` and included JSON answers, but prepended visible prose scratchpad before the JSON object.
 
@@ -124,6 +125,20 @@ Because `filing-tables-v1` saturates at 99–100/100 on Opus 5.5/5.6 and Sonnet 
 python -m leaderboard.full_filings run --model claude-opus-5-6 --confirm-paid-api --out raw-opus-5-6.json
 python -m leaderboard.full_filings score raw-opus-5-6.json
 python -m leaderboard.full_filings build --check
+```
+
+### Cross-filing FP&A track (`fpa-cross-filing-v1`)
+
+[`leaderboard/fpa_cross_filing.py`](fpa_cross_filing.py) adds 50 deterministic corporate-finance reconciliations across 10 mega-cap issuers (NVDA, MSFT, AMZN, GOOG, META, TSLA, AMD, CRM, ADBE, WMT). Each prompt supplies **both** the complete companion Q3 Form 10-Q and full-year Form 10-K (~155K–267K tokens per issuer, 1.88M input tokens per full run, `max_tokens=8192`) and grades five check families: standalone Q4 YoY revenue growth (`FY − 9M`), standalone Q4 operating margin change in bps (8 inputs across 2 filings), standalone Q4 share of annual cash CapEx, full-year SBC-adjusted Free Cash Flow margin, and deep-footnote ASC 842 operating-lease imputed interest share.
+
+- [Claude Sonnet 5.6 (`low`)](fpa_runs/anthropic-claude-sonnet-5-6-low.json) scored **50/50** at **$3.83** estimated API cost, matching [Sonnet 5.6 (`medium`)](fpa_runs/anthropic-claude-sonnet-5-6-medium.json) (**50/50**, $3.84), [Opus 5.6 (`low`)](fpa_runs/anthropic-claude-opus-5-6-low.json) (**50/50**, $7.64), and [Opus 5.6 (`high`)](fpa_runs/anthropic-claude-opus-5-6-high.json) (**50/50**, $7.66) at half the token cost of Opus.
+- [Claude Opus 5.5 (`low`)](fpa_runs/anthropic-claude-opus-5-5-low.json) scored **49/50** ($7.67): it extracted all 50/50 input sets cleanly and missed only `adbe_q4_op_margin_bps` (returning `37.9` bps vs. exact `38.05` bps).
+- [Claude Haiku 5.5 (`none`)](fpa_runs/anthropic-claude-haiku-5-5-none.json) scored **3/50** ($0.19; 9/50 inputs, 25 invalid, 0/10 across all four Q4/FCF families and 3/10 on operating leases), collapsing far more sharply on dual-filing reconciliations than on single-filing extraction (27/100).
+
+```sh
+python -m leaderboard.fpa_cross_filing run --model claude-sonnet-5-6 --effort low --confirm-paid-api --out fpa-sonnet-5-6-low.json
+python -m leaderboard.fpa_cross_filing score fpa-sonnet-5-6-low.json
+python -m leaderboard.fpa_cross_filing build --check
 ```
 
 ### Nemotron on OpenRouter

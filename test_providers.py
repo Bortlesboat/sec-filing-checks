@@ -153,16 +153,18 @@ class HostedTests(unittest.TestCase):
                                 extra_headers,
                                 {"x-api-key": token, "anthropic-version": ANTHROPIC_VERSION},
                             )
-                            self.assertEqual(
-                                body,
-                                {
-                                    "model": model,
-                                    "system": SYSTEM,
-                                    "messages": [{"role": "user", "content": prompt}],
-                                    "temperature": TEMPERATURE,
-                                    "max_tokens": LIMIT,
-                                },
-                            )
+                            expected_body = {
+                                "model": model,
+                                "system": SYSTEM,
+                                "messages": [{"role": "user", "content": prompt}],
+                                "max_tokens": LIMIT,
+                                "thinking": {"type": "disabled"}
+                                if effort == "none"
+                                else {"type": "adaptive"},
+                            }
+                            if effort != "none":
+                                expected_body["output_config"] = {"effort": effort}
+                            self.assertEqual(body, expected_body)
                         else:
                             url, body, key = call.args
                             self.assertEqual(url, endpoints[provider])
@@ -218,15 +220,31 @@ class HostedTests(unittest.TestCase):
         for bad_ant in (
             anthropic_completion("different"),
             {
-                **anthropic_completion("claude-sonnet-5-6"),
+                **anthropic_completion("claude-haiku-5-5"),
                 "content": [{"type": "thinking", "thinking": "private"}],
             },
             anthropic_completion("claude-sonnet-5-6", "<think>private</think>"),
             anthropic_completion("claude-sonnet-5-6", "{}", stop_reason="tool_use"),
         ):
             self.http.return_value = bad_ant
+            target_model = (
+                "claude-haiku-5-5"
+                if bad_ant.get("model") == "claude-haiku-5-5"
+                else "claude-sonnet-5-6"
+            )
             with self.assertRaises(ValueError):
-                run.account_chat("anthropic", "claude-sonnet-5-6", "prompt", ("test", "fixture"))
+                run.account_chat("anthropic", target_model, "prompt", ("test", "fixture"))
+        # Adaptive thinking blocks on low-effort Claude 5.6 models are stripped, never saved.
+        self.http.return_value = {
+            **anthropic_completion("claude-sonnet-5-6"),
+            "content": [
+                {"type": "thinking", "thinking": "private-chain"},
+                {"type": "text", "text": "{}"},
+            ],
+        }
+        cleaned = run.account_chat("anthropic", "claude-sonnet-5-6", "prompt", ("test", "fixture"))
+        self.assertEqual(cleaned["text"], "{}")
+        self.assertNotIn("private-chain", json.dumps(cleaned))
 
     def test_quota_stop_and_safe_resume(self):
         model = "gemini-3.1-flash-lite"

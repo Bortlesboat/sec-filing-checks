@@ -176,15 +176,25 @@ ANTHROPIC_STOP = {
 
 
 def anthropic_chat(model, prompt, connection):
-    """Send one Messages API request to Anthropic without extended thinking."""
+    """Send one Messages API request to Anthropic and retain only final text.
+
+    Claude 5.x models deprecate temperature. Haiku 5.5 supports disabling
+    thinking; Sonnet 5.6 and Opus 5.6 require adaptive thinking, pinned to
+    low effort with thinking blocks discarded before saving.
+    """
     endpoint, key = connection
+    effort = HOSTED["anthropic"].settings(model)["reasoning_effort"]
     body = {
         "model": model,
         "system": SYSTEM,
         "messages": [{"role": "user", "content": prompt}],
-        "temperature": TEMPERATURE,
         "max_tokens": LIMIT,
     }
+    if effort == "none":
+        body["thinking"] = {"type": "disabled"}
+    else:
+        body["thinking"] = {"type": "adaptive"}
+        body["output_config"] = {"effort": effort}
     headers = {"x-api-key": key, "anthropic-version": ANTHROPIC_VERSION}
     reply = request(endpoint, body, None, headers)
     if reply.get("error") or not matches_served("anthropic", model, reply.get("model")):
@@ -197,8 +207,10 @@ def anthropic_chat(model, prompt, connection):
         if not isinstance(block, dict):
             raise TypeError("Unexpected content block in Anthropic response")
         kind = block.get("type")
-        if kind == "thinking":
-            raise ValueError("Expected final answer text without private reasoning")
+        if kind in {"thinking", "redacted_thinking"}:
+            if effort == "none":
+                raise ValueError("Expected final answer text without private reasoning")
+            continue
         if kind == "text":
             if not isinstance(block.get("text"), str):
                 raise TypeError("Expected text string in Anthropic response")

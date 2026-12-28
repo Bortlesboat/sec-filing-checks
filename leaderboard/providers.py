@@ -72,8 +72,8 @@ HOSTED = {
         "https://api.anthropic.com/v1/messages",
         "ANTHROPIC_API_KEY",
         {
-            "claude-opus-5-6": "none",
-            "claude-sonnet-5-6": "none",
+            "claude-opus-5-6": "low",
+            "claude-sonnet-5-6": "low",
             "claude-haiku-5-5": "none",
         },
         1.0,

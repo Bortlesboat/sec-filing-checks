@@ -64,7 +64,7 @@ python -m leaderboard.run --cerebras gpt-oss-120b --plan
 
 | Service | Environment variables | Account and model settings |
 | --- | --- | --- |
-| [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) | `ANTHROPIC_API_KEY` | **Paid API / credits.** Claude Opus 5.6, Sonnet 5.6, and Haiku 5.5 via the Messages API without extended thinking (`--confirm-paid-api`). |
+| [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) | `ANTHROPIC_API_KEY` | **Paid API / credits.** Claude Haiku 5.5 requests thinking disabled; Claude Sonnet 5.6 and Opus 5.6 use adaptive thinking at `low` effort with thinking blocks discarded (`--confirm-paid-api`). `temperature` is omitted because Claude 5.x deprecates it. |
 | [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Workers Free with usage available. Mistral Small 3.1, Granite 4.0 H Micro, Llama 3.3 70B and Gemma 4 26B use provider defaults for reasoning. |
 | [Groq](https://console.groq.com/docs/rate-limits) | `GROQ_API_KEY` | Free plan. Qwen3.8 27B requests reasoning off. GPT-OSS 20B and 120B request [low effort](https://console.groq.com/docs/reasoning). |
 | [Gemini](https://ai.google.dev/gemini-api/docs/rate-limits) | `GEMINI_API_KEY` | Eligible free project with billing disabled. Gemini 3.1 Flash-Lite uses [minimal thinking](https://ai.google.dev/gemini-api/docs/openai). Only send public data under the [unpaid service terms](https://ai.google.dev/gemini-api/terms). |
@@ -96,6 +96,20 @@ The first local runs used Ollama 0.40.5. Each log identifies the local model dig
 The [Qwen4 response log](runs/host-horde.json) illustrates why the columns differ. On 24 questions every input matched and only the final value was wrong. Its 13 invalid answers all supplied an extra share-basis field on statement EPS questions. The requested format allows that field only on `per_share` questions. The [Qwen3 8B run](runs/qwen3-8b.json) got 20 numbers and units right, but none of those responses also matched every source field.
 
 In the [Qwen3.8 Flash Next run](runs/host-flash.json), seven replies hit the output limit without a decodable answer. That accounts for 31 of its 32 invalid answers. The reported score includes all 100 questions. Raising the cap would change the protocol.
+
+### Claude 5.5 and 5.6 on Anthropic
+
+On December 28, 2026 UTC, all three Anthropic runs completed 23 of 23 filings with `finish: stop` under the fixed 1,536-token output budget.
+
+- [Claude Opus 5.6](runs/anthropic-claude-opus-5-6.json) (adaptive thinking at `low` effort, thinking blocks discarded) scored **100/100**, matching all 98 numeric inputs and final values and both cutoff cases.
+- [Claude Sonnet 5.6](runs/anthropic-claude-sonnet-5-6.json) (same `low` effort setting) scored **99/100**, matching all 98 final values and both cutoffs. Its only miss was labeling `mstr_basic` as `common_outstanding` instead of `issuer_basic`.
+- [Claude Haiku 5.5](runs/anthropic-claude-haiku-5-5.json) (thinking disabled) scored **27/100**, matching 57 of 98 final values and both cutoffs, with scale-normalization errors on "(in millions)" statement tables and seven value-only arithmetic misses.
+
+```sh
+python -m leaderboard.run --anthropic claude-opus-5-6 --confirm-paid-api --out claude-opus.json
+python -m leaderboard.run --anthropic claude-sonnet-5-6 --confirm-paid-api --out claude-sonnet.json
+python -m leaderboard.run --anthropic claude-haiku-5-5 --confirm-paid-api --out claude-haiku.json
+```
 
 ### Nemotron on OpenRouter
 

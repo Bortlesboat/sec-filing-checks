@@ -103,7 +103,11 @@ def markdown(rows):
         s = r["stats"]
         link = f"[{r['model']}](leaderboard/runs/{r['file']})" + credit(r)
         route = r["route"]
-        if s["provider"] == "openrouter" and "reasoning_effort" in r:
+        if s["provider"] in {"openrouter", "anthropic"} and r.get("reasoning_effort") not in (
+            None,
+            "none",
+            "provider-default",
+        ):
             route += f" · {r['reasoning_effort']} reasoning"
         if r.get("empty_at_limit"):
             route += f"<br>Empty at token limit on {r['empty_at_limit']}/{len(packets())} filings"

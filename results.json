@@ -6,6 +6,46 @@
   "cutoffs": 2,
   "runs": [
     {
+      "model": "claude-opus-5-6",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-opus-5-6.json",
+      "exact": 100,
+      "inputs": 98,
+      "value": 98,
+      "cutoffs": 2,
+      "invalid": 0,
+      "only_value_missed": 0,
+      "exact_by_category": {
+        "per_share": 6,
+        "statements": 80,
+        "treasury": 14
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "low"
+    },
+    {
+      "model": "claude-sonnet-5-6",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-sonnet-5-6.json",
+      "exact": 99,
+      "inputs": 97,
+      "value": 98,
+      "cutoffs": 2,
+      "invalid": 0,
+      "only_value_missed": 0,
+      "exact_by_category": {
+        "per_share": 5,
+        "statements": 80,
+        "treasury": 14
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "low"
+    },
+    {
       "model": "Qwen/Qwen4-35B-A3B",
       "provider": "horde",
       "route": "AI Horde",
@@ -40,6 +80,26 @@
         "statements": 46,
         "treasury": 6
       }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "route": "Anthropic",
+      "date": "2026-12-28",
+      "log": "leaderboard/runs/anthropic-claude-haiku-5-5.json",
+      "exact": 27,
+      "inputs": 32,
+      "value": 57,
+      "cutoffs": 2,
+      "invalid": 1,
+      "only_value_missed": 7,
+      "exact_by_category": {
+        "per_share": 1,
+        "statements": 15,
+        "treasury": 11
+      },
+      "declared_access": "paid-api",
+      "reasoning_effort": "none"
     },
     {
       "model": "nvidia/nemotron-3.5-super-vl:free",

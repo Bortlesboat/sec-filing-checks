@@ -12,7 +12,7 @@ from pathlib import Path
 from sec_filing_checks import CASES, answers, grade, parse_predictions
 
 from .protocol import VERSION, packets
-from .providers import HOSTED, openrouter_settings, served_ids
+from .providers import HOSTED, matches_served, openrouter_settings
 
 PROVIDERS = {
     "ollama": "Ollama",
@@ -98,9 +98,9 @@ def validate_run(run, batches):
         if provider == "openrouter" and (type(row["cost_usd"]) is not int or row["cost_usd"] != 0):
             raise ValueError("Expected a zero cost receipt")
         if provider in HOSTED:
-            if row.get("backend") != PROVIDERS[provider] or row.get(
-                "served_model"
-            ) not in served_ids(provider, model):
+            if row.get("backend") != PROVIDERS[provider] or not matches_served(
+                provider, model, row.get("served_model")
+            ):
                 raise ValueError(f"Wrong route or missing provider for {acc}")
         elif provider in {"horde", "openrouter"}:
             valid = {model, model.removesuffix(":free")} if provider == "openrouter" else {model}

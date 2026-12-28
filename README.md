@@ -21,25 +21,25 @@ One request per filing. Each model gets the same selected rows and questions, wi
 
 Inputs and final values are scored separately on the 98 numeric questions. The other two questions test when to decline an answer. Each row represents one run. Hosted names are reported by their providers.
 
-[Try a filing in a chat](https://bortlesboat.github.io/sec-filing-checks/#all/purr) · [Download scores (JSON)](https://bortlesboat.github.io/sec-filing-checks/results.json) · [Method and reproduction](leaderboard/README.md)
+[Try a filing in a chat](https://bortlesboat.github.io/sec-filing-checks/#all/nvda_revenue) · [Download scores (JSON)](https://bortlesboat.github.io/sec-filing-checks/results.json) · [Method and reproduction](leaderboard/README.md)
 
 **[Run a model](CONTRIBUTING.md#submit-a-model-run)** · [Pick a first issue](https://github.com/Bortlesboat/sec-filing-checks/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Compare provider options](leaderboard/README.md#account-based-providers)
 
 One submission covers all 100 questions in 23 prompts. Use a volunteer AI Horde worker without an API key, run local Ollama weights, or bring your own eligible provider account. Independent reruns appear alongside the original score.
 
-## One question, three share counts
+## Right headline number, wrong inputs
 
-Hyperliquid Strategies added **9,248,773 HYPE** in one quarter. Did an outstanding common share represent more HYPE?
+NVIDIA grew annual revenue from **$60,922M** to **$130,497M** in FY2025 (**+114.20%**).
 
-| [PURR 10-Q](https://www.sec.gov/Archives/edgar/data/2078856/000119312526450174/purr-20260930.htm) | June 30, 2026 | September 30, 2026 | Change |
+| [NVDA FY2025 10-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm) | Jan 28, 2024 | Jan 26, 2025 | Reported change |
 | --- | ---: | ---: | ---: |
-| HYPE held | 29,275,085 | 38,523,858 | +31.59% |
-| Common shares outstanding | 200,550,458 | 272,478,097 | +35.87% |
-| **HYPE per share** | **0.145974** | **0.141383** | **−3.14%** |
+| Total revenue (table, in millions) | 60,922 | 130,497 | +114.20% |
+| Total revenue (normalized, whole USD) | 60,922,000,000 | 130,497,000,000 | **+114.20%** |
+| Operating income (table, in millions) | 32,972 | 81,453 | +829.59 bps margin |
 
-In the [Qwen4 35B A3B run](https://bortlesboat.github.io/sec-filing-checks/#all/purr), the model copied all four inputs correctly and reported a **43.08% increase**. Shares grew faster than token holdings, so HYPE per share fell.
+In the [Nemotron 3.5 Super VL run](https://bortlesboat.github.io/sec-filing-checks/#all/nvda_revenue), the model returned the exact headline **114.20%** growth rate—but copied `60,922` and `130,497` straight from the "(in millions)" table into fields that required whole dollars. Both inputs were off by 1,000,000x, so the ratio still matched. A final-answer-only grader marks it right; `sec-filing-checks` flags `inputs.prior_revenue_usd` and `inputs.current_revenue_usd`.
 
-The cover page gives a real share count, but it's from November 4. Using it for September produces **−4.73%**. The grader identifies the exact field that went wrong.
+The suite also checks share-count dates (cover page vs. balance sheet), intermediate EPS rounding, and filing acceptance cutoffs.
 
 ## Try it in 30 seconds
 
@@ -75,9 +75,9 @@ python check.py compare before.json after.json
 
 | Filter | Questions | Example |
 | --- | ---: | --- |
-| `per_share` | 6 | Recreate Strategy's BTC Yield, use its basic share count separately, or calculate Apple's EPS change before rounding. |
-| `treasury` | 14 | Reconcile HYPE purchases and rewards, ETH valuation, BTC receivables and SOL pledged as collateral. |
-| `statements` | 80 | Five questions each for 16 issuers on revenue, margins, diluted shares, EPS and a company-specific line item. |
+| `statements` | 80 | Five questions each for 16 public issuers (NVDA, MSFT, GOOG, META, AMZN, TSLA, WMT, COST, and more) on revenue, operating margins, diluted shares, EPS, and a company-specific line item. |
+| `per_share` | 6 | Calculate Apple's EPS change before intermediate rounding, separate basic vs. diluted share bases, and reconcile cover-page vs. balance-sheet dates. |
+| `treasury` | 14 | Reconcile balance-sheet digital-asset holdings, purchases, fair-value marks, receivables, and pledged collateral. |
 
 Two questions require `{"status":"unavailable"}` because the linked filing had not yet been accepted at the cutoff. The [source guide](SOURCES.md) links all 23 filings across 22 issuers, explains each calculation and lists the common traps.
 

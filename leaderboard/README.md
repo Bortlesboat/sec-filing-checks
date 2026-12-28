@@ -64,6 +64,7 @@ python -m leaderboard.run --cerebras gpt-oss-120b --plan
 
 | Service | Environment variables | Account and model settings |
 | --- | --- | --- |
+| [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) | `ANTHROPIC_API_KEY` | **Paid API / credits.** Claude Opus 5.6, Sonnet 5.6, and Haiku 5.5 via the Messages API without extended thinking (`--confirm-paid-api`). |
 | [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Workers Free with usage available. Mistral Small 3.1, Granite 4.0 H Micro, Llama 3.3 70B and Gemma 4 26B use provider defaults for reasoning. |
 | [Groq](https://console.groq.com/docs/rate-limits) | `GROQ_API_KEY` | Free plan. Qwen3.8 27B requests reasoning off. GPT-OSS 20B and 120B request [low effort](https://console.groq.com/docs/reasoning). |
 | [Gemini](https://ai.google.dev/gemini-api/docs/rate-limits) | `GEMINI_API_KEY` | Eligible free project with billing disabled. Gemini 3.1 Flash-Lite uses [minimal thinking](https://ai.google.dev/gemini-api/docs/openai). Only send public data under the [unpaid service terms](https://ai.google.dev/gemini-api/terms). |
@@ -77,10 +78,11 @@ python -m leaderboard.run --groq qwen/qwen3.8-27b --confirm-free-tier --out run-
 python -m leaderboard.run --gemini gemini-3.1-flash-lite --confirm-free-tier --out run-gemini.json
 ```
 
-The trial uses its own confirmation. Skip this route if you have a pay-as-you-go account.
+The trial and paid API routes use their own confirmations.
 
 ```sh
 python -m leaderboard.run --cerebras gpt-oss-120b --confirm-trial --out run-cerebras.json
+python -m leaderboard.run --anthropic claude-sonnet-5-6 --confirm-paid-api --out run-claude-sonnet.json
 ```
 
 Each command uses one fixed endpoint and model. The runner stops on HTTP errors, a reported charge or a model mismatch. After a quota error, check your allowance and any retry delay before adding `--resume` to the same command. The runner retains the model ID, provider, reasoning setting and access declaration. An account declaration is not a zero-cost receipt. OpenRouter's separate receipt requirement still applies.

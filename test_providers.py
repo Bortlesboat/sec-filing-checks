@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 from leaderboard import build, run
 from leaderboard.protocol import LIMIT, SYSTEM, TEMPERATURE, packets
-from leaderboard.providers import HOSTED
+from leaderboard.providers import ANTHROPIC_VERSION, HOSTED
 from leaderboard.score import load_run, score
 from test_leaderboard import control
 
@@ -25,6 +25,17 @@ def completion(model, text="{}"):
         "choices": [
             {"message": {"content": text, "reasoning": "private-thought"}, "finish_reason": "stop"}
         ],
+    }
+
+
+def anthropic_completion(model, text="{}", stop_reason="end_turn"):
+    return {
+        "id": "msg_private",
+        "type": "message",
+        "role": "assistant",
+        "model": model,
+        "stop_reason": stop_reason,
+        "content": [{"type": "text", "text": text}],
     }
 
 
@@ -51,7 +62,9 @@ class HostedTests(unittest.TestCase):
     def test_catalog_and_plans_need_no_key_or_network(self):
         self.cli("--list-hosted")
         routes = json.loads(self.out.getvalue())
-        self.assertEqual(set(routes), {"--cloudflare", "--gemini", "--groq", "--cerebras"})
+        self.assertEqual(
+            set(routes), {"--anthropic", "--cloudflare", "--gemini", "--groq", "--cerebras"}
+        )
         for flag, info in routes.items():
             for model in info["models"]:
                 result = io.StringIO()
@@ -94,6 +107,7 @@ class HostedTests(unittest.TestCase):
         prompts = packets()
         answer_for = {batch["prompt"]: responses[acc]["text"] for acc, batch in prompts.items()}
         endpoints = {
+            "anthropic": "https://api.anthropic.com/v1/messages",
             "cloudflare": "https://api.cloudflare.com/client/v4/accounts/"
             + ("a" * 32)
             + "/ai/v1/chat/completions",
@@ -107,9 +121,14 @@ class HostedTests(unittest.TestCase):
                 token = "fixture-" + provider
                 served = "models/" + model if provider == "gemini" else model
                 self.http.reset_mock()
-                self.http.side_effect = [
-                    completion(served, answer) for answer in answer_for.values()
-                ]
+                if provider == "anthropic":
+                    self.http.side_effect = [
+                        anthropic_completion(served, answer) for answer in answer_for.values()
+                    ]
+                else:
+                    self.http.side_effect = [
+                        completion(served, answer) for answer in answer_for.values()
+                    ]
                 env = {
                     spec.key_env: token,
                     "CLOUDFLARE_ACCOUNT_ID": "a" * 32,
@@ -126,36 +145,62 @@ class HostedTests(unittest.TestCase):
                         "example-contributor",
                     )
                     for call, prompt in zip(self.http.call_args_list, answer_for, strict=True):
-                        url, body, key = call.args
-                        self.assertEqual(url, endpoints[provider])
-                        self.assertEqual(key, token)
-                        expected = {
-                            "model": model,
-                            "stream": False,
-                            "temperature": TEMPERATURE,
-                            "messages": [
-                                {"role": "system", "content": SYSTEM},
-                                {"role": "user", "content": prompt},
-                            ],
-                        }
-                        cap = (
-                            "max_completion_tokens"
-                            if provider in ("groq", "cerebras")
-                            else "max_tokens"
-                        )
-                        expected[cap] = LIMIT
-                        if provider != "cloudflare":
-                            expected["reasoning_effort"] = effort
-                        if provider == "groq":
-                            expected["include_reasoning"] = False
-                        if provider == "cerebras" and effort == "low":
-                            expected["reasoning_format"] = "parsed"
-                        self.assertEqual(body, expected)
+                        if provider == "anthropic":
+                            url, body, key, extra_headers = call.args
+                            self.assertEqual(url, endpoints[provider])
+                            self.assertIsNone(key)
+                            self.assertEqual(
+                                extra_headers,
+                                {"x-api-key": token, "anthropic-version": ANTHROPIC_VERSION},
+                            )
+                            self.assertEqual(
+                                body,
+                                {
+                                    "model": model,
+                                    "system": SYSTEM,
+                                    "messages": [{"role": "user", "content": prompt}],
+                                    "temperature": TEMPERATURE,
+                                    "max_tokens": LIMIT,
+                                },
+                            )
+                        else:
+                            url, body, key = call.args
+                            self.assertEqual(url, endpoints[provider])
+                            self.assertEqual(key, token)
+                            expected = {
+                                "model": model,
+                                "stream": False,
+                                "temperature": TEMPERATURE,
+                                "messages": [
+                                    {"role": "system", "content": SYSTEM},
+                                    {"role": "user", "content": prompt},
+                                ],
+                            }
+                            cap = (
+                                "max_completion_tokens"
+                                if provider in ("groq", "cerebras")
+                                else "max_tokens"
+                            )
+                            expected[cap] = LIMIT
+                            if provider != "cloudflare":
+                                expected["reasoning_effort"] = effort
+                            if provider == "groq":
+                                expected["include_reasoning"] = False
+                            if provider == "cerebras" and effort == "low":
+                                expected["reasoning_format"] = "parsed"
+                            self.assertEqual(body, expected)
                     record = load_run(path)
                     self.assertEqual(score(record)["exact"], 100)
                     self.assertEqual(record["contributor"], "example-contributor")
                     public = path.read_text(encoding="utf-8") + self.out.getvalue()
-                    for private in (token, "private-id", "private-thought", "a" * 32, "cost_usd"):
+                    for private in (
+                        token,
+                        "private-id",
+                        "msg_private",
+                        "private-thought",
+                        "a" * 32,
+                        "cost_usd",
+                    ):
                         self.assertNotIn(private, public)
 
     def test_wrong_model_private_reasoning_and_cost_are_rejected(self):
@@ -170,6 +215,18 @@ class HostedTests(unittest.TestCase):
             self.http.return_value = bad
             with self.assertRaises(ValueError):
                 run.account_chat("groq", name, "prompt", ("test", "fixture"))
+        for bad_ant in (
+            anthropic_completion("different"),
+            {
+                **anthropic_completion("claude-sonnet-5-6"),
+                "content": [{"type": "thinking", "thinking": "private"}],
+            },
+            anthropic_completion("claude-sonnet-5-6", "<think>private</think>"),
+            anthropic_completion("claude-sonnet-5-6", "{}", stop_reason="tool_use"),
+        ):
+            self.http.return_value = bad_ant
+            with self.assertRaises(ValueError):
+                run.account_chat("anthropic", "claude-sonnet-5-6", "prompt", ("test", "fixture"))
 
     def test_quota_stop_and_safe_resume(self):
         model = "gemini-3.1-flash-lite"

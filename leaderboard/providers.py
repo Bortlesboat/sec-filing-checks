@@ -43,6 +43,11 @@ class Provider:
     def connection(self, confirmation):
         # These APIs can also bill paid accounts. Never infer entitlement from a key.
         if confirmation != self.access:
+            if self.access == "paid-api":
+                raise ValueError(
+                    f"Check billing or credits first. Only use --confirm-{self.access} when "
+                    f"authorized to run paid {self.name} API requests"
+                )
             raise ValueError(
                 f"Check billing first. Only use --confirm-{self.access} with a "
                 f"{self.name} account that cannot incur charges"
@@ -59,7 +64,21 @@ class Provider:
         return endpoint, key
 
 
+ANTHROPIC_VERSION = "2023-06-01"
+
 HOSTED = {
+    "anthropic": Provider(
+        "Anthropic",
+        "https://api.anthropic.com/v1/messages",
+        "ANTHROPIC_API_KEY",
+        {
+            "claude-opus-5-6": "none",
+            "claude-sonnet-5-6": "none",
+            "claude-haiku-5-5": "none",
+        },
+        1.0,
+        access="paid-api",
+    ),
     "cloudflare": Provider(
         "Cloudflare Workers AI",
         "https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions",
@@ -129,3 +148,11 @@ def configure_chat(route, body):
 def served_ids(route, model):
     # Google may return the resource name rather than its bare model ID.
     return {model, "models/" + model} if route == "gemini" else {model}
+
+
+def matches_served(route, model, served):
+    if not isinstance(served, str) or not served:
+        return False
+    if served in served_ids(route, model):
+        return True
+    return bool(route == "anthropic" and re.fullmatch(re.escape(model) + r"-\d{8}", served))

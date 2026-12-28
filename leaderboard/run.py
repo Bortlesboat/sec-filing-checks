@@ -12,7 +12,14 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from .protocol import LIMIT, SYSTEM, TEMPERATURE, VERSION, packets
-from .providers import HOSTED, catalog, configure_chat, openrouter_settings, served_ids
+from .providers import (
+    ANTHROPIC_VERSION,
+    HOSTED,
+    catalog,
+    configure_chat,
+    matches_served,
+    openrouter_settings,
+)
 from .score import check_contributor, load_run, public_response, validate_run
 
 OLLAMA = "http://127.0.0.1:11434/api/"
@@ -25,10 +32,12 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def request(url, body=None, key=None):
+def request(url, body=None, key=None, extra_headers=None):
     headers = {"Content-Type": "application/json"}
     if key:
         headers["Authorization"] = "Bearer " + key
+    if extra_headers:
+        headers.update(extra_headers)
     data = None if body is None else json.dumps(body).encode()
     client = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     with client.open(urllib.request.Request(url, data, headers), timeout=300) as response:
@@ -158,12 +167,64 @@ def hosted(model, prompt, key):
     }
 
 
+ANTHROPIC_STOP = {
+    "end_turn": "stop",
+    "stop_sequence": "stop",
+    "max_tokens": "length",
+    "refusal": "content_filter",
+}
+
+
+def anthropic_chat(model, prompt, connection):
+    """Send one Messages API request to Anthropic without extended thinking."""
+    endpoint, key = connection
+    body = {
+        "model": model,
+        "system": SYSTEM,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": TEMPERATURE,
+        "max_tokens": LIMIT,
+    }
+    headers = {"x-api-key": key, "anthropic-version": ANTHROPIC_VERSION}
+    reply = request(endpoint, body, None, headers)
+    if reply.get("error") or not matches_served("anthropic", model, reply.get("model")):
+        raise ValueError("Missing completion or unexpected served model")
+    blocks = reply.get("content")
+    if not isinstance(blocks, list):
+        raise TypeError("Expected content blocks in Anthropic response")
+    parts = []
+    for block in blocks:
+        if not isinstance(block, dict):
+            raise TypeError("Unexpected content block in Anthropic response")
+        kind = block.get("type")
+        if kind == "thinking":
+            raise ValueError("Expected final answer text without private reasoning")
+        if kind == "text":
+            if not isinstance(block.get("text"), str):
+                raise TypeError("Expected text string in Anthropic response")
+            parts.append(block["text"])
+    text = "".join(parts)
+    if re.search(r"</?think(?:ing)?>", text, re.IGNORECASE):
+        raise ValueError("Expected final answer text without private reasoning")
+    finish = ANTHROPIC_STOP.get(reply.get("stop_reason"))
+    if not finish:
+        raise ValueError("Unexpected Anthropic stop_reason")
+    return {
+        "text": text,
+        "finish": finish,
+        "served_model": reply["model"],
+        "backend": HOSTED["anthropic"].name,
+    }
+
+
 def account_chat(provider, model, prompt, connection):
     """Send only to the chosen account. Never infer a zero charge from missing usage."""
+    if provider == "anthropic":
+        return anthropic_chat(model, prompt, connection)
     endpoint, key = connection
     body = configure_chat(provider, chat_request(model, prompt))
     reply = request(endpoint, body, key)
-    if reply.get("error") or reply.get("model") not in served_ids(provider, model):
+    if reply.get("error") or not matches_served(provider, model, reply.get("model")):
         raise ValueError("Missing completion or unexpected served model")
     for fields in (reply, reply.get("usage") or {}):
         for field in ("cost", "cost_usd"):
@@ -327,6 +388,13 @@ def main():
         action="store_const",
         const="trial",
         help="I checked this is a trial with paid usage disabled",
+    )
+    access.add_argument(
+        "--confirm-paid-api",
+        dest="confirmation",
+        action="store_const",
+        const="paid-api",
+        help="I checked billing or credits for this paid API account",
     )
     cli.add_argument("--contributor", help="optional public GitHub handle for attribution")
     cli.add_argument("--plan", action="store_true", help="check the route without inference")

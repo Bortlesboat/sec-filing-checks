@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m unittest -v test_check test_leaderboard test_providers test_full_filings test_fpa_cross_filing
+      - run: python -m unittest -v test_check test_leaderboard test_providers test_full_filings test_fpa_cross_filing test_hard_revisions
       - run: python -m leaderboard.build --check
       - run: python -m leaderboard.full_filings build --check
       - run: python -m leaderboard.fpa_cross_filing build --check

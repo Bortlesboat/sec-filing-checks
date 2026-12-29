@@ -141,6 +141,16 @@ python -m leaderboard.fpa_cross_filing score fpa-sonnet-5-6-low.json
 python -m leaderboard.fpa_cross_filing build --check
 ```
 
+### Multi-year accounting & revision track (`hard-revisions-v1`)
+
+[`leaderboard/hard_revisions.py`](hard_revisions.py) defines 40 deterministic checks across 8 mega-cap issuers (NVDA, AVGO, WMT, MSFT, AMZN, GOOG, META, TSLA) using two consecutive complete Form 10-K filings per issuer (16 filings spanning 2024–2026, ~250K–350K tokens per prompt, zero line-item hints). All 155 ground-truth source integers are verified verbatim against the cached EDGAR filings. The five check families cover 12-input 3-year cumulative capital return / FCF ratios, multi-footnote debt principal + commenced lease schedules, brand-new FY2025/FY2026 ASU 2023-09 dollar tax-rate reconciliations, dual-10-K undiscounted operating lease growth, and a comparative revision audit mixing three real retroactive cash-flow reclassifications (`MSFT` −13.82% D&A, `META` +60.92% operating other, `TSLA` +0.03% solar PPE merge) with five 0.00% unchanged controls.
+
+```sh
+python -m leaderboard.hard_revisions run --model claude-sonnet-5-6 --effort low --confirm-paid-api --out leaderboard/hard_runs/anthropic-claude-sonnet-5-6-low.json
+python -m leaderboard.hard_revisions run --model claude-opus-5-6 --effort low --confirm-paid-api --out leaderboard/hard_runs/anthropic-claude-opus-5-6-low.json
+python -m leaderboard.hard_revisions build
+```
+
 ### Nemotron on OpenRouter
 
 On December 26, 2026, [Super VL](runs/or-nvidia-nemotron-3-5-super-vl.json) matched 65 of 98 final values and units. On 44 of those 65 answers, at least one supporting field was wrong. For example, it got [NVIDIA's revenue growth](https://bortlesboat.github.io/sec-filing-checks/#all/nvda_revenue) right at 114.20%. It copied 60,922 and 130,497 from a table in millions into fields that asked for whole dollars. The percentage survives that mistake because both numbers have the same scale.

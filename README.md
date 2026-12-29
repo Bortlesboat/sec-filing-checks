@@ -174,6 +174,10 @@ Install the optional server with `python -m pip install ".[mcp]"` from the check
 
 `list_cases` accepts an optional ticker and category. `get_question` takes a case ID and returns a prompt with source links. Neither tool exposes answers. Grade the output separately.
 
+## Related SEC filing datasets
+
+For primary-source-linked executive leadership, boards of directors, CEO compensation, say-on-pay votes, director elections and board interlocks across all 500 S&P 500 companies, see [ExecScout](https://execscout.org), its CC BY 4.0 repository [execscout-data](https://github.com/Bortlesboat/execscout-data), and its free read-only MCP server (`https://execscout.org/mcp`).
+
 ## Contribute
 
 Submit a [model run or replication](CONTRIBUTING.md#submit-a-model-run) and a short explanation of one answer. Every score is useful, including a zero.
